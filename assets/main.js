@@ -4,27 +4,40 @@
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.classList.add('js');
 
-  // The page opens dark. The switch in the bar turns the lights on, and the choice is kept on this device.
+  // The page follows the device, light or dark. The switch in the bar overrides it, and the choice is kept on this
+  // device. Choosing the theme the device already uses clears the override, so the page follows the device again.
   var KEY = 'portfolio:theme';
+  var COLOR = { light: '#f6f7f9', dark: '#07090c' };
+  var sys = window.matchMedia ? matchMedia('(prefers-color-scheme: light)') : null;
   var themeBtn = document.querySelector('[data-theme-switch]');
   var metaScheme = document.querySelector('meta[name="color-scheme"]');
-  var metaColor = document.querySelector('meta[name="theme-color"]');
-  var setTheme = function (theme) {
+  var metaColors = [].slice.call(document.querySelectorAll('meta[name="theme-color"]'));
+  var systemTheme = function () { return sys && sys.matches ? 'light' : 'dark'; };
+  var kept = function () { try { var t = localStorage.getItem(KEY); return t === 'light' || t === 'dark' ? t : null; } catch (e) { return null; } };
+  var apply = function () {
+    var chosen = kept(), theme = chosen || systemTheme();
     root.setAttribute('data-theme', theme);
-    if (metaScheme) metaScheme.content = theme;
-    if (metaColor) metaColor.content = theme === 'light' ? '#f6f7f9' : '#07090c';
+    if (metaScheme) metaScheme.content = chosen || 'light dark';
+    metaColors.forEach(function (m) {
+      if (!m.dataset.media) m.dataset.media = m.getAttribute('media') || '';
+      if (chosen) { m.removeAttribute('media'); m.content = COLOR[chosen]; }
+      else { m.setAttribute('media', m.dataset.media); m.content = /light/.test(m.dataset.media) ? COLOR.light : COLOR.dark; }
+    });
     if (themeBtn) themeBtn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
   };
-  var kept = null;
-  try { kept = localStorage.getItem(KEY); } catch (e) {}
-  setTheme(kept === 'light' ? 'light' : 'dark');
+  apply();
+  if (sys) {
+    var onSys = function () { if (!kept()) { root.classList.add('theme-swap'); apply(); void root.offsetWidth; requestAnimationFrame(function () { root.classList.remove('theme-swap'); }); } };
+    if (sys.addEventListener) sys.addEventListener('change', onSys); else if (sys.addListener) sys.addListener(onSys);
+  }
   if (themeBtn) themeBtn.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    try { if (next === systemTheme()) localStorage.removeItem(KEY); else localStorage.setItem(KEY, next); } catch (e) {}
     root.classList.add('theme-swap');
-    setTheme(next);
+    apply();
+    if (!kept()) root.setAttribute('data-theme', next);
     void root.offsetWidth;
     requestAnimationFrame(function () { root.classList.remove('theme-swap'); });
-    try { localStorage.setItem(KEY, next); } catch (e) {}
   });
 
   // An old anchor that no longer exists on this page lands on the work section.
