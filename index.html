@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ali Husain · Software engineer and product designer</title>
-<meta name="description" content="Software engineer and product designer. Native Apple apps, web products, AI systems and the infrastructure under them: specified, designed, built, tested and shipped end to end.">
+<meta name="description" content="Software engineer and product designer. Complete products, end to end: native Apple apps, web apps, AI agents and evaluation, infrastructure, product design and video. Repertory is on the App Store; Ethereal is in TestFlight.">
 <meta name="author" content="Ali Husain">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#07090c">
-<script>try{if(localStorage.getItem("portfolio:theme")==="light"){var d=document;d.documentElement.setAttribute("data-theme","light");d.querySelector('meta[name="color-scheme"]').content="light";d.querySelector('meta[name="theme-color"]').content="#f6f7f9"}}catch(e){}</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07090c" media="(prefers-color-scheme: dark)">
+<script>(function(){var t=null;try{t=localStorage.getItem("portfolio:theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})()</script>
 <link rel="canonical" href="https://gallowforge.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ali Husain · Software engineer and product designer">
-<meta property="og:description" content="Native Apple apps, web products, AI systems and the infrastructure under them: specified, designed, built, tested and shipped end to end.">
+<meta property="og:description" content="Complete products, end to end: native Apple apps, web apps, AI agents and evaluation, infrastructure, product design and video.">
 <meta property="og:url" content="https://gallowforge.github.io/">
 <meta property="og:image" content="https://gallowforge.github.io/assets/og.png?v=cap1">
 <meta property="og:image:width" content="1200">
@@ -21,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=cap2">
+<link rel="stylesheet" href="assets/style.css?v=apps1">
 <noscript><style>.theme-toggle { display: none; } [data-rise] { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 <body>
@@ -34,13 +35,14 @@
       <span class="brand-name">Ali Husain</span>
       <span class="brand-role">Software engineer and product designer</span>
     </a>
-    <button class="theme-toggle" type="button" data-theme-switch aria-label="Switch to light theme">
+    <button class="theme-toggle" type="button" data-theme-switch aria-label="Switch theme">
       <svg class="i i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1"/></svg>
       <svg class="i i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.8 9.1A6 6 0 1 1 6.9 2.2a4.7 4.7 0 0 0 6.9 6.9z"/></svg>
     </button>
     <nav aria-label="Sections">
       <ul>
         <li><a href="#build" data-spy="build">What I build</a></li>
+        <li><a href="#apps" data-spy="apps">Apps</a></li>
         <li><a href="#method" data-spy="method">How I work</a></li>
         <li><a href="#proof" data-spy="proof">Proof</a></li>
         <li><a href="#toolkit" data-spy="toolkit">Toolkit</a></li>
@@ -57,8 +59,8 @@
   <div class="wrap hero-in">
     <div class="hero-text">
       <p class="eyebrow"><i aria-hidden="true"></i>Open to remote work</p>
-      <h1 id="hero-h">I build complete systems, <span>from the interface to the infrastructure.</span></h1>
-      <p class="hero-lede">Native Apple apps, web products, AI systems and the servers under them. I take a product from a blank page to a release on my own: the specification, the design, the code, the tests and the documentation, held to one standard all the way down.</p>
+      <h1 id="hero-h">I build complete products, <span>end to end.</span></h1>
+      <p class="hero-lede">Native Apple apps, web apps, AI agents and their evaluation, the infrastructure under them, the product design and the video. I take a product from a blank page to a release on my own: the specification, the design, the code, the tests and the documentation, held to one standard all the way down.</p>
       <div class="hero-cta">
         <span class="mail">
           <a class="mail-a" href="mailto:ali@gallowforge.dev">ali@gallowforge.dev</a>
@@ -67,6 +69,11 @@
         <a class="btn" href="assets/Ali-Husain-CV.pdf">CV <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg></a>
         <a class="btn" href="https://github.com/gallowforge" rel="me">GitHub <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
       </div>
+      <a class="shipped" href="#apps">
+        <span class="shipped-icons" aria-hidden="true"><img src="assets/img/repertory-icon.webp" alt="" width="28" height="28"><img src="assets/img/ethereal-icon.webp" alt="" width="28" height="28"></span>
+        <span><b>Repertory</b> is on the App Store. <b>Ethereal</b> is in TestFlight.</span>
+        <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg>
+      </a>
     </div>
 
     <!-- The stack: the four layers of a complete system, drawn as plates. No product is pictured. -->
@@ -168,12 +175,12 @@
             <li>SwiftUI and SwiftData, with private sync through the user's own iCloud</li>
             <li>Widgets, Live Activities, App Intents, Swift Charts and system notifications</li>
             <li>A modular architecture of Swift packages, each with its own tests</li>
-            <li>UI, performance and release-check test suites; released on the App Store on all four platforms</li>
+            <li>UI, performance and release-check test suites; Repertory on the App Store and Ethereal in TestFlight, both on all four platforms</li>
           </ul>
           <dl class="cap-figs">
-            <div><dt>4</dt><dd>platforms, one codebase</dd></div>
-            <div><dt>12</dt><dd>Swift modules</dd></div>
-            <div><dt>1,100+</dt><dd>automated tests</dd></div>
+            <div><dt>2</dt><dd>apps, each on all four platforms</dd></div>
+            <div><dt>17</dt><dd>Swift packages across the two</dd></div>
+            <div><dt>1,978</dt><dd>automated tests across the two</dd></div>
           </dl>
         </div>
       </li>
@@ -291,8 +298,74 @@
   </div>
 </section>
 
+<!-- ============ APPS ============ -->
+<section class="sect sect--alt sect--apps" id="apps" aria-labelledby="apps-h">
+  <div class="wrap">
+    <header class="sect-head">
+      <span class="sect-no">Apps</span>
+      <h2 id="apps-h">Two of my products, <span>in people's hands.</span></h2>
+      <p>One example from inside that range: two native apps, each on iPhone, iPad, Mac and Apple TV, each designed, built, tested and released by me alone.</p>
+    </header>
+
+    <div class="apps">
+      <article class="app app--rep" data-rise aria-labelledby="rep-h">
+        <div class="app-text">
+          <div class="app-id">
+            <img class="app-icon" src="assets/img/repertory-icon.webp" alt="" width="64" height="64">
+            <div>
+              <h3 id="rep-h">Repertory</h3>
+              <p class="app-status"><i aria-hidden="true"></i>Live on the App Store</p>
+            </div>
+          </div>
+          <p class="app-line">A film and TV tracker that remembers every night you loved: your watchlist, your history and what to watch tonight, synced privately through your own iCloud.</p>
+          <dl class="app-figs">
+            <div><dt>1,205</dt><dd>automated tests</dd></div>
+            <div><dt>5</dt><dd>Swift packages</dd></div>
+            <div><dt>4</dt><dd>platforms</dd></div>
+          </dl>
+          <p class="app-plat">iPhone · iPad · Mac · Apple TV</p>
+          <div class="app-links">
+            <a class="btn btn--ink" href="https://apps.apple.com/us/app/repertory-movie-tv-tracker/id6838458690"><svg class="i i-apple" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.2 8.4c0-1.5 1.2-2.2 1.3-2.3-.7-1-1.8-1.2-2.2-1.2-.9-.1-1.8.6-2.3.6s-1.2-.5-2-.5c-1 0-2 .6-2.5 1.5-1.1 1.9-.3 4.6.8 6.1.5.7 1.1 1.6 1.9 1.5.8 0 1.1-.5 2-.5s1.2.5 2 .5c.8 0 1.4-.8 1.9-1.5.6-.9.8-1.7.8-1.7s-1.7-.6-1.7-2.5zM9.7 3.9c.4-.5.7-1.2.6-1.9-.6 0-1.3.4-1.8.9-.4.4-.7 1.1-.6 1.8.7.1 1.4-.3 1.8-.8z"/></svg>App Store</a>
+            <a class="btn" href="https://gallowforge.dev/repertory/">Website <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </div>
+        </div>
+        <div class="app-shots" aria-hidden="true">
+          <img src="assets/img/repertory-1.webp" alt="" width="480" height="1043" loading="lazy" decoding="async">
+          <img src="assets/img/repertory-2.webp" alt="" width="480" height="1043" loading="lazy" decoding="async">
+        </div>
+      </article>
+
+      <article class="app app--eth" data-rise aria-labelledby="eth-h">
+        <div class="app-text">
+          <div class="app-id">
+            <img class="app-icon" src="assets/img/ethereal-icon.webp" alt="" width="64" height="64">
+            <div>
+              <h3 id="eth-h">Ethereal</h3>
+              <p class="app-status app-status--soon"><i aria-hidden="true"></i>In TestFlight · coming soon to the App Store</p>
+            </div>
+          </div>
+          <p class="app-line">A daily coach for your meals, your movement and your day. Health data from HealthKit, widgets on every screen, and iCloud sync across all your devices.</p>
+          <dl class="app-figs">
+            <div><dt>773</dt><dd>automated tests</dd></div>
+            <div><dt>12</dt><dd>Swift packages</dd></div>
+            <div><dt>4</dt><dd>platforms</dd></div>
+          </dl>
+          <p class="app-plat">iPhone · iPad · Mac · Apple TV · HealthKit · Widgets · iCloud sync</p>
+          <div class="app-links">
+            <a class="btn btn--ink" href="https://gallowforge.dev/ethereal/">Website <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+          </div>
+        </div>
+        <div class="app-shots" aria-hidden="true">
+          <img src="assets/img/ethereal-1.webp" alt="" width="480" height="1043" loading="lazy" decoding="async">
+          <img src="assets/img/ethereal-2.webp" alt="" width="480" height="1043" loading="lazy" decoding="async">
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ============ HOW I WORK ============ -->
-<section class="sect sect--alt" id="method" aria-labelledby="method-h">
+<section class="sect" id="method" aria-labelledby="method-h">
   <div class="wrap">
     <header class="sect-head">
       <span class="sect-no">How I work</span>
@@ -325,12 +398,12 @@
 </section>
 
 <!-- ============ PROOF WITHOUT EXPOSURE ============ -->
-<section class="sect" id="proof" aria-labelledby="proof-h">
+<section class="sect sect--alt" id="proof" aria-labelledby="proof-h">
   <div class="wrap">
     <header class="sect-head">
       <span class="sect-no">Proof</span>
-      <h2 id="proof-h">The products stay private. <span>The evidence does not.</span></h2>
-      <p>The work itself is kept private. These are the measurements behind it, counted from the projects themselves.</p>
+      <h2 id="proof-h">The source stays private. <span>The evidence does not.</span></h2>
+      <p>The source code stays private, and I am glad to walk through it on a call. These are the measurements behind the work, counted from the projects themselves.</p>
     </header>
 
     <dl class="measures" data-rise>
@@ -345,14 +418,14 @@
     </dl>
 
     <aside class="walk" data-rise>
-      <p><b>Want to see the work itself?</b> I walk through products, code and test results privately, on a call.</p>
-      <a class="btn btn--ink" href="mailto:ali@gallowforge.dev?subject=Walkthrough">Ask for a walkthrough <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+      <p><b>Want to see the code?</b> The source stays private, and I am glad to walk through it, with the tests and their results, on a call.</p>
+      <a class="btn btn--ink" href="mailto:ali@gallowforge.dev?subject=Code%20walkthrough">Book a walkthrough <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
     </aside>
   </div>
 </section>
 
 <!-- ============ TOOLKIT ============ -->
-<section class="sect sect--alt" id="toolkit" aria-labelledby="toolkit-h">
+<section class="sect" id="toolkit" aria-labelledby="toolkit-h">
   <div class="wrap">
     <header class="sect-head">
       <span class="sect-no">Toolkit</span>
@@ -372,7 +445,7 @@
 </section>
 
 <!-- ============ BACKGROUND + ENGAGEMENTS ============ -->
-<section class="sect" id="background" aria-labelledby="bg-h">
+<section class="sect sect--alt" id="background" aria-labelledby="bg-h">
   <div class="wrap two">
     <div class="col">
       <header class="sect-head sect-head--tight">
@@ -430,6 +503,6 @@
   </div>
 </footer>
 
-<script src="assets/main.js?v=cap2" defer></script>
+<script src="assets/main.js?v=apps1" defer></script>
 </body>
 </html>

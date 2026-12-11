@@ -1,7 +1,7 @@
 @font-face { font-family: "Geist"; src: url("fonts/geist.woff2") format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono.woff2") format("woff2"); font-style: normal; font-weight: 400 500; font-display: swap; }
-/* Ali Husain: the portfolio. It opens dark; a switch in the bar turns the lights on.
-   Capabilities first: no product is pictured. Every colour that depends on the theme is a token here. */
+/* Ali Husain: the portfolio. It follows the device: dark or light. The switch in the bar overrides it on this device.
+   Capabilities first, with the shipped apps as proof. Every colour that depends on the theme is a token here. */
 
 :root {
   color-scheme: dark;
@@ -34,6 +34,18 @@
   --draw-grid: rgba(214, 224, 240, .14);
   --cell: rgba(214, 224, 240, .05);
 
+  /* the app panels */
+  --panel: linear-gradient(180deg, #11161e, #0c1016);
+  --panel-edge: rgba(196, 210, 232, .12);
+  --panel-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7);
+  --shot-edge: rgba(214, 224, 240, .16);
+  --shot-shadow: 0 26px 50px -16px rgba(0, 0, 0, .8);
+  --rep: 255, 168, 56;                      /* Repertory's amber */
+  --eth: 64, 214, 146;                      /* Ethereal's green */
+  --rep-ink: #ffb54d;
+  --eth-ink: #5fe0a2;
+  --glow-a: .16;
+
   --sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --wrap: 1296px;
@@ -42,7 +54,49 @@
   --nav-gap: clamp(16px, 2.2vw, 30px);
 }
 
-/* The light theme: cool paper, the same ink. */
+/* The light theme: cool paper, the same ink. It applies when the device is light (unless the switch chose dark),
+   and when the switch chose light. The two blocks hold the same tokens. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #f6f7f9;
+    --bg-1: #eef1f5;
+    --bg-2: #e7ebf1;
+    --ink: #0b0e13;
+    --body: #36404d;
+    --muted: #5a6370;
+    --faint: #666f7c;
+    --h-2: #737d8b;
+    --line: rgba(16, 24, 40, .11);
+    --line-2: rgba(16, 24, 40, .2);
+    --line-3: rgba(16, 24, 40, .34);
+    --tint: rgba(16, 24, 40, .05);
+    --ok: #0f783a;
+    --glow: 15, 120, 58;
+    --cool: 60, 90, 200;
+    --bar: rgba(246, 247, 249, .84);
+    --focus: #0b0e13;
+    --on-ink: #ffffff;
+    --ink-hover: #262d39;
+    --plate: linear-gradient(150deg, #ffffff, #eef1f6 70%);
+    --plate-edge: rgba(16, 24, 40, .16);
+    --plate-shadow: 0 2cqw 4cqw -1.6cqw rgba(16, 24, 40, .28);
+    --draw: rgba(20, 28, 42, .66);
+    --draw-soft: rgba(20, 28, 42, .3);
+    --draw-grid: rgba(20, 28, 42, .14);
+    --cell: rgba(20, 28, 42, .035);
+    --panel: linear-gradient(180deg, #ffffff, #fbfcfd);
+    --panel-edge: rgba(16, 24, 40, .12);
+    --panel-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 18px 40px -24px rgba(16, 24, 40, .22);
+    --shot-edge: rgba(16, 24, 40, .14);
+    --shot-shadow: 0 22px 44px -18px rgba(16, 24, 40, .38);
+    --rep: 214, 128, 16;
+    --eth: 22, 160, 104;
+    --rep-ink: #a35c00;
+    --eth-ink: #0d7a4f;
+    --glow-a: .13;
+  }
+}
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: #f6f7f9;
@@ -71,6 +125,16 @@
   --draw-soft: rgba(20, 28, 42, .3);
   --draw-grid: rgba(20, 28, 42, .14);
   --cell: rgba(20, 28, 42, .035);
+  --panel: linear-gradient(180deg, #ffffff, #fbfcfd);
+  --panel-edge: rgba(16, 24, 40, .12);
+  --panel-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 18px 40px -24px rgba(16, 24, 40, .22);
+  --shot-edge: rgba(16, 24, 40, .14);
+  --shot-shadow: 0 22px 44px -18px rgba(16, 24, 40, .38);
+  --rep: 214, 128, 16;
+  --eth: 22, 160, 104;
+  --rep-ink: #a35c00;
+  --eth-ink: #0d7a4f;
+  --glow-a: .13;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -190,6 +254,41 @@ h2 { color: var(--ink); font-size: clamp(30px, 4vw, 52px); line-height: 1.04; le
 .cap-figs dt { color: var(--ink); font-size: 24px; font-weight: 600; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
 .cap-figs dd { margin-top: 7px; font-size: 13px; line-height: 1.4; color: var(--muted); }
 
+/* Hero: the shipped apps, one line under the buttons. */
+.shipped { display: inline-flex; align-items: center; gap: 12px; margin-top: 26px; padding: 6px 14px 6px 6px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: var(--muted); transition: border-color .2s, background .2s, color .2s; }
+.shipped:hover { border-color: var(--line-2); background: var(--tint); color: var(--body); }
+.shipped b { color: var(--ink); font-weight: 560; }
+.shipped-icons { display: flex; flex: none; }
+.shipped-icons img { width: 28px; height: 28px; border-radius: 23%; box-shadow: 0 0 0 1px var(--line-2), 0 0 0 3px var(--bg); }
+.shipped-icons img + img { margin-left: -6px; }
+.shipped .i { color: var(--muted); }
+
+/* Apps: one panel per app, the words on the left, two screens rising from the bottom edge on the right. */
+.apps { display: grid; gap: clamp(20px, 2.4vw, 32px); }
+.app { --hue: var(--rep); --hue-ink: var(--rep-ink); position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); border: 1px solid var(--panel-edge); border-radius: 24px; overflow: hidden; isolation: isolate;
+  background: radial-gradient(70% 110% at 88% 0%, rgba(var(--hue), var(--glow-a)), transparent 65%), var(--panel); box-shadow: var(--panel-shadow); }
+.app--eth { --hue: var(--eth); --hue-ink: var(--eth-ink); }
+.app::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--hue), .55) 70%, transparent); z-index: 1; }
+.app-text { padding: clamp(28px, 3.6vw, 52px); display: flex; flex-direction: column; }
+.app-id { display: flex; align-items: center; gap: 18px; }
+.app-icon { width: 64px; height: 64px; flex: none; border-radius: 23%; box-shadow: 0 0 0 1px var(--line-2), 0 10px 24px -10px rgba(var(--hue), .55); }
+.app h3 { color: var(--ink); font-size: clamp(28px, 2.6vw, 36px); line-height: 1.05; letter-spacing: -.035em; font-weight: 620; }
+.app-status { display: flex; align-items: flex-start; gap: 8px; line-height: 1.35; margin-top: 8px; font-size: 14px; color: var(--hue-ink); font-weight: 520; }
+.app-status i { width: 7px; height: 7px; margin-top: .42em; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px rgba(var(--hue), .16); flex: none; }
+.app-status--soon i { background: transparent; border: 1.5px solid currentColor; }
+.app-line { margin-top: 24px; max-width: 30em; color: var(--body); font-size: clamp(16.5px, 1.35vw, 18.5px); line-height: 1.55; text-wrap: pretty; }
+.app-figs { display: grid; grid-template-columns: repeat(3, minmax(0, max-content)); gap: 0 clamp(24px, 3vw, 44px); margin-top: 28px; padding-top: 20px; border-top: 1px dashed var(--line-2); }
+.app-figs dt { color: var(--ink); font-size: clamp(26px, 2.4vw, 32px); font-weight: 600; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.app-figs dd { margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+.app-plat { margin-top: 22px; font: 500 12px/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.app-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 28px; }
+.app-links .i-apple { width: 15px; height: 15px; fill: currentColor; stroke: none; opacity: 1; margin-top: -2px; }
+.app-shots { position: relative; contain: size; display: flex; justify-content: center; align-items: flex-start; gap: 5%; padding: clamp(36px, 4vw, 56px) clamp(20px, 3vw, 44px) 0; }
+.app-shots img { width: min(44%, 232px); height: auto; border-radius: clamp(18px, 2.3vw, 32px); border: 1px solid var(--shot-edge); box-shadow: var(--shot-shadow); background: #000; transition: transform 1s var(--ease); }
+.app-shots img + img { margin-top: 48px; }
+.app:hover .app-shots img { transform: translateY(-6px); }
+.app:hover .app-shots img + img { transform: translateY(-10px); }
+
 /* How I work: five steps on a line, then the bar every step answers to. */
 .flow { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
 .flow::before { content: ""; position: absolute; left: 20px; right: calc((100% - 80px) / 5 - 20px); top: 20px; height: 1px; background: linear-gradient(90deg, var(--line-3), var(--line-2) 60%, rgba(var(--glow), .55)); }
@@ -279,6 +378,9 @@ h2 { color: var(--ink); font-size: clamp(30px, 4vw, 52px); line-height: 1.04; le
   .measures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .two { grid-template-columns: 1fr; }
+  .app { grid-template-columns: 1fr; }
+  .app-shots { height: clamp(300px, 62vw, 440px); padding-top: 4px; }
+  .app-shots img { width: min(40%, 220px); }
 }
 @media (max-width: 640px) {
   .top-in { height: 56px; gap: 12px; }
@@ -307,6 +409,15 @@ h2 { color: var(--ink); font-size: clamp(30px, 4vw, 52px); line-height: 1.04; le
   .found li { grid-template-columns: 1fr; gap: 3px; }
   .walk { padding: 20px; }
   .walk .btn { width: 100%; justify-content: center; }
+  .shipped { font-size: 13px; padding-right: 12px; border-radius: 18px; }
+  .shipped > .i { display: none; }
+  .app-id { gap: 14px; }
+  .app-icon { width: 56px; height: 56px; }
+  .app-status { font-size: 13px; }
+  .app-figs { gap: 0 22px; }
+  .app-shots { height: 74vw; }
+  .app-shots img { width: 41%; border-radius: 18px; }
+  .app-shots img + img { margin-top: 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
