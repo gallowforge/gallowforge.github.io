@@ -12,8 +12,8 @@
 <script>
   // Old addresses (project pages and demos that are no longer published) go to the home page.
   if (location.pathname !== '/404.html') location.replace('/');
-  // The page follows the device, or the theme chosen on the portfolio.
-  (function () { var t = null; try { t = localStorage.getItem('portfolio:theme'); } catch (e) {} if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', t); })();
+  // The page uses the theme chosen on the portfolio (System, Light or Dark); System follows the device, live.
+  (function () { var r = document.documentElement, m = null; try { m = localStorage.getItem('portfolio:theme'); } catch (e) {} if (m !== 'light' && m !== 'dark') m = 'system'; var q = matchMedia('(prefers-color-scheme: light)'); var set = function () { r.setAttribute('data-theme', m === 'system' ? (q.matches ? 'light' : 'dark') : m); }; set(); if (m === 'system') { if (q.addEventListener) q.addEventListener('change', set); else if (q.addListener) q.addListener(set); } else { var s = document.querySelector('meta[name="color-scheme"]'); if (s) s.content = m; document.querySelectorAll('meta[name="theme-color"]').forEach(function (x) { x.removeAttribute('media'); x.content = m === 'light' ? '#f6f7f9' : '#07090c'; }); } })();
 </script>
 <style>
   @font-face { font-family: "Geist"; src: url("/assets/fonts/geist.woff2") format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }
