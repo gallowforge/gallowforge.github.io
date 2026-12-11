@@ -4,40 +4,59 @@
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.classList.add('js');
 
-  // The page follows the device, light or dark. The switch in the bar overrides it, and the choice is kept on this
-  // device. Choosing the theme the device already uses clears the override, so the page follows the device again.
+  // Theme: System (the default, follows the device live), Light or Dark. Light and Dark are kept on this device;
+  // System keeps nothing. The control is a radio group: click a mode, or use the arrow keys.
   var KEY = 'portfolio:theme';
   var COLOR = { light: '#f6f7f9', dark: '#07090c' };
   var sys = window.matchMedia ? matchMedia('(prefers-color-scheme: light)') : null;
-  var themeBtn = document.querySelector('[data-theme-switch]');
+  var seg = document.querySelector('[data-theme-seg]');
+  var modeBtns = seg ? [].slice.call(seg.querySelectorAll('[data-mode]')) : [];
   var metaScheme = document.querySelector('meta[name="color-scheme"]');
   var metaColors = [].slice.call(document.querySelectorAll('meta[name="theme-color"]'));
-  var systemTheme = function () { return sys && sys.matches ? 'light' : 'dark'; };
-  var kept = function () { try { var t = localStorage.getItem(KEY); return t === 'light' || t === 'dark' ? t : null; } catch (e) { return null; } };
-  var apply = function () {
-    var chosen = kept(), theme = chosen || systemTheme();
+  metaColors.forEach(function (m) { if (!m.hasAttribute('data-media')) m.setAttribute('data-media', m.getAttribute('media') || ''); });
+  var kept = function () { try { var t = localStorage.getItem(KEY); return t === 'light' || t === 'dark' ? t : 'system'; } catch (e) { return 'system'; } };
+  var mode = kept();
+  var apply = function (swap) {
+    var theme = mode === 'system' ? (sys && sys.matches ? 'light' : 'dark') : mode;
+    if (swap) root.classList.add('theme-swap');
     root.setAttribute('data-theme', theme);
-    if (metaScheme) metaScheme.content = chosen || 'light dark';
+    root.setAttribute('data-theme-mode', mode);
+    if (metaScheme) metaScheme.content = mode === 'system' ? 'light dark' : mode;
     metaColors.forEach(function (m) {
-      if (!m.dataset.media) m.dataset.media = m.getAttribute('media') || '';
-      if (chosen) { m.removeAttribute('media'); m.content = COLOR[chosen]; }
-      else { m.setAttribute('media', m.dataset.media); m.content = /light/.test(m.dataset.media) ? COLOR.light : COLOR.dark; }
+      var media = m.getAttribute('data-media');
+      if (mode === 'system') { if (media) m.setAttribute('media', media); m.content = /light/.test(media) ? COLOR.light : COLOR.dark; }
+      else { m.removeAttribute('media'); m.content = COLOR[mode]; }
     });
-    if (themeBtn) themeBtn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+    modeBtns.forEach(function (b) {
+      var on = b.dataset.mode === mode;
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    if (seg) seg.setAttribute('title', 'Theme: ' + (mode === 'system' ? 'System (now ' + theme + ')' : mode === 'light' ? 'Light' : 'Dark'));
+    if (swap) { void root.offsetWidth; requestAnimationFrame(function () { root.classList.remove('theme-swap'); }); }
   };
-  apply();
+  var choose = function (next, focus) {
+    mode = next;
+    try { if (mode === 'system') localStorage.removeItem(KEY); else localStorage.setItem(KEY, mode); } catch (e) {}
+    apply(true);
+    if (focus) modeBtns.forEach(function (b) { if (b.dataset.mode === mode) b.focus(); });
+  };
+  apply(false);
   if (sys) {
-    var onSys = function () { if (!kept()) { root.classList.add('theme-swap'); apply(); void root.offsetWidth; requestAnimationFrame(function () { root.classList.remove('theme-swap'); }); } };
+    var onSys = function () { if (mode === 'system') apply(true); };
     if (sys.addEventListener) sys.addEventListener('change', onSys); else if (sys.addListener) sys.addListener(onSys);
   }
-  if (themeBtn) themeBtn.addEventListener('click', function () {
-    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    try { if (next === systemTheme()) localStorage.removeItem(KEY); else localStorage.setItem(KEY, next); } catch (e) {}
-    root.classList.add('theme-swap');
-    apply();
-    if (!kept()) root.setAttribute('data-theme', next);
-    void root.offsetWidth;
-    requestAnimationFrame(function () { root.classList.remove('theme-swap'); });
+  // Another tab changed the choice: follow it.
+  window.addEventListener('storage', function (e) { if (e.key === KEY || e.key === null) { mode = kept(); apply(true); } });
+  modeBtns.forEach(function (b, i) {
+    b.addEventListener('click', function () { choose(b.dataset.mode, false); });
+    b.addEventListener('keydown', function (e) {
+      var step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+      var to = e.key === 'Home' ? 0 : e.key === 'End' ? modeBtns.length - 1 : step ? (i + step + modeBtns.length) % modeBtns.length : -1;
+      if (to < 0) return;
+      e.preventDefault();
+      choose(modeBtns[to].dataset.mode, true);
+    });
   });
 
   // An old anchor that no longer exists on this page lands on the work section.
