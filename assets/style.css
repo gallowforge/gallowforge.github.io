@@ -262,7 +262,7 @@ h2 { color: var(--ink); font-size: clamp(30px, 4vw, 52px); line-height: 1.04; le
 .shipped b { color: var(--ink); font-weight: 560; }
 .shipped-icons { display: flex; flex: none; }
 .shipped-icons img { width: 28px; height: 28px; border-radius: 23%; box-shadow: 0 0 0 1px var(--line-2), 0 0 0 3px var(--bg); }
-.shipped-icons img + img { margin-left: -6px; }
+.shipped-icons img[src*="ethereal"] { margin-left: -6px; }
 .shipped .i { color: var(--muted); }
 
 /* Apps: one panel per app, each with its own light. The words on top, then the app on all four of its screens,
@@ -297,7 +297,7 @@ h2 { color: var(--ink); font-size: clamp(30px, 4vw, 52px); line-height: 1.04; le
 .screens::after { content: ""; position: absolute; left: -4%; right: -4%; bottom: 0; height: 9cqw; z-index: -1;
   background: radial-gradient(50% 60% at 50% 100%, rgba(var(--hue), .1), transparent 70%); }
 .dev { position: absolute; filter: drop-shadow(0 1.6cqw 2cqw rgba(0, 0, 0, .45)); transition: transform 1.1s var(--ease); }
-.app--eth .dev { filter: drop-shadow(0 1.4cqw 1.8cqw rgba(16, 40, 30, .28)); }
+
 .dev .scr { background: #08090a; box-shadow: inset 0 0 0 .08cqw rgba(255, 255, 255, .14), 0 0 0 .08cqw rgba(0, 0, 0, .5); }
 .dev img { display: block; width: 100%; height: auto; }
 .tv { width: 64%; left: 18%; top: 0; }
@@ -392,7 +392,7 @@ h2 { color: var(--ink); font-size: clamp(30px, 4vw, 52px); line-height: 1.04; le
 }
 @media (max-width: 960px) {
   .hero-in { grid-template-columns: 1fr; }
-  .scene { max-width: 620px; width: 100%; justify-self: center; margin-top: -2vw; }
+  .scene { max-width: 620px; width: 100%; justify-self: center; margin-top: 4vw; }
   .proof-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .proof-row > div:nth-child(3) { padding-left: 0; border-left: 0; }
   .proof-row > div:nth-child(n+3) { margin-top: 18px; border-top: 1px solid var(--line); }
@@ -423,7 +423,7 @@ h2 { color: var(--ink); font-size: clamp(30px, 4vw, 52px); line-height: 1.04; le
   h1 { font-size: clamp(36px, 10.6vw, 48px); }
   .hero-cta { gap: 8px; }
   .hero-cta .mail { width: 100%; justify-content: space-between; }
-  .scene { margin: -18px -8px -30px; width: calc(100% + 16px); }
+  .scene { margin: 48px -8px -10px; width: calc(100% + 16px); }
   .stage { aspect-ratio: 1 / .9; }
   .stack { transform: translateY(9cqw) rotateX(57deg) rotateZ(-38deg); }
   .proof-row > div { padding-right: 12px; }
@@ -467,3 +467,16 @@ h2 { color: var(--ink); font-size: clamp(30px, 4vw, 52px); line-height: 1.04; le
   .ipad { width: 26%; right: 13%; }
   .phone { width: 13%; right: 0; }
 }
+@media (hover: none) { .scene:hover .stack { --gap: 1; } }
+
+/* Light and dark: every app screen and icon comes in both, and the one for the site's theme is shown.
+   The panels change with it: Repertory goes from a dark cinema to a warm, lit foyer; Ethereal from morning to night. */
+:root[data-theme="dark"] .lt, :root[data-theme="dark"] [data-lt],
+:root[data-theme="light"] .dk, :root[data-theme="light"] [data-dk] { display: none !important; }
+:root[data-theme="light"] .app--rep { --hue: 214, 128, 16; --hue-ink: #a35c00; --ink: #1d150d; --body: #4f4236; --muted: #7b6c5d; --line-2: rgba(70, 45, 20, .16); --line-3: rgba(70, 45, 20, .3); --tint: rgba(70, 45, 20, .05); --on-ink: #fff; --ink-hover: #3b2b1b;
+  color-scheme: light; border-color: rgba(70, 45, 20, .12);
+  background: linear-gradient(180deg, #fffaf3 0%, #f8f0e4 55%, #f0e4d3 100%); }
+:root[data-theme="dark"] .app--eth { --hue: 64, 214, 146; --hue-ink: #5fe0a2; --ink: #eef6f2; --body: #b2c3bb; --muted: #7e9088; --line-2: rgba(200, 240, 220, .14); --line-3: rgba(200, 240, 220, .28); --tint: rgba(200, 240, 220, .06); --on-ink: #07110c; --ink-hover: #fff;
+  color-scheme: dark; border-color: rgba(200, 240, 220, .1);
+  background: linear-gradient(180deg, #0f1c17 0%, #0a120f 50%, #0c1713 100%); }
+:root[data-theme="light"] .dev { filter: drop-shadow(0 1.4cqw 1.8cqw rgba(40, 30, 20, .26)); }
