@@ -18,6 +18,7 @@
   --line-3: rgba(196, 210, 232, .3);
   --tint: rgba(196, 210, 232, .07);
   --ok: #58de86;
+  --warn: #f0a35e;
   --glow: 88, 222, 134;                     /* the green of a passing check, as rgb parts */
   --cool: 140, 170, 255;                    /* the cool light on the plates */
   --bar: rgba(7, 9, 12, .82);
@@ -72,6 +73,8 @@
     --line-3: rgba(16, 24, 40, .34);
     --tint: rgba(16, 24, 40, .05);
     --ok: #0f783a;
+  --warn: #a2560a;
+    --warn: #a2560a;
     --glow: 15, 120, 58;
     --cool: 60, 90, 200;
     --bar: rgba(246, 247, 249, .84);
@@ -322,6 +325,48 @@ h2 { color: var(--ink); font-size: clamp(30px, 4vw, 52px); line-height: 1.04; le
 .stage-cap { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; padding: 18px clamp(24px, 3.8vw, 56px) clamp(22px, 2.6vw, 32px); border-top: 1px solid var(--line-2); color: var(--body); font-size: 14.5px; }
 .stage-cap span { font: 500 11.5px/1.6 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 
+/* Open source: each tool on its own row between hairlines, the words on one side and the real screen on the other.
+   The screens are straight captures of the running tool, in the site's theme. Nothing is staged. */
+.tools { border-top: 1px solid var(--line-2); }
+.tool { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 15fr); gap: 32px clamp(32px, 5vw, 88px); align-items: center; padding: clamp(40px, 5vw, 72px) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 76px; }
+.tool:nth-child(even) { grid-template-columns: minmax(0, 15fr) minmax(0, 9fr); }
+.tool:nth-child(even) .tool-text { order: 2; }
+.tool-kind { font: 500 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tool h3 { margin-top: 14px; color: var(--ink); font-size: clamp(30px, 3vw, 42px); line-height: 1.05; letter-spacing: -.035em; font-weight: 620; }
+.tool-say { margin-top: 10px; color: var(--ink); font-size: clamp(17.5px, 1.5vw, 21px); line-height: 1.35; letter-spacing: -.02em; font-weight: 500; text-wrap: balance; }
+.tool-line { margin-top: 16px; max-width: 33em; font-size: 16px; line-height: 1.62; text-wrap: pretty; }
+.tool-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 26px; padding-top: 20px; border-top: 1px dashed var(--line-2); }
+.tool-figs dt { color: var(--ink); font-size: 26px; font-weight: 600; letter-spacing: -.035em; line-height: 1; font-variant-numeric: tabular-nums; }
+.tool-figs dd { margin-top: 8px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.tool-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.tool-shot { position: relative; container-type: inline-size; padding-bottom: 6cqw; }
+.win, .ph { overflow: hidden; background: var(--bg-2); border: 1px solid var(--shot-edge); box-shadow: var(--shot-shadow); }
+.win { border-radius: 1.5cqw; }
+.ph { position: absolute; right: 3.5cqw; bottom: 0; width: 18.5cqw; border-radius: 2.8cqw; transition: transform 1.1s var(--ease); }
+.win img, .ph img { display: block; width: 100%; height: auto; }
+.tool:hover .ph { transform: translateY(-1cqw); }
+.tool-shot figcaption { position: absolute; left: 0; bottom: 0; max-width: 68cqw; font-size: 13.5px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+
+/* The four command-line tools: a few words and a real session each. */
+.minis-h { margin-top: clamp(48px, 6vw, 80px); color: var(--ink); font-size: clamp(21px, 2vw, 27px); line-height: 1.15; letter-spacing: -.03em; font-weight: 600; }
+.minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(32px, 5vw, 88px); margin-top: clamp(20px, 2.4vw, 32px); border-top: 1px solid var(--line-2); }
+.mini { display: grid; align-content: start; padding: clamp(28px, 3.2vw, 40px) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 76px; }
+.mini h4 { margin: 12px 0 0; color: var(--ink); font-size: 24px; line-height: 1.1; letter-spacing: -.03em; font-weight: 620; }
+.mini-line { margin-top: 10px; font-size: 15.5px; line-height: 1.6; text-wrap: pretty; }
+.term { margin: 20px 0 0; padding: 16px 18px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--bg-2); color: var(--body); font: 400 12px/1.6 var(--mono); overflow-x: auto; white-space: pre; tab-size: 2; }
+.term code { font: inherit; }
+.term .p { color: var(--faint); }
+.term .c { color: var(--ink); }
+.term .k { color: var(--ok); }
+.term .w { color: var(--warn); }
+.mini-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 18px; justify-self: start; color: var(--ink); font-weight: 520; font-size: 15px; }
+.mini-link .i { color: var(--muted); }
+.mini-link:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-3); }
+.cap-see { margin-top: 18px; font-size: 14px; color: var(--muted); }
+.cap-see a { color: var(--ink); border-bottom: 1px solid var(--line-3); transition: border-color .2s; }
+.cap-see a:hover { border-color: var(--ink); }
+.walk-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
 /* How I work: five steps on a line, then the bar every step answers to. */
 .flow { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
 .flow::before { content: ""; position: absolute; left: 20px; right: calc((100% - 80px) / 5 - 20px); top: 20px; height: 1px; background: linear-gradient(90deg, var(--line-3), var(--line-2) 60%, rgba(var(--glow), .55)); }
@@ -410,6 +455,9 @@ h2 { color: var(--ink); font-size: clamp(30px, 4vw, 52px); line-height: 1.04; le
   .measures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .two { grid-template-columns: 1fr; }
+  .tool, .tool:nth-child(even) { grid-template-columns: 1fr; gap: 30px; }
+  .tool:nth-child(even) .tool-text { order: 0; }
+  .minis { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .top-in { height: 56px; gap: 10px; }
@@ -439,6 +487,18 @@ h2 { color: var(--ink); font-size: clamp(30px, 4vw, 52px); line-height: 1.04; le
   .found li { grid-template-columns: 1fr; gap: 3px; }
   .walk { padding: 20px; }
   .walk .btn { width: 100%; justify-content: center; }
+  .walk-links { width: 100%; }
+  .tool-figs { gap: 12px; }
+  .tool-figs dt { font-size: 22px; }
+  .tool-figs dd { font-size: 12.5px; }
+  .tool-shot { padding-bottom: 0; }
+  .tool-shot figcaption { position: static; max-width: none; margin-top: 14px; }
+  /* On a phone the phone capture is the readable one: show it alone, at a native size. */
+  .tool-shot .win { display: none; }
+  .tool-shot .ph { position: static; width: min(72cqw, 300px); margin: 0 auto; border-radius: 26px; transition: none; }
+  .tool:hover .ph { transform: none; }
+  .tool-shot--term .win { display: block; }
+  .term { font-size: 11.5px; padding: 14px; }
   .shipped { font-size: 13px; padding-right: 12px; border-radius: 18px; }
   .shipped > .i { display: none; }
   .app-id { gap: 14px; }
