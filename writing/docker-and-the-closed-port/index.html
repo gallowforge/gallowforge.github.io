@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your firewall says the port is closed. Docker disagrees. · Ali Husain</title>
+<meta name="description" content="A port ufw never allowed still answers the internet once Docker publishes it. Why the kernel does that, and how Seaward finds it and proves its answer.">
+<meta name="author" content="Ali Husain">
+<script>if(location.hostname==="gallowforge.github.io")location.replace("https://gallowforge.dev"+location.pathname+location.search+location.hash)</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07090c" media="(prefers-color-scheme: dark)">
+<script>(function(){var r=document.documentElement,m=null;try{m=localStorage.getItem("portfolio:theme")}catch(e){}if(m!=="light"&&m!=="dark")m="system";var t=m==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):m;r.setAttribute("data-theme",t);r.setAttribute("data-theme-mode",m);if(m!=="system"){var s=document.querySelector('meta[name="color-scheme"]');if(s)s.content=m;document.querySelectorAll('meta[name="theme-color"]').forEach(function(x){x.setAttribute("data-media",x.getAttribute("media")||"");x.removeAttribute("media");x.content=m==="light"?"#f6f7f9":"#07090c"})}})()</script>
+<link rel="canonical" href="https://gallowforge.dev/writing/docker-and-the-closed-port/">
+<link rel="author" href="https://gallowforge.dev/">
+<link rel="alternate" type="text/markdown" href="https://gallowforge.dev/writing/docker-and-the-closed-port/article.md" title="This article as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ali Husain">
+<meta property="og:title" content="Your firewall says the port is closed. Docker disagrees.">
+<meta property="og:description" content="A port ufw never allowed still answers the internet once Docker publishes it. Why the kernel does that, and how Seaward finds it and proves its answer.">
+<meta property="og:url" content="https://gallowforge.dev/writing/docker-and-the-closed-port/">
+<meta property="og:image" content="https://gallowforge.dev/writing/docker-and-the-closed-port/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The chart of the sample server in Seaward&#x27;s demo page: ports 5432, 6379 and 8081 cross the shoreline in magenta although the column for ufw says not allowed, followed by the four ports ufw allows.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your firewall says the port is closed. Docker disagrees.">
+<meta name="twitter:description" content="A port ufw never allowed still answers the internet once Docker publishes it. Why the kernel does that, and how Seaward finds it and proves its answer.">
+<meta name="twitter:image" content="https://gallowforge.dev/writing/docker-and-the-closed-port/og.jpg">
+<meta name="twitter:image:alt" content="The chart of the sample server in Seaward&#x27;s demo page: ports 5432, 6379 and 8081 cross the shoreline in magenta although the column for ufw says not allowed, followed by the four ports ufw allows.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://gallowforge.dev/writing/docker-and-the-closed-port/#article","headline":"Your firewall says the port is closed. Docker disagrees.","description":"A port ufw never allowed still answers the internet once Docker publishes it. Why the kernel does that, and how Seaward finds it and proves its answer.","url":"https://gallowforge.dev/writing/docker-and-the-closed-port/","mainEntityOfPage":"https://gallowforge.dev/writing/docker-and-the-closed-port/","inLanguage":"en","wordCount":1453,"author":{"@id":"https://gallowforge.dev/#ali"},"about":{"@type":"SoftwareSourceCode","@id":"https://gallowforge.dev/#seaward","name":"Seaward","codeRepository":"https://github.com/gallowforge/seaward"},"keywords":["linux","firewall","docker","netfilter","testing"],"image":"https://gallowforge.dev/writing/docker-and-the-closed-port/og.jpg","isPartOf":{"@id":"https://gallowforge.dev/#site"}}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=1224e">
+<noscript><style>.theme-seg { display: none; } [data-rise] { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="Ali Husain, home page">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M6.6 14.2H59.8V25.8H27.6Z"/><path d="M30.2 33.2H49.8L59 49.8H21Z"/></svg>
+      <span class="brand-name">Ali Husain</span>
+      <span class="brand-role">Software engineer and product designer</span>
+    </a>
+    <div class="theme-seg" role="radiogroup" aria-label="Theme" data-theme-seg>
+      <button type="button" role="radio" aria-checked="true" data-mode="system" aria-label="System theme" title="System theme: follows your device"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="2.6" width="12.4" height="8.4" rx="1.4"/><path d="M5.6 13.6h4.8M8 11v2.6"/></svg></button>
+      <button type="button" role="radio" aria-checked="false" data-mode="light" aria-label="Light theme" title="Light theme"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1"/></svg></button>
+      <button type="button" role="radio" aria-checked="false" data-mode="dark" aria-label="Dark theme" title="Dark theme"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.8 9.1A6 6 0 1 1 6.9 2.2a4.7 4.7 0 0 0 6.9 6.9z"/></svg></button>
+    </div>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="/#build">What I build</a></li>
+        <li><a href="/#apps">Apps</a></li>
+        <li><a href="/#open">Open source</a></li>
+        <li><a href="/writing/" class="is-on">Writing</a></li>
+        <li><a href="/#method">How I work</a></li>
+        <li><a href="/#proof">Proof</a></li>
+        <li><a href="/#toolkit">Toolkit</a></li>
+        <li><a class="nav-cta" href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="post">
+  <header class="wrap post-head">
+    <p class="sect-no"><a href="/writing/">Writing</a></p>
+    <h1>Your firewall says the port is closed. <span>Docker disagrees.</span></h1>
+    <p class="post-lede">A firewall front end reports what it was told to allow, the kernel decides from the rules that are loaded, and one published container port shows how far apart the two can be.</p>
+  </header>
+
+  <div class="wrap">
+    <div class="post-grid">
+      <aside class="post-side" aria-label="About this article">
+        <p class="tool-kind">The tool</p>
+        <p class="post-tool"><a href="/#seaward">Seaward</a></p>
+        <p class="post-tool-say">What a Linux server really exposes.</p>
+        <div class="tool-links">
+          <a class="btn btn--ink" href="https://github.com/gallowforge/seaward">Source <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+          <a class="btn" href="https://gallowforge.dev/seaward/">Live demo <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+        </div>
+        <dl class="post-facts">
+        <div><dt>Reading time</dt><dd>8 minutes</dd></div>
+        <div><dt>Written by</dt><dd><a href="/" rel="author">Ali Husain</a></dd></div>
+        <div><dt>Topics</dt><dd>linux · firewall · docker · netfilter · testing</dd></div>
+        </dl>
+      </aside>
+
+      <div class="prose">
+<h2 id="five-ports-on-the-list-seven-that-answer">Five ports on the list, seven that answer</h2>
+<p>Seaward's repository ships an invented server, <code>shop-1</code>, as a snapshot: one text file with the output of the usual listing commands (<code>iptables-save</code>, <code>ss</code>, <code>ip</code>, <code>docker ps</code>, <code>ufw status verbose</code>). Every command below runs from the repository root, on that file. This is what ufw reports on that server:</p>
+<pre class="term" tabindex="0"><code><span class="p">$</span> <span class="c">sed -n '/^### ufw-status/,$p' samples/shop-1.snapshot</span>
+### ufw-status
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     LIMIT IN    Anywhere
+80/tcp                     ALLOW IN    Anywhere
+443/tcp                    ALLOW IN    Anywhere
+9100/tcp                   ALLOW IN    198.51.100.0/24            # monitoring
+8443/tcp                   ALLOW IN    Anywhere
+<span class="x">[...]</span></code></pre>
+<p>Incoming traffic is denied by default and five ports are let in. No database is on the list. Seaward reads the same file and follows a packet through the rules the kernel has loaded:</p>
+<pre class="term" tabindex="0"><code><span class="p">$</span> <span class="c">bin/seaward scan -f samples/shop-1.snapshot</span>
+seaward  shop-1
+
+7 ports can be reached from outside. ufw allows only 4 of them.
+Docker publishes the other 3 with rules of its own, which never pass
+ufw's list.
+
+EXPOSED  tcp 5432  postgres in container db (postgres:16)
+  Reachable from the internet. ufw does not allow it.
+  reached by  the internet (IPv4 only)
+  why         A rule in chain DOCKER of table nat sends it on to
+              172.18.0.2:5432, container db. From there it is forwarded, not
+              delivered to this machine, so the INPUT chain, where ufw keeps
+              its list, never sees it.
+  rewritten   nat DOCKER
+              -A DOCKER ! -i br-4c2f9a71d0e3 -p tcp -m tcp --dport 5432
+                -j DNAT --to-destination 172.18.0.2:5432
+  decided by  filter DOCKER
+              -A DOCKER -d 172.18.0.2/32 ! -i br-4c2f9a71d0e3
+                -o br-4c2f9a71d0e3 -p tcp -m tcp --dport 5432 -j ACCEPT
+
+<span class="x">[...]</span></code></pre>
+<p>Two more ports follow in the same form: 6379, a cache, and 8081, an admin page. The fifth port on ufw's list, 8443, has nothing listening. So seven ports can be reached from outside and ufw allowed four of them. ufw is not wrong about anything it says. It was never asked about the other three.</p>
+<figure class="fig">
+  <div class="fig-in"><a class="lt" href="figure-1-light.webp"><img src="figure-1-light.webp" alt="The chart of the sample server in Seaward&#x27;s demo page: ports 5432, 6379 and 8081 cross the shoreline in magenta although the column for ufw says not allowed, followed by the four ports ufw allows." width="2240" height="1486" loading="lazy"></a><a class="dk" href="figure-1-dark.webp"><img src="figure-1-dark.webp" alt="The chart of the sample server in Seaward&#x27;s demo page: ports 5432, 6379 and 8081 cross the shoreline in magenta although the column for ufw says not allowed, followed by the four ports ufw allows." width="2240" height="1486" loading="lazy"></a></div>
+</figure>
+<h2 id="why-ufw-is-never-asked">Why ufw is never asked</h2>
+<p>Netfilter gives the kernel a few fixed hooks on a packet's path. An arriving packet passes the prerouting hook. Then the routing code decides whether it is for this machine or for another one. The first kind passes the input hook, the second the forward hook, never both. The <a href="https://www.netfilter.org/documentation/HOWTO/netfilter-hacking-HOWTO-3.html">netfilter architecture notes</a> draw this fork.</p>
+<p>Destination NAT sits before the fork. The <a href="https://www.netfilter.org/documentation/HOWTO/NAT-HOWTO-6.html">netfilter NAT HOWTO</a> says it is done in the PREROUTING chain, just as the packet comes in, so routing and packet filtering see the packet going to its new destination.</p>
+<p>Docker publishes a port with these two facts. Its page on <a href="https://docs.docker.com/engine/network/firewall-iptables/">Docker with iptables</a> says it creates a chain <code>DOCKER</code> in the nat table for port mapping, and adds rules to FORWARD that jump to its own chains. On <code>shop-1</code>, a packet for port 5432 has its destination rewritten to <code>172.18.0.2</code>, the container. That is not one of the machine's own addresses, so routing sends the packet to the forward hook. ufw keeps its list in chains that hang off INPUT. Docker's page on <a href="https://docs.docker.com/engine/network/packet-filtering-firewalls/">packet filtering and firewalls</a> states the result: packets are diverted before they reach the INPUT and OUTPUT chains that ufw uses.</p>
+<figure class="fig">
+  <div class="fig-in"><a class="lt" href="figure-2-light.webp"><img src="figure-2-light.webp" alt="One packet for port 5432 on its way through the kernel: a rule in the nat chain DOCKER rewrites its destination during prerouting, routing then forwards it, Docker&#x27;s filter chains accept it, and the INPUT chains where ufw keeps its list are never entered." width="2240" height="1120" loading="lazy"></a><a class="dk" href="figure-2-dark.webp"><img src="figure-2-dark.webp" alt="One packet for port 5432 on its way through the kernel: a rule in the nat chain DOCKER rewrites its destination during prerouting, routing then forwards it, Docker&#x27;s filter chains accept it, and the INPUT chains where ufw keeps its list are never entered." width="2240" height="1120" loading="lazy"></a></div>
+</figure>
+<p>ufw's status also says <code>deny (routed)</code>. That is its default for forwarded packets (<a href="https://manpages.ubuntu.com/manpages/noble/en/man8/ufw.8.html">ufw manual</a>), the policy of the FORWARD chain, and a policy applies only when no rule has decided first. Docker's jumps are the first rules there:</p>
+<pre class="term" tabindex="0"><code><span class="p">$</span> <span class="c">grep -e '-A FORWARD' samples/shop-1.snapshot | head -4</span>
+-A FORWARD -j DOCKER-USER
+-A FORWARD -j DOCKER-FORWARD
+-A FORWARD -j ufw-before-logging-forward
+-A FORWARD -j ufw-before-forward</code></pre>
+<p>None of this needs Seaward. On your own server, <code>iptables-save</code> prints the DNAT rule in the nat table and the jumps at the top of FORWARD.</p>
+<p>Docker documents the way out as well. The <a href="https://docs.docker.com/engine/network/port-publishing/">port publishing page</a> says a published port is open to the outside world by default, and that <code>127.0.0.1</code> in the publish flag keeps it to the host. For rules of your own there is the <code>DOCKER-USER</code> chain, which runs before Docker's chains. It has a documented trap: a packet arrives there after the rewrite, so a rule sees the container's address and port, and needs the conntrack match (<code>--ctorigdstport</code>) to name the port the sender used.</p>
+<h2 id="how-seaward-decides">How Seaward decides</h2>
+<p>Seaward does that reasoning for every port. It reads the loaded rules from both <code>iptables-save</code> and the nftables listing, the listening sockets, addresses, routes, forwarding switches and Docker's containers. Then it follows the first packet of a new connection through the hooks in the kernel's order: prerouting, where the first NAT rule that matches rewrites the destination, then the routing decision, then either input and the socket lookup, or forward and the container behind it. <code>seaward why</code> prints that walk:</p>
+<pre class="term" tabindex="0"><code><span class="p">$</span> <span class="c">bin/seaward why 5432 -f samples/shop-1.snapshot</span>
+tcp 5432  postgres in container db (postgres:16)
+Reachable from the internet. ufw does not allow it.
+
+gets through  anyone (192.0.2.7) -&gt; 203.0.113.10
+              anyone on the local network (203.0.113.11) -&gt; 203.0.113.10
+  A rule in chain DOCKER of table nat sends it on to 172.18.0.2:5432,
+  container db. From there it is forwarded, not delivered to this machine, so
+  the INPUT chain, where ufw keeps its list, never sees it.
+
+  1  prerouting  nat PREROUTING         to chain DOCKER
+                 -A PREROUTING -m addrtype --dst-type LOCAL -j DOCKER
+&gt; 2  prerouting  nat DOCKER             destination becomes 172.18.0.2:5432
+                 -A DOCKER ! -i br-4c2f9a71d0e3 -p tcp -m tcp --dport 5432
+                   -j DNAT --to-destination 172.18.0.2:5432
+  3  route       forwarded: 172.18.0.2 is reached through br-4c2f9a71d0e3
+  4  forward     filter FORWARD         to chain DOCKER-FORWARD
+                 -A FORWARD -j DOCKER-FORWARD
+  5  forward     filter DOCKER-FORWARD  to chain DOCKER-BRIDGE
+                 -A DOCKER-FORWARD -j DOCKER-BRIDGE
+  6  forward     filter DOCKER-BRIDGE   to chain DOCKER
+                 -A DOCKER-BRIDGE -o br-4c2f9a71d0e3 -j DOCKER
+  7  forward     filter DOCKER          accept
+                 -A DOCKER -d 172.18.0.2/32 ! -i br-4c2f9a71d0e3
+                   -o br-4c2f9a71d0e3 -p tcp -m tcp --dport 5432 -j ACCEPT
+&gt; 8  deliver     handed to container db, where postgres is listening on
+                 port 5432
+
+dropped       anyone (2001:db8:99::7) -&gt; 2001:db8:1::10
+              anyone on the local network (2001:db8:1::11) -&gt; 2001:db8:1::10
+  No rule lets it in: chain INPUT ends with policy drop.
+
+  1  route  for this machine: 2001:db8:1::10 is one of its own addresses
+&gt; 2  input  ip6 filter INPUT  policy drop: no rule let it through</code></pre>
+<p>The second half is the same port over IPv6. The sample has no IPv6 NAT rule, so that packet stays addressed to the machine, goes to INPUT, and the policy drops it. One port number, two address families, two chains deciding.</p>
+<p>Two design choices matter. First, the answer is worked out from the rules and no packet is sent. The obvious alternative is a port scan from outside, and I did not build on it: a scan shows what one address sees at one moment, and it cannot name the rule responsible. Working from the rules, Seaward asks from every outside interface, once for each group of senders the rules tell apart. That is how the chart can say port 9100 answers <code>198.51.100.0/24</code> only.</p>
+<p>Second, it does not guess. When a rule tests something the model cannot evaluate, the walk follows both answers. If every branch ends the same way, the result stands. If not, the port is reported as undecided and the rule is named. Without root, when the rules cannot be read, the report says nothing is decided. It does not show an empty firewall.</p>
+<h2 id="checked-against-a-real-kernel">Checked against a real kernel</h2>
+<p>A model is worth what the kernel says about it, so the tests ask the kernel. The CI job "the engine against the real kernel" builds 81 written rulesets and 40 random ones, each in throwaway network namespaces on a GitHub runner. In each one it starts listeners, takes a snapshot with the same listing commands the tool runs, and sends every probe as one real packet: a TCP connect or a UDP datagram, never retried. The kernel's answer is one of three: connected, refused, or silence. The engine reads the snapshot and predicts every probe, and the two are compared: open with connected, closed or rejected with refused, filtered with silence.</p>
+<p>One difference fails the build. So does a packet the engine leaves undecided, and so does a written ruleset whose author expected something the kernel did not do. The scan is held to the same packets: a port the kernel answered on has to be a port the scan found by itself and did not call blocked or closed. Twelve of the written rulesets put a container behind Docker's kind of rules. One of them is the <code>DOCKER-USER</code> trap: a drop that names the published port with <code>--dport</code> and stops nothing.</p>
+<p>The size of a run is fixed, and a test that needs no root counts it:</p>
+<pre class="term" tabindex="0"><code><span class="p">$</span> <span class="c">go test ./internal/lab -run TestLabSize -v</span>
+=== RUN   TestLabSize
+    lab_test.go:341: 81 scenarios, 40 random rulesets, 2111 probes
+--- PASS: TestLabSize (0.01s)
+PASS
+ok  	github.com/gallowforge/seaward/internal/lab	0.013s</code></pre>
+<p>The run itself needs root on a machine that may be changed, so its result comes from CI. On the current head of the public repository the job reported 2,111 probes, 511 stated expectations matched, 0 disagreements, 0 undecided and 0 failed runs, on a 7.0 kernel with iptables 1.8.10 (nf_tables) and nftables 1.0.9.</p>
+<p>A second job checks whole machines: one Ubuntu 24.04 runner with ufw on and one with firewalld on, each allowing ssh and one more port while a real Docker publishes another. Seaward has to call the published port exposed, and then real connections from a separate network namespace have to do what it said. Both legs passed on the same commit. The gap is not ufw's alone.</p>
+<p>The rest runs anywhere with <code>make verify</code>: 1,135 Go test cases under the race detector and 78 tests of the demo page. The parsers of text from the machine have seven fuzz targets, and their saved inputs run as ordinary tests every time. The tool has no third-party Go dependencies:</p>
+<pre class="term" tabindex="0"><code><span class="p">$</span> <span class="c">go list -m all</span>
+github.com/gallowforge/seaward
+<span class="p">$</span> <span class="c">grep -rhE '^func Fuzz' --include='*_test.go' . | wc -l</span>
+7</code></pre>
+<p>There is no <code>go.sum</code>. What runs under <code>sudo</code> is the repository and the Go standard library.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+  <li>A cloud firewall, a security group or a router in front of the machine is not seen. Every scan report says so.</li>
+  <li>It is a model. eBPF programs, IPVS, IPsec, policy routing beyond the main table and reverse-path filtering are not modelled, and replies are assumed to get out. Chains on an egress hook or in a bridge table are not walked: a port behind one is reported as undecided.</li>
+  <li>A scan covers TCP and UDP and judges the first packet only. A rule that lets the first connection in and slows the tenth counts as open.</li>
+  <li>Only Docker is asked for its containers. Rules loaded by other runtimes are read like any others, without naming the container. Docker's nftables backend has not been tested.</li>
+  <li>The kernel comparison runs on one system, an Ubuntu 24.04 runner with the nf_tables backend. iptables-legacy and ipset are tested from fixtures only. The random rulesets come from a fixed seed, so every run sends the same 2,111 packets and explores nothing new by itself.</li>
+  <li>Fuzzing runs on demand, not in CI. CI replays the saved inputs.</li>
+  <li>The whole-machine check is one container and three ports on each of two front ends.</li>
+</ul>
+<p>Anything that matters deserves a real connection from outside as well.</p>
+<h2 id="try-it">Try it</h2>
+<p>With Go 1.24 or newer:</p>
+<pre class="term" tabindex="0"><code><span class="c">git clone https://github.com/gallowforge/seaward</span>
+<span class="c">cd seaward</span>
+<span class="c">make</span>
+<span class="c">bin/seaward scan -f samples/shop-1.snapshot</span></code></pre>
+<p>The last line of that report gives the next command. The same engine runs in a browser tab at <a href="https://gallowforge.dev/seaward/">gallowforge.dev/seaward</a>, and the source is at <a href="https://github.com/gallowforge/seaward">github.com/gallowforge/seaward</a>.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<section class="sect sect--alt sect--more" aria-labelledby="more-h">
+  <div class="wrap">
+    <h2 class="minis-h" id="more-h">More writing</h2>
+    <ul class="notes">
+      <li class="note" data-rise>
+        <a class="note-a" href="/writing/memory-that-proves-itself/">
+          <h3 class="note-t">An agent's notes go stale. Make every fact prove itself.</h3>
+          <p class="tool-kind">Holdfast · 7 min read</p>
+          <p class="note-line">A coding agent's notes outlive the project they describe. Holdfast stores each fact with a check and proves it again before the agent relies on it.</p>
+          <span class="note-go">Read <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+      </li>
+    </ul>
+    <p class="post-nav">
+      <a class="btn" href="/writing/"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg> All writing</a>
+      <a class="btn" href="/">The portfolio <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Ali Husain</span>
+    <span>No trackers, no cookies.</span>
+  </div>
+</footer>
+
+<script src="/assets/main.js?v=1224e" defer></script>
+</body>
+</html>

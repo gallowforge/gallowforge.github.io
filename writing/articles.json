@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "docker-and-the-closed-port",
+    "title": "Your firewall says the port is closed. Docker disagrees.",
+    "description": "A port ufw never allowed still answers the internet once Docker publishes it. Why the kernel does that, and how Seaward finds it and proves its answer.",
+    "tool": "seaward",
+    "tags": [
+      "linux",
+      "firewall",
+      "docker",
+      "netfilter",
+      "testing"
+    ],
+    "words": 1453,
+    "url": "https://gallowforge.dev/writing/docker-and-the-closed-port/"
+  },
+  {
+    "slug": "memory-that-proves-itself",
+    "title": "An agent's notes go stale. Make every fact prove itself.",
+    "description": "A coding agent's notes outlive the project they describe. Holdfast stores each fact with a check and proves it again before the agent relies on it.",
+    "tool": "holdfast",
+    "tags": [
+      "coding agents",
+      "agent memory",
+      "mcp",
+      "go",
+      "testing"
+    ],
+    "words": 1375,
+    "url": "https://gallowforge.dev/writing/memory-that-proves-itself/"
+  }
+]

@@ -542,3 +542,113 @@ h2 { color: var(--ink); font-size: clamp(30px, 4vw, 52px); line-height: 1.04; le
   color-scheme: dark; border-color: rgba(200, 240, 220, .1);
   background: linear-gradient(180deg, #0f1c17 0%, #0a120f 50%, #0c1713 100%); }
 :root[data-theme="light"] .dev { filter: drop-shadow(0 1.4cqw 1.8cqw rgba(40, 30, 20, .26)); }
+
+/* ============ WRITING ============
+   The list of articles (on the home page, on /writing/ and at the end of an article) and the article page.
+   The pages under writing/ are built from Markdown by tools/build_writing.py; these rules are written by hand. */
+
+/* The bar has one more link now. Between the width where the links appear and the width where everything fits,
+   the line beside the name gives way, so that nothing in the bar touches. */
+@media (min-width: 1121px) and (max-width: 1340px) {
+  .brand-role { display: none; }
+}
+
+/* The list: one ruled row per article, and the whole row is the link. */
+.notes { border-top: 1px solid var(--line-2); }
+.note { border-bottom: 1px solid var(--line); }
+.note-a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) auto; grid-template-rows: auto 1fr; gap: 10px clamp(24px, 4vw, 72px); padding: clamp(26px, 3vw, 38px) 0; }
+.note-t { grid-column: 1; grid-row: 1 / 3; color: var(--ink); font-size: clamp(21px, 2vw, 27px); line-height: 1.14; letter-spacing: -.03em; font-weight: 600; text-wrap: balance; }
+.note .tool-kind { grid-column: 2; grid-row: 1; padding-top: 6px; }
+.note-line { grid-column: 2; grid-row: 2; max-width: 36em; font-size: clamp(16px, 1.25vw, 17.5px); line-height: 1.55; text-wrap: pretty; }
+.note-go { grid-column: 3; grid-row: 1 / 3; align-self: start; display: inline-flex; align-items: center; gap: 8px; padding-top: 4px; color: var(--ink); font-weight: 520; font-size: 15px; white-space: nowrap; }
+.note-go .i { color: var(--muted); transition: transform .4s var(--ease), color .2s; }
+.note-a:hover .note-go .i { transform: translateX(4px); color: var(--ink); }
+.note-a:hover .note-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: var(--line-3); }
+.post-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.post-nav .btn { font-size: 15px; }
+
+/* /writing/: the same section as on the home page, as a page of its own. */
+.sect--page { border-top: 0; padding-top: clamp(40px, 6vw, 88px); }
+.sect-head h1 { font-size: clamp(30px, 4vw, 52px); line-height: 1.04; letter-spacing: -.04em; font-weight: 610; }
+
+/* An article: the title across the page, then the tool it is about on the left and the text on the right. */
+.post-head { padding-top: clamp(36px, 6vw, 84px); padding-bottom: clamp(30px, 4vw, 56px); }
+.post-head .sect-no a { transition: color .2s; }
+.post-head .sect-no a:hover { color: var(--ink); }
+.post-head h1 { margin-top: 22px; max-width: 20em; font-size: clamp(32px, 4.6vw, 60px); line-height: 1.02; }
+.post-lede { margin-top: 26px; max-width: 41em; font-size: clamp(17.5px, 1.5vw, 20.5px); line-height: 1.55; text-wrap: pretty; }
+.post-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 36px clamp(32px, 5vw, 88px); padding-top: clamp(28px, 3.4vw, 48px); border-top: 1px solid var(--line-2); }
+.post-side { position: sticky; top: 92px; align-self: start; }
+.post-tool { margin-top: 12px; color: var(--ink); font-size: 27px; line-height: 1.1; letter-spacing: -.035em; font-weight: 620; }
+.post-tool a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: var(--line-3); }
+.post-tool-say { margin-top: 8px; font-size: 15.5px; line-height: 1.5; text-wrap: balance; }
+.post-side .tool-links { margin-top: 18px; gap: 8px; }
+.post-side .btn { padding: 8px 12px; font-size: 14.5px; }
+.post-facts { margin-top: 28px; border-top: 1px dashed var(--line-2); }
+.post-facts > div { padding: 13px 0; border-bottom: 1px solid var(--line); }
+.post-facts dt { font: 500 11.5px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.post-facts dd { margin-top: 3px; color: var(--ink); font-size: 15px; line-height: 1.5; }
+.post-facts dd a { border-bottom: 1px solid var(--line-3); transition: border-color .2s; }
+.post-facts dd a:hover { border-color: var(--ink); }
+
+/* The text. One measure for the words and for a session of 80 columns; figures and wider sessions take the whole column. */
+.prose { --measure: 40rem; font-size: 18.5px; line-height: 1.68; overflow-wrap: break-word; }
+.prose > * { max-width: var(--measure); }
+.prose > * + * { margin-top: 1.2em; }
+.prose h2 { margin-top: 2.3em; color: var(--ink); font-size: clamp(25px, 2.4vw, 32px); line-height: 1.12; letter-spacing: -.035em; font-weight: 610; text-wrap: balance; }
+.prose h3 { margin-top: 2em; color: var(--ink); font-size: clamp(20px, 1.8vw, 23px); line-height: 1.2; letter-spacing: -.025em; font-weight: 600; text-wrap: balance; }
+.prose > :first-child { margin-top: 0; }
+.prose h2 + *, .prose h3 + * { margin-top: .85em; }
+.prose p { text-wrap: pretty; }
+.prose a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--line-3); transition: text-decoration-color .2s; }
+.prose a:hover { text-decoration-color: var(--ink); }
+.prose strong { color: var(--ink); font-weight: 600; }
+.prose :not(pre) > code { padding: .14em .38em; border: 1px solid var(--line); border-radius: 6px; background: var(--tint); color: var(--ink); font: 450 .84em/1.3 var(--mono); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.prose a code { text-decoration: inherit; }
+.prose ul, .prose ol { display: grid; gap: .6em; }
+.prose li { position: relative; padding-left: 26px; }
+.prose ul li::before { content: ""; position: absolute; left: 2px; top: .85em; width: 10px; height: 1px; background: var(--line-3); }
+.prose ol { counter-reset: step; }
+.prose ol li { counter-increment: step; }
+.prose ol li::before { content: counter(step); position: absolute; left: 0; top: .42em; font: 500 12.5px/1.5 var(--mono); color: var(--faint); }
+.prose .term { margin-top: 1.5em; padding: 16px 18px; font-size: 12.5px; line-height: 1.62; }
+.prose .term + * { margin-top: 1.5em; }
+.prose .term--wide, .prose .fig { max-width: none; }
+.term .x { color: var(--faint); }
+
+/* A figure comes in both themes, like the screens on the home page, and opens at full size. */
+.fig { margin-top: 2.2em; }
+.prose .fig + * { margin-top: 2.2em; }
+.fig-in { overflow: hidden; border: 1px solid var(--shot-edge); border-radius: 14px; background: var(--bg-2); box-shadow: var(--shot-shadow); }
+.fig a { display: block; cursor: zoom-in; }
+.fig a:focus-visible { outline-offset: -4px; border-radius: 14px; }
+.fig img { display: block; width: 100%; height: auto; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .fig .lt { display: none; } }
+@media (prefers-color-scheme: light) { :root:not([data-theme]) .fig .dk { display: none; } }
+
+/* The end of an article: the others, and the way back. */
+.sect--more { margin-top: clamp(64px, 8vw, 120px); padding: clamp(48px, 6vw, 88px) 0; }
+.sect--more .minis-h { margin: 0 0 clamp(20px, 2.4vw, 32px); }
+.sect--more .post-nav:first-child { margin-top: 0; }
+
+@media (max-width: 960px) {
+  .note-a { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 0; }
+  .note .tool-kind { grid-column: 1; grid-row: 1; padding-top: 0; }
+  .note-t { grid-column: 1; grid-row: 2; margin-top: 12px; }
+  .note-line { grid-column: 1; grid-row: 3; margin-top: 10px; }
+  .note-go { grid-column: 1; grid-row: 4; margin-top: 14px; padding-top: 0; }
+  .post-grid { grid-template-columns: minmax(0, 1fr); }
+  .post-side { position: static; }
+  .post-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+  .post-facts > div:nth-child(n+3) { display: none; }
+}
+@media (max-width: 640px) {
+  .prose { font-size: 17px; line-height: 1.68; }
+  .prose .term { padding: 14px; font-size: 11.5px; }
+  /* A capture is unreadable squeezed into a phone's width: it keeps a readable size and scrolls inside its frame. */
+  .fig-in { overflow-x: auto; }
+  .fig a { width: 46rem; }
+}
+@media print {
+  .post-side { position: static; }
+}

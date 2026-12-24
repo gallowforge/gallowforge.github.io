@@ -36,6 +36,11 @@ All MIT licensed, each with its tests, documentation and releases.
 - [bwtidy](https://github.com/gallowforge/bwtidy) (Python, version 1.1.0): Audit and tidy a Bitwarden or Vaultwarden vault locally: plan, dry run, confirm, undo. Python standard library only. 130 automated tests.
 - [agent-guardrails](https://github.com/gallowforge/agent-guardrails) (Python, version 2.0.0): A second look before Claude Code runs a risky shell command, plus reviewer and verifier subagents. Plain files, tested.
 
+## Writing
+
+- [Your firewall says the port is closed. Docker disagrees.](https://gallowforge.dev/writing/docker-and-the-closed-port/): A port ufw never allowed still answers the internet once Docker publishes it. Why the kernel does that, and how Seaward finds it and proves its answer.
+- [An agent's notes go stale. Make every fact prove itself.](https://gallowforge.dev/writing/memory-that-proves-itself/): A coding agent's notes outlive the project they describe. Holdfast stores each fact with a check and proves it again before the agent relies on it.
+
 ## In numbers
 
 - 7,000+ automated tests across 12 projects (the two apps and the ten open-source tools), run on every change; more than 4,600 of them are in the open-source tools, where one command runs them.
@@ -179,3 +184,344 @@ Computer Science and Engineering
 Open to remote work. Remote, on UTC+3: the full European working day overlaps.
 
 ali@gallowforge.dev · gallowforge.dev · github.com/gallowforge
+
+---
+
+Article, from https://gallowforge.dev/writing/docker-and-the-closed-port/
+
+## Your firewall says the port is closed. Docker disagrees.
+
+*A firewall front end reports what it was told to allow, the kernel decides from the rules that are loaded, and one published container port shows how far apart the two can be.*
+
+### Five ports on the list, seven that answer
+
+Seaward's repository ships an invented server, `shop-1`, as a snapshot: one text file with the output of the usual listing commands (`iptables-save`, `ss`, `ip`, `docker ps`, `ufw status verbose`). Every command below runs from the repository root, on that file. This is what ufw reports on that server:
+
+```console
+$ sed -n '/^### ufw-status/,$p' samples/shop-1.snapshot
+#### ufw-status
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     LIMIT IN    Anywhere
+80/tcp                     ALLOW IN    Anywhere
+443/tcp                    ALLOW IN    Anywhere
+9100/tcp                   ALLOW IN    198.51.100.0/24            # monitoring
+8443/tcp                   ALLOW IN    Anywhere
+[...]
+```
+
+Incoming traffic is denied by default and five ports are let in. No database is on the list. Seaward reads the same file and follows a packet through the rules the kernel has loaded:
+
+```console
+$ bin/seaward scan -f samples/shop-1.snapshot
+seaward  shop-1
+
+7 ports can be reached from outside. ufw allows only 4 of them.
+Docker publishes the other 3 with rules of its own, which never pass
+ufw's list.
+
+EXPOSED  tcp 5432  postgres in container db (postgres:16)
+  Reachable from the internet. ufw does not allow it.
+  reached by  the internet (IPv4 only)
+  why         A rule in chain DOCKER of table nat sends it on to
+              172.18.0.2:5432, container db. From there it is forwarded, not
+              delivered to this machine, so the INPUT chain, where ufw keeps
+              its list, never sees it.
+  rewritten   nat DOCKER
+              -A DOCKER ! -i br-4c2f9a71d0e3 -p tcp -m tcp --dport 5432
+                -j DNAT --to-destination 172.18.0.2:5432
+  decided by  filter DOCKER
+              -A DOCKER -d 172.18.0.2/32 ! -i br-4c2f9a71d0e3
+                -o br-4c2f9a71d0e3 -p tcp -m tcp --dport 5432 -j ACCEPT
+
+[...]
+```
+
+Two more ports follow in the same form: 6379, a cache, and 8081, an admin page. The fifth port on ufw's list, 8443, has nothing listening. So seven ports can be reached from outside and ufw allowed four of them. ufw is not wrong about anything it says. It was never asked about the other three.
+
+[Figure: The chart of the sample server in Seaward's demo page: ports 5432, 6379 and 8081 cross the shoreline in magenta although the column for ufw says not allowed, followed by the four ports ufw allows.]
+
+### Why ufw is never asked
+
+Netfilter gives the kernel a few fixed hooks on a packet's path. An arriving packet passes the prerouting hook. Then the routing code decides whether it is for this machine or for another one. The first kind passes the input hook, the second the forward hook, never both. The [netfilter architecture notes](https://www.netfilter.org/documentation/HOWTO/netfilter-hacking-HOWTO-3.html) draw this fork.
+
+Destination NAT sits before the fork. The [netfilter NAT HOWTO](https://www.netfilter.org/documentation/HOWTO/NAT-HOWTO-6.html) says it is done in the PREROUTING chain, just as the packet comes in, so routing and packet filtering see the packet going to its new destination.
+
+Docker publishes a port with these two facts. Its page on [Docker with iptables](https://docs.docker.com/engine/network/firewall-iptables/) says it creates a chain `DOCKER` in the nat table for port mapping, and adds rules to FORWARD that jump to its own chains. On `shop-1`, a packet for port 5432 has its destination rewritten to `172.18.0.2`, the container. That is not one of the machine's own addresses, so routing sends the packet to the forward hook. ufw keeps its list in chains that hang off INPUT. Docker's page on [packet filtering and firewalls](https://docs.docker.com/engine/network/packet-filtering-firewalls/) states the result: packets are diverted before they reach the INPUT and OUTPUT chains that ufw uses.
+
+[Figure: One packet for port 5432 on its way through the kernel: a rule in the nat chain DOCKER rewrites its destination during prerouting, routing then forwards it, Docker's filter chains accept it, and the INPUT chains where ufw keeps its list are never entered.]
+
+ufw's status also says `deny (routed)`. That is its default for forwarded packets ([ufw manual](https://manpages.ubuntu.com/manpages/noble/en/man8/ufw.8.html)), the policy of the FORWARD chain, and a policy applies only when no rule has decided first. Docker's jumps are the first rules there:
+
+```console
+$ grep -e '-A FORWARD' samples/shop-1.snapshot | head -4
+-A FORWARD -j DOCKER-USER
+-A FORWARD -j DOCKER-FORWARD
+-A FORWARD -j ufw-before-logging-forward
+-A FORWARD -j ufw-before-forward
+```
+
+None of this needs Seaward. On your own server, `iptables-save` prints the DNAT rule in the nat table and the jumps at the top of FORWARD.
+
+Docker documents the way out as well. The [port publishing page](https://docs.docker.com/engine/network/port-publishing/) says a published port is open to the outside world by default, and that `127.0.0.1` in the publish flag keeps it to the host. For rules of your own there is the `DOCKER-USER` chain, which runs before Docker's chains. It has a documented trap: a packet arrives there after the rewrite, so a rule sees the container's address and port, and needs the conntrack match (`--ctorigdstport`) to name the port the sender used.
+
+### How Seaward decides
+
+Seaward does that reasoning for every port. It reads the loaded rules from both `iptables-save` and the nftables listing, the listening sockets, addresses, routes, forwarding switches and Docker's containers. Then it follows the first packet of a new connection through the hooks in the kernel's order: prerouting, where the first NAT rule that matches rewrites the destination, then the routing decision, then either input and the socket lookup, or forward and the container behind it. `seaward why` prints that walk:
+
+```console
+$ bin/seaward why 5432 -f samples/shop-1.snapshot
+tcp 5432  postgres in container db (postgres:16)
+Reachable from the internet. ufw does not allow it.
+
+gets through  anyone (192.0.2.7) -> 203.0.113.10
+              anyone on the local network (203.0.113.11) -> 203.0.113.10
+  A rule in chain DOCKER of table nat sends it on to 172.18.0.2:5432,
+  container db. From there it is forwarded, not delivered to this machine, so
+  the INPUT chain, where ufw keeps its list, never sees it.
+
+  1  prerouting  nat PREROUTING         to chain DOCKER
+                 -A PREROUTING -m addrtype --dst-type LOCAL -j DOCKER
+> 2  prerouting  nat DOCKER             destination becomes 172.18.0.2:5432
+                 -A DOCKER ! -i br-4c2f9a71d0e3 -p tcp -m tcp --dport 5432
+                   -j DNAT --to-destination 172.18.0.2:5432
+  3  route       forwarded: 172.18.0.2 is reached through br-4c2f9a71d0e3
+  4  forward     filter FORWARD         to chain DOCKER-FORWARD
+                 -A FORWARD -j DOCKER-FORWARD
+  5  forward     filter DOCKER-FORWARD  to chain DOCKER-BRIDGE
+                 -A DOCKER-FORWARD -j DOCKER-BRIDGE
+  6  forward     filter DOCKER-BRIDGE   to chain DOCKER
+                 -A DOCKER-BRIDGE -o br-4c2f9a71d0e3 -j DOCKER
+  7  forward     filter DOCKER          accept
+                 -A DOCKER -d 172.18.0.2/32 ! -i br-4c2f9a71d0e3
+                   -o br-4c2f9a71d0e3 -p tcp -m tcp --dport 5432 -j ACCEPT
+> 8  deliver     handed to container db, where postgres is listening on
+                 port 5432
+
+dropped       anyone (2001:db8:99::7) -> 2001:db8:1::10
+              anyone on the local network (2001:db8:1::11) -> 2001:db8:1::10
+  No rule lets it in: chain INPUT ends with policy drop.
+
+  1  route  for this machine: 2001:db8:1::10 is one of its own addresses
+> 2  input  ip6 filter INPUT  policy drop: no rule let it through
+```
+
+The second half is the same port over IPv6. The sample has no IPv6 NAT rule, so that packet stays addressed to the machine, goes to INPUT, and the policy drops it. One port number, two address families, two chains deciding.
+
+Two design choices matter. First, the answer is worked out from the rules and no packet is sent. The obvious alternative is a port scan from outside, and I did not build on it: a scan shows what one address sees at one moment, and it cannot name the rule responsible. Working from the rules, Seaward asks from every outside interface, once for each group of senders the rules tell apart. That is how the chart can say port 9100 answers `198.51.100.0/24` only.
+
+Second, it does not guess. When a rule tests something the model cannot evaluate, the walk follows both answers. If every branch ends the same way, the result stands. If not, the port is reported as undecided and the rule is named. Without root, when the rules cannot be read, the report says nothing is decided. It does not show an empty firewall.
+
+### Checked against a real kernel
+
+A model is worth what the kernel says about it, so the tests ask the kernel. The CI job "the engine against the real kernel" builds 81 written rulesets and 40 random ones, each in throwaway network namespaces on a GitHub runner. In each one it starts listeners, takes a snapshot with the same listing commands the tool runs, and sends every probe as one real packet: a TCP connect or a UDP datagram, never retried. The kernel's answer is one of three: connected, refused, or silence. The engine reads the snapshot and predicts every probe, and the two are compared: open with connected, closed or rejected with refused, filtered with silence.
+
+One difference fails the build. So does a packet the engine leaves undecided, and so does a written ruleset whose author expected something the kernel did not do. The scan is held to the same packets: a port the kernel answered on has to be a port the scan found by itself and did not call blocked or closed. Twelve of the written rulesets put a container behind Docker's kind of rules. One of them is the `DOCKER-USER` trap: a drop that names the published port with `--dport` and stops nothing.
+
+The size of a run is fixed, and a test that needs no root counts it:
+
+```console
+$ go test ./internal/lab -run TestLabSize -v
+=== RUN   TestLabSize
+    lab_test.go:341: 81 scenarios, 40 random rulesets, 2111 probes
+--- PASS: TestLabSize (0.01s)
+PASS
+ok  	github.com/gallowforge/seaward/internal/lab	0.013s
+```
+
+The run itself needs root on a machine that may be changed, so its result comes from CI. On the current head of the public repository the job reported 2,111 probes, 511 stated expectations matched, 0 disagreements, 0 undecided and 0 failed runs, on a 7.0 kernel with iptables 1.8.10 (nf_tables) and nftables 1.0.9.
+
+A second job checks whole machines: one Ubuntu 24.04 runner with ufw on and one with firewalld on, each allowing ssh and one more port while a real Docker publishes another. Seaward has to call the published port exposed, and then real connections from a separate network namespace have to do what it said. Both legs passed on the same commit. The gap is not ufw's alone.
+
+The rest runs anywhere with `make verify`: 1,135 Go test cases under the race detector and 78 tests of the demo page. The parsers of text from the machine have seven fuzz targets, and their saved inputs run as ordinary tests every time. The tool has no third-party Go dependencies:
+
+```console
+$ go list -m all
+github.com/gallowforge/seaward
+$ grep -rhE '^func Fuzz' --include='*_test.go' . | wc -l
+7
+```
+
+There is no `go.sum`. What runs under `sudo` is the repository and the Go standard library.
+
+### Limits
+
+- A cloud firewall, a security group or a router in front of the machine is not seen. Every scan report says so.
+- It is a model. eBPF programs, IPVS, IPsec, policy routing beyond the main table and reverse-path filtering are not modelled, and replies are assumed to get out. Chains on an egress hook or in a bridge table are not walked: a port behind one is reported as undecided.
+- A scan covers TCP and UDP and judges the first packet only. A rule that lets the first connection in and slows the tenth counts as open.
+- Only Docker is asked for its containers. Rules loaded by other runtimes are read like any others, without naming the container. Docker's nftables backend has not been tested.
+- The kernel comparison runs on one system, an Ubuntu 24.04 runner with the nf_tables backend. iptables-legacy and ipset are tested from fixtures only. The random rulesets come from a fixed seed, so every run sends the same 2,111 packets and explores nothing new by itself.
+- Fuzzing runs on demand, not in CI. CI replays the saved inputs.
+- The whole-machine check is one container and three ports on each of two front ends.
+
+Anything that matters deserves a real connection from outside as well.
+
+### Try it
+
+With Go 1.24 or newer:
+
+```bash
+git clone https://github.com/gallowforge/seaward
+cd seaward
+make
+bin/seaward scan -f samples/shop-1.snapshot
+```
+
+The last line of that report gives the next command. The same engine runs in a browser tab at [gallowforge.dev/seaward](https://gallowforge.dev/seaward/), and the source is at [github.com/gallowforge/seaward](https://github.com/gallowforge/seaward).
+
+---
+
+Article, from https://gallowforge.dev/writing/memory-that-proves-itself/
+
+## An agent's notes go stale. Make every fact prove itself.
+
+*A coding agent's notes are written once and trusted from then on, while the project they describe keeps changing, so I built a memory in which each fact is stored with the check that proves it and is proved again before the agent gets it back.*
+
+### A note that was true when it was written
+
+Holdfast ships with a demo: a pretend project called atlas, the machine it runs on, and a memory of thirteen facts about it. Beside the memory sits an ordinary notes file, and one of its lines reads "The API listens on port 8080." I stopped the API with the demo's own switch, told nobody, and asked the question an agent would ask at the start of its next session. The ledger is a web page, so here it is through the page's local API, which wants a header that a page on another site cannot send. `holdfast` is the binary built from the public repository.
+
+```console
+$ holdfast serve --demo &
+The ledger is open at http://127.0.0.1:7878  (Ctrl+C to close it)
+$ ask() { curl -s -H 'X-Holdfast: 1' -d "$2" 127.0.0.1:7878/api/$1; }
+$ ask flip '{"id":"api"}' | jq -r '.result.switches[0].what'
+nothing listens on localhost:8080
+$ ask recall '{"query":"api port"}' | jq -r .result.text
+4 facts: 2 broken, 1 blocked, 1 holds.
+
+BROKEN    f-7k2m9x  The API listens on port 8080
+          proof failed: localhost:8080 does not accept connections: connection refused · checked just now · it last held 7m ago
+          check: port localhost:8080
+BROKEN    f-c4hd8p  The health endpoint answers 200 with ok
+          proof failed: http://localhost:8080/healthz did not answer: connection refused · checked just now · it last held 7m ago
+          check: http 200 http://localhost:8080/healthz ok
+[...]
+
+BROKEN: this was true once and is not now. Do not rely on it. If you find out what is true now, remember that with replaces set to the old id.
+[...]
+```
+
+The notes file still says port 8080, and nothing in it can say otherwise. The memory answers with two facts that no longer hold, and with what each check found: the port refuses connections, and the health endpoint does not answer. This is the demo's page after the same switch.
+
+[Figure: The Holdfast ledger for the demo project atlas after its API was stopped. The headline reads 2 facts are no longer true. Two facts are struck through, each with what its check found: localhost:8080 does not accept connections, and the health endpoint did not answer. On the right, a notes file still says the API listens on port 8080, marked as no longer true, and Holdfast answers the same question with BROKEN.]
+
+### Why notes drift
+
+A notes file is text that gets loaded into the agent's context. Claude Code's documentation, for one, says its `CLAUDE.md` files are read [at the start of every session](https://code.claude.com/docs/en/memory), and the same page advises reviewing them periodically to remove outdated instructions. That review falls to a person because the file has no link to what it describes. Stopping a service, raising a version or renaming a Makefile target changes the project and leaves every sentence about it as it was.
+
+The age of a line does not help. A line written long ago can be right, and one written an hour ago can be wrong. What decides it is whether the thing changed, and the notes do not record how to find that out.
+
+You can check this without any tool. Open the notes your agent keeps for a project you work on, take each line that names a port, a version, a path or a command, and test it by hand. Every line that fails was true on the day it was written.
+
+### A fact is stored with its check
+
+In Holdfast a fact is one sentence plus one line that says how to test it. "The API listens on port 8080" is stored with `port localhost:8080`. "Go is pinned to 1.24" is stored with `contains go.mod "go 1.24"`. There are ten kinds of check. Five read files: `file`, `contains`, `matches`, `unchanged` and `fresh`. Three use the network: `http`, `port` and `dns`. Two run a program: `cmd` and `says`. Any of them can start with `not` to assert the opposite.
+
+The check is a gate in two places. When a fact is stored, the check runs first, and a fact whose check fails is refused. When a fact is recalled, the check runs again before the fact is returned. File checks run on every recall. An answer from the network or from a command is reused for up to 30 seconds. The `verify` tool reuses nothing.
+
+That gives the loose word "stale" two exact meanings. A fact whose check ran and failed is BROKEN: it was true once and is not now. A fact that cannot be tested is kept as a note, marked UNPROVEN, and it turns STALE when it outlives its time to live, which is 30 days unless you set another. The other two statuses are HOLDS, and BLOCKED for a check that was not allowed to run. A fact whose check does not finish inside the 12 seconds a recall gives all its checks is never reported as HOLDS: one that held before is labelled TIMED OUT.
+
+Two choices shaped this. The first is that a check is a line in a small grammar and not a script. I rejected letting a fact carry a shell command, because the agent writes the checks, and a memory that runs whatever it is handed becomes a way around the agent's own permissions. A check is parsed into a structure and never passed to a shell. What it may touch is set by a policy file that starts with the project folder and this machine, and none of the agent's tools can widen it. A check outside the policy is not run. Its fact is shown as BLOCKED, with the line a person would type to allow it.
+
+The second is that proof happens at the moment of use. I rejected giving every fact an expiry date, because age is the wrong signal. I rejected a scheduled scan too, because a scan is only as current as its last run. Expiry is kept for the notes, which have nothing better.
+
+An agent reaches the memory through the Model Context Protocol. Its client starts `holdfast mcp` as a subprocess and exchanges JSON-RPC messages with it, one per line, over standard input and output: the protocol's [stdio transport](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports). The server offers four tools: `remember`, `recall`, `verify` and `retract`. It answers clients that open with the [`initialize` handshake](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle), and clients on the revision that [has no handshake](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning) and names the protocol version in every request. A refused `remember` comes back as a tool result with `isError` set. The specification keeps that form for [errors a model can read and correct](https://modelcontextprotocol.io/specification/2025-11-25/server/tools).
+
+### How it is proven
+
+`make verify` runs every step of the CI workflow's main job. CI adds the Go tests on macOS and on the oldest Go the module allows. These counts are from a fresh clone of the public repository.
+
+```console
+$ go test ./... -v | grep -c '^=== RUN'
+1615
+$ make page-test | grep -e 'Test Files' -e 'Tests'
+ Test Files  4 passed (4)
+      Tests  37 passed (37)
+$ HOLDFAST_BIN=$PWD/bin/holdfast go test -count=1 -v ./e2e | grep -e '^---' -e '^ok'
+--- PASS: TestAPersonAtTheCommandLine (0.03s)
+--- PASS: TestAnAgentOverThePipe (0.01s)
+--- PASS: TestAnAgentWithoutAHandshake (0.00s)
+--- PASS: TestFactsTravelAndProofStaysHome (0.01s)
+--- PASS: TestTheLedgerAnswersOnlyItsOwnPage (0.06s)
+ok  	github.com/gallowforge/holdfast/e2e	0.106s
+```
+
+The Go figure is 493 test functions, 578 named sub-cases, and 5 fuzz targets whose 539 seed inputs run as cases. The five scenarios at the end drive the built binary from outside. `TestAPersonAtTheCommandLine` stores a fact, changes the file under it, and fails unless the very next recall says BROKEN and `holdfast check` exits 1. `TestAnAgentOverThePipe` is a client of the suite's own. It starts `holdfast mcp`, does the handshake, requires the tool list to be exactly those four, and proposes three checks outside the policy. It fails if one of them comes back as anything but BLOCKED, or if the file the blocked command would have created exists.
+
+The protocol can be driven by hand as well. This is a whole session in bash, one request and one reply at a time, with the file changed in the middle.
+
+```console
+$ mkdir atlas && cd atlas
+$ printf 'module example.com/atlas\n\ngo 1.24\n' > go.mod
+$ holdfast init
+[...]
+$ coproc MCP { holdfast mcp; }
+$ rpc() { echo "$1" >&"${MCP[1]}"; read -r reply <&"${MCP[0]}"; }
+$ rpc '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"by-hand","version":"1"}}}'
+$ jq -c '.result | [.protocolVersion, .serverInfo.name]' <<< "$reply"
+["2025-11-25","holdfast"]
+$ echo '{"jsonrpc":"2.0","method":"notifications/initialized"}' >&"${MCP[1]}"
+$ rpc '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
+$ jq -c '.result.tools | map(.name)' <<< "$reply"
+["remember","recall","verify","retract"]
+$ call() {
+>   rpc "$(printf '{"jsonrpc":"2.0","id":%s,"method":"tools/call",' "$1"
+>          printf '"params":{"name":"%s","arguments":%s}}' "$2" "$3")"
+>   jq -r '.result.content[0].text' <<< "$reply"
+> }
+$ call 3 remember '{"claim":"Go is pinned to 1.25","check":"contains go.mod \"go 1.25\""}'
+the check fails right now, so this is not a fact yet: go.mod does not contain "go 1.25". Correct the claim or the check; or, to record that something is not so, start the check with "not".
+$ jq -c '.result.isError' <<< "$reply"
+true
+$ call 4 remember '{"claim":"Go is pinned to 1.24","check":"contains go.mod \"go 1.24\""}'
+Stored, and proved just now.
+
+HOLDS     f-767mhc  Go is pinned to 1.24
+          proof: go.mod contains "go 1.24" (line 3) · checked just now
+$ printf 'module example.com/atlas\n\ngo 1.25\n' > go.mod
+$ call 5 recall '{"query":"which go version do we use"}'
+1 fact: 1 broken.
+
+BROKEN    f-767mhc  Go is pinned to 1.24
+          proof failed: go.mod does not contain "go 1.24" · checked just now · it last held just now
+          check: contains go.mod "go 1.24"
+
+BROKEN: this was true once and is not now. Do not rely on it. If you find out what is true now, remember that with replaces set to the old id.
+$ exec {MCP[1]}>&-; wait $MCP_PID; echo $?
+0
+```
+
+A guess was refused, a true fact was stored, the project changed, and the next question came back BROKEN with the reason.
+
+### Limits
+
+- A check proves what it tests and nothing more. `port localhost:8080` proves that something accepts connections there, not that it is your API.
+- HOLDS on a network or command check can be up to 30 seconds old. In the demo, a recall made just before the API stopped and another made just after both answered HOLDS. A third, 31 seconds later, answered BROKEN.
+- Recall matches words. There is no model and no embedding, so `database` does not find a fact that says only `Postgres`.
+- A fact that cannot be tested stays a note. Holdfast marks it and lets it expire. It does not prove it.
+- The transport is stdio only. The server is tested by the suite's own client over a real pipe, and by hand as above. No third-party agent client runs in CI, so nothing here proves a session with Claude Code, Cursor or Codex CLI. Their setup lines in the documentation follow each vendor's documentation.
+- Linux and macOS only. CI runs the tests on Linux amd64 and macOS arm64. The linux/arm64 and darwin/amd64 binaries are cross-compiled and not run. Every session in this article ran on Linux amd64.
+- An agent that has a shell can edit the policy file. The policy keeps the memory from being a way around the agent's permissions. It is not a sandbox.
+
+### Try it
+
+The [live demo](https://gallowforge.dev/holdfast/) runs in a browser tab and installs nothing. Building it needs Go 1.24 or newer, Node 22 or newer and `make`.
+
+```console
+$ git clone https://github.com/gallowforge/holdfast.git && cd holdfast
+$ make
+[...]
+$ bin/holdfast serve --demo
+The ledger is open at http://127.0.0.1:7878  (Ctrl+C to close it)
+$ make verify
+[...]
+verify: every check passed
+```
+
+The source, the check reference and the policy rules are at [github.com/gallowforge/holdfast](https://github.com/gallowforge/holdfast).

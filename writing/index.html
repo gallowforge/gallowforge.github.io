@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Writing · Ali Husain</title>
+<meta name="description" content="Each article takes one problem I have met and shows it in a case you can reproduce, then explains why it happens, how the tool decides, which tests would fail if it were wrong, and where it stops.">
+<meta name="author" content="Ali Husain">
+<script>if(location.hostname==="gallowforge.github.io")location.replace("https://gallowforge.dev"+location.pathname+location.search+location.hash)</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07090c" media="(prefers-color-scheme: dark)">
+<script>(function(){var r=document.documentElement,m=null;try{m=localStorage.getItem("portfolio:theme")}catch(e){}if(m!=="light"&&m!=="dark")m="system";var t=m==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):m;r.setAttribute("data-theme",t);r.setAttribute("data-theme-mode",m);if(m!=="system"){var s=document.querySelector('meta[name="color-scheme"]');if(s)s.content=m;document.querySelectorAll('meta[name="theme-color"]').forEach(function(x){x.setAttribute("data-media",x.getAttribute("media")||"");x.removeAttribute("media");x.content=m==="light"?"#f6f7f9":"#07090c"})}})()</script>
+<link rel="canonical" href="https://gallowforge.dev/writing/">
+<link rel="author" href="https://gallowforge.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ali Husain">
+<meta property="og:title" content="Writing · Ali Husain">
+<meta property="og:description" content="Each article takes one problem I have met and shows it in a case you can reproduce, then explains why it happens, how the tool decides, which tests would fail if it were wrong, and where it stops.">
+<meta property="og:url" content="https://gallowforge.dev/writing/">
+<meta property="og:image" content="https://gallowforge.dev/assets/og.png?v=1219">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ali Husain, software engineer and product designer. Apps, AI and infrastructure, engineered as one.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Writing · Ali Husain">
+<meta name="twitter:description" content="Each article takes one problem I have met and shows it in a case you can reproduce, then explains why it happens, how the tool decides, which tests would fail if it were wrong, and where it stops.">
+<meta name="twitter:image" content="https://gallowforge.dev/assets/og.png?v=1219">
+<meta name="twitter:image:alt" content="Ali Husain, software engineer and product designer. Apps, AI and infrastructure, engineered as one.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=1224e">
+<noscript><style>.theme-seg { display: none; } [data-rise] { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="Ali Husain, home page">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M6.6 14.2H59.8V25.8H27.6Z"/><path d="M30.2 33.2H49.8L59 49.8H21Z"/></svg>
+      <span class="brand-name">Ali Husain</span>
+      <span class="brand-role">Software engineer and product designer</span>
+    </a>
+    <div class="theme-seg" role="radiogroup" aria-label="Theme" data-theme-seg>
+      <button type="button" role="radio" aria-checked="true" data-mode="system" aria-label="System theme" title="System theme: follows your device"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="2.6" width="12.4" height="8.4" rx="1.4"/><path d="M5.6 13.6h4.8M8 11v2.6"/></svg></button>
+      <button type="button" role="radio" aria-checked="false" data-mode="light" aria-label="Light theme" title="Light theme"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1"/></svg></button>
+      <button type="button" role="radio" aria-checked="false" data-mode="dark" aria-label="Dark theme" title="Dark theme"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.8 9.1A6 6 0 1 1 6.9 2.2a4.7 4.7 0 0 0 6.9 6.9z"/></svg></button>
+    </div>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="/#build">What I build</a></li>
+        <li><a href="/#apps">Apps</a></li>
+        <li><a href="/#open">Open source</a></li>
+        <li><a href="/writing/" class="is-on" aria-current="page">Writing</a></li>
+        <li><a href="/#method">How I work</a></li>
+        <li><a href="/#proof">Proof</a></li>
+        <li><a href="/#toolkit">Toolkit</a></li>
+        <li><a class="nav-cta" href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="sect sect--page" aria-labelledby="writing-h">
+  <div class="wrap">
+    <header class="sect-head">
+      <span class="sect-no">Writing</span>
+      <h1 id="writing-h">How the tools decide, <span>and how that is proven.</span></h1>
+      <p>Each article takes one problem I have met and shows it in a case you can reproduce, then explains why it happens, how the tool decides, which tests would fail if it were wrong, and where it stops.</p>
+    </header>
+    <ul class="notes">
+      <li class="note" data-rise>
+        <a class="note-a" href="/writing/docker-and-the-closed-port/">
+          <h2 class="note-t">Your firewall says the port is closed. Docker disagrees.</h2>
+          <p class="tool-kind">Seaward · 8 min read</p>
+          <p class="note-line">A port ufw never allowed still answers the internet once Docker publishes it. Why the kernel does that, and how Seaward finds it and proves its answer.</p>
+          <span class="note-go">Read <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+      </li>
+      <li class="note" data-rise>
+        <a class="note-a" href="/writing/memory-that-proves-itself/">
+          <h2 class="note-t">An agent's notes go stale. Make every fact prove itself.</h2>
+          <p class="tool-kind">Holdfast · 7 min read</p>
+          <p class="note-line">A coding agent's notes outlive the project they describe. Holdfast stores each fact with a check and proves it again before the agent relies on it.</p>
+          <span class="note-go">Read <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+      </li>
+    </ul>
+    <p class="post-nav">
+      <a class="btn" href="/"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg> The portfolio</a>
+    </p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Ali Husain</span>
+    <span>No trackers, no cookies.</span>
+  </div>
+</footer>
+
+<script src="/assets/main.js?v=1224e" defer></script>
+</body>
+</html>

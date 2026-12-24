@@ -1,0 +1,6 @@
+{
+  "title": "An agent's notes go stale. Make every fact prove itself.",
+  "description": "A coding agent's notes outlive the project they describe. Holdfast stores each fact with a check and proves it again before the agent relies on it.",
+  "tool": "holdfast",
+  "tags": ["coding agents", "agent memory", "mcp", "go", "testing"]
+}

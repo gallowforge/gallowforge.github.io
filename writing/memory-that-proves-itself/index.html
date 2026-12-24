@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>An agent's notes go stale. Make every fact prove itself. · Ali Husain</title>
+<meta name="description" content="A coding agent&#x27;s notes outlive the project they describe. Holdfast stores each fact with a check and proves it again before the agent relies on it.">
+<meta name="author" content="Ali Husain">
+<script>if(location.hostname==="gallowforge.github.io")location.replace("https://gallowforge.dev"+location.pathname+location.search+location.hash)</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07090c" media="(prefers-color-scheme: dark)">
+<script>(function(){var r=document.documentElement,m=null;try{m=localStorage.getItem("portfolio:theme")}catch(e){}if(m!=="light"&&m!=="dark")m="system";var t=m==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):m;r.setAttribute("data-theme",t);r.setAttribute("data-theme-mode",m);if(m!=="system"){var s=document.querySelector('meta[name="color-scheme"]');if(s)s.content=m;document.querySelectorAll('meta[name="theme-color"]').forEach(function(x){x.setAttribute("data-media",x.getAttribute("media")||"");x.removeAttribute("media");x.content=m==="light"?"#f6f7f9":"#07090c"})}})()</script>
+<link rel="canonical" href="https://gallowforge.dev/writing/memory-that-proves-itself/">
+<link rel="author" href="https://gallowforge.dev/">
+<link rel="alternate" type="text/markdown" href="https://gallowforge.dev/writing/memory-that-proves-itself/article.md" title="This article as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ali Husain">
+<meta property="og:title" content="An agent&#x27;s notes go stale. Make every fact prove itself.">
+<meta property="og:description" content="A coding agent&#x27;s notes outlive the project they describe. Holdfast stores each fact with a check and proves it again before the agent relies on it.">
+<meta property="og:url" content="https://gallowforge.dev/writing/memory-that-proves-itself/">
+<meta property="og:image" content="https://gallowforge.dev/writing/memory-that-proves-itself/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Holdfast ledger for the demo project atlas after its API was stopped. The headline reads 2 facts are no longer true. Two facts are struck through, each with what its check found: localhost:8080 does not accept connections, and the health endpoint did not answer. On the right, a notes file still says the API listens on port 8080, marked as no longer true, and Holdfast answers the same question with BROKEN.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="An agent&#x27;s notes go stale. Make every fact prove itself.">
+<meta name="twitter:description" content="A coding agent&#x27;s notes outlive the project they describe. Holdfast stores each fact with a check and proves it again before the agent relies on it.">
+<meta name="twitter:image" content="https://gallowforge.dev/writing/memory-that-proves-itself/og.jpg">
+<meta name="twitter:image:alt" content="The Holdfast ledger for the demo project atlas after its API was stopped. The headline reads 2 facts are no longer true. Two facts are struck through, each with what its check found: localhost:8080 does not accept connections, and the health endpoint did not answer. On the right, a notes file still says the API listens on port 8080, marked as no longer true, and Holdfast answers the same question with BROKEN.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://gallowforge.dev/writing/memory-that-proves-itself/#article","headline":"An agent's notes go stale. Make every fact prove itself.","description":"A coding agent's notes outlive the project they describe. Holdfast stores each fact with a check and proves it again before the agent relies on it.","url":"https://gallowforge.dev/writing/memory-that-proves-itself/","mainEntityOfPage":"https://gallowforge.dev/writing/memory-that-proves-itself/","inLanguage":"en","wordCount":1375,"author":{"@id":"https://gallowforge.dev/#ali"},"about":{"@type":"SoftwareSourceCode","@id":"https://gallowforge.dev/#holdfast","name":"Holdfast","codeRepository":"https://github.com/gallowforge/holdfast"},"keywords":["coding agents","agent memory","mcp","go","testing"],"image":"https://gallowforge.dev/writing/memory-that-proves-itself/og.jpg","isPartOf":{"@id":"https://gallowforge.dev/#site"}}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=1224e">
+<noscript><style>.theme-seg { display: none; } [data-rise] { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="Ali Husain, home page">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M6.6 14.2H59.8V25.8H27.6Z"/><path d="M30.2 33.2H49.8L59 49.8H21Z"/></svg>
+      <span class="brand-name">Ali Husain</span>
+      <span class="brand-role">Software engineer and product designer</span>
+    </a>
+    <div class="theme-seg" role="radiogroup" aria-label="Theme" data-theme-seg>
+      <button type="button" role="radio" aria-checked="true" data-mode="system" aria-label="System theme" title="System theme: follows your device"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="2.6" width="12.4" height="8.4" rx="1.4"/><path d="M5.6 13.6h4.8M8 11v2.6"/></svg></button>
+      <button type="button" role="radio" aria-checked="false" data-mode="light" aria-label="Light theme" title="Light theme"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1"/></svg></button>
+      <button type="button" role="radio" aria-checked="false" data-mode="dark" aria-label="Dark theme" title="Dark theme"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.8 9.1A6 6 0 1 1 6.9 2.2a4.7 4.7 0 0 0 6.9 6.9z"/></svg></button>
+    </div>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="/#build">What I build</a></li>
+        <li><a href="/#apps">Apps</a></li>
+        <li><a href="/#open">Open source</a></li>
+        <li><a href="/writing/" class="is-on">Writing</a></li>
+        <li><a href="/#method">How I work</a></li>
+        <li><a href="/#proof">Proof</a></li>
+        <li><a href="/#toolkit">Toolkit</a></li>
+        <li><a class="nav-cta" href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="post">
+  <header class="wrap post-head">
+    <p class="sect-no"><a href="/writing/">Writing</a></p>
+    <h1>An agent's notes go stale. <span>Make every fact prove itself.</span></h1>
+    <p class="post-lede">A coding agent's notes are written once and trusted from then on, while the project they describe keeps changing, so I built a memory in which each fact is stored with the check that proves it and is proved again before the agent gets it back.</p>
+  </header>
+
+  <div class="wrap">
+    <div class="post-grid">
+      <aside class="post-side" aria-label="About this article">
+        <p class="tool-kind">The tool</p>
+        <p class="post-tool"><a href="/#holdfast">Holdfast</a></p>
+        <p class="post-tool-say">A memory coding agents can trust.</p>
+        <div class="tool-links">
+          <a class="btn btn--ink" href="https://github.com/gallowforge/holdfast">Source <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+          <a class="btn" href="https://gallowforge.dev/holdfast/">Live demo <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+        </div>
+        <dl class="post-facts">
+        <div><dt>Reading time</dt><dd>7 minutes</dd></div>
+        <div><dt>Written by</dt><dd><a href="/" rel="author">Ali Husain</a></dd></div>
+        <div><dt>Topics</dt><dd>coding agents · agent memory · mcp · go · testing</dd></div>
+        </dl>
+      </aside>
+
+      <div class="prose">
+<h2 id="a-note-that-was-true-when-it-was-written">A note that was true when it was written</h2>
+<p>Holdfast ships with a demo: a pretend project called atlas, the machine it runs on, and a memory of thirteen facts about it. Beside the memory sits an ordinary notes file, and one of its lines reads "The API listens on port 8080." I stopped the API with the demo's own switch, told nobody, and asked the question an agent would ask at the start of its next session. The ledger is a web page, so here it is through the page's local API, which wants a header that a page on another site cannot send. <code>holdfast</code> is the binary built from the public repository.</p>
+<pre class="term term--wide" tabindex="0"><code><span class="p">$</span> <span class="c">holdfast serve --demo &amp;</span>
+The ledger is open at http://127.0.0.1:7878  (Ctrl+C to close it)
+<span class="p">$</span> <span class="c">ask() { curl -s -H 'X-Holdfast: 1' -d "$2" 127.0.0.1:7878/api/$1; }</span>
+<span class="p">$</span> <span class="c">ask flip '{"id":"api"}' | jq -r '.result.switches[0].what'</span>
+nothing listens on localhost:8080
+<span class="p">$</span> <span class="c">ask recall '{"query":"api port"}' | jq -r .result.text</span>
+4 facts: 2 broken, 1 blocked, 1 holds.
+
+BROKEN    f-7k2m9x  The API listens on port 8080
+          proof failed: localhost:8080 does not accept connections: connection refused · checked just now · it last held 7m ago
+          check: port localhost:8080
+BROKEN    f-c4hd8p  The health endpoint answers 200 with ok
+          proof failed: http://localhost:8080/healthz did not answer: connection refused · checked just now · it last held 7m ago
+          check: http 200 http://localhost:8080/healthz ok
+<span class="x">[...]</span>
+
+BROKEN: this was true once and is not now. Do not rely on it. If you find out what is true now, remember that with replaces set to the old id.
+<span class="x">[...]</span></code></pre>
+<p>The notes file still says port 8080, and nothing in it can say otherwise. The memory answers with two facts that no longer hold, and with what each check found: the port refuses connections, and the health endpoint does not answer. This is the demo's page after the same switch.</p>
+<figure class="fig">
+  <div class="fig-in"><a class="lt" href="figure-1-light.webp"><img src="figure-1-light.webp" alt="The Holdfast ledger for the demo project atlas after its API was stopped. The headline reads 2 facts are no longer true. Two facts are struck through, each with what its check found: localhost:8080 does not accept connections, and the health endpoint did not answer. On the right, a notes file still says the API listens on port 8080, marked as no longer true, and Holdfast answers the same question with BROKEN." width="2400" height="1520" loading="lazy"></a><a class="dk" href="figure-1-dark.webp"><img src="figure-1-dark.webp" alt="The Holdfast ledger for the demo project atlas after its API was stopped. The headline reads 2 facts are no longer true. Two facts are struck through, each with what its check found: localhost:8080 does not accept connections, and the health endpoint did not answer. On the right, a notes file still says the API listens on port 8080, marked as no longer true, and Holdfast answers the same question with BROKEN." width="2400" height="1520" loading="lazy"></a></div>
+</figure>
+<h2 id="why-notes-drift">Why notes drift</h2>
+<p>A notes file is text that gets loaded into the agent's context. Claude Code's documentation, for one, says its <code>CLAUDE.md</code> files are read <a href="https://code.claude.com/docs/en/memory">at the start of every session</a>, and the same page advises reviewing them periodically to remove outdated instructions. That review falls to a person because the file has no link to what it describes. Stopping a service, raising a version or renaming a Makefile target changes the project and leaves every sentence about it as it was.</p>
+<p>The age of a line does not help. A line written long ago can be right, and one written an hour ago can be wrong. What decides it is whether the thing changed, and the notes do not record how to find that out.</p>
+<p>You can check this without any tool. Open the notes your agent keeps for a project you work on, take each line that names a port, a version, a path or a command, and test it by hand. Every line that fails was true on the day it was written.</p>
+<h2 id="a-fact-is-stored-with-its-check">A fact is stored with its check</h2>
+<p>In Holdfast a fact is one sentence plus one line that says how to test it. "The API listens on port 8080" is stored with <code>port localhost:8080</code>. "Go is pinned to 1.24" is stored with <code>contains go.mod "go 1.24"</code>. There are ten kinds of check. Five read files: <code>file</code>, <code>contains</code>, <code>matches</code>, <code>unchanged</code> and <code>fresh</code>. Three use the network: <code>http</code>, <code>port</code> and <code>dns</code>. Two run a program: <code>cmd</code> and <code>says</code>. Any of them can start with <code>not</code> to assert the opposite.</p>
+<p>The check is a gate in two places. When a fact is stored, the check runs first, and a fact whose check fails is refused. When a fact is recalled, the check runs again before the fact is returned. File checks run on every recall. An answer from the network or from a command is reused for up to 30 seconds. The <code>verify</code> tool reuses nothing.</p>
+<p>That gives the loose word "stale" two exact meanings. A fact whose check ran and failed is BROKEN: it was true once and is not now. A fact that cannot be tested is kept as a note, marked UNPROVEN, and it turns STALE when it outlives its time to live, which is 30 days unless you set another. The other two statuses are HOLDS, and BLOCKED for a check that was not allowed to run. A fact whose check does not finish inside the 12 seconds a recall gives all its checks is never reported as HOLDS: one that held before is labelled TIMED OUT.</p>
+<p>Two choices shaped this. The first is that a check is a line in a small grammar and not a script. I rejected letting a fact carry a shell command, because the agent writes the checks, and a memory that runs whatever it is handed becomes a way around the agent's own permissions. A check is parsed into a structure and never passed to a shell. What it may touch is set by a policy file that starts with the project folder and this machine, and none of the agent's tools can widen it. A check outside the policy is not run. Its fact is shown as BLOCKED, with the line a person would type to allow it.</p>
+<p>The second is that proof happens at the moment of use. I rejected giving every fact an expiry date, because age is the wrong signal. I rejected a scheduled scan too, because a scan is only as current as its last run. Expiry is kept for the notes, which have nothing better.</p>
+<p>An agent reaches the memory through the Model Context Protocol. Its client starts <code>holdfast mcp</code> as a subprocess and exchanges JSON-RPC messages with it, one per line, over standard input and output: the protocol's <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/transports">stdio transport</a>. The server offers four tools: <code>remember</code>, <code>recall</code>, <code>verify</code> and <code>retract</code>. It answers clients that open with the <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle"><code>initialize</code> handshake</a>, and clients on the revision that <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning">has no handshake</a> and names the protocol version in every request. A refused <code>remember</code> comes back as a tool result with <code>isError</code> set. The specification keeps that form for <a href="https://modelcontextprotocol.io/specification/2025-11-25/server/tools">errors a model can read and correct</a>.</p>
+<h2 id="how-it-is-proven">How it is proven</h2>
+<p><code>make verify</code> runs every step of the CI workflow's main job. CI adds the Go tests on macOS and on the oldest Go the module allows. These counts are from a fresh clone of the public repository.</p>
+<pre class="term term--wide" tabindex="0"><code><span class="p">$</span> <span class="c">go test ./... -v | grep -c '^=== RUN'</span>
+1615
+<span class="p">$</span> <span class="c">make page-test | grep -e 'Test Files' -e 'Tests'</span>
+ Test Files  4 passed (4)
+      Tests  37 passed (37)
+<span class="p">$</span> <span class="c">HOLDFAST_BIN=$PWD/bin/holdfast go test -count=1 -v ./e2e | grep -e '^---' -e '^ok'</span>
+--- PASS: TestAPersonAtTheCommandLine (0.03s)
+--- PASS: TestAnAgentOverThePipe (0.01s)
+--- PASS: TestAnAgentWithoutAHandshake (0.00s)
+--- PASS: TestFactsTravelAndProofStaysHome (0.01s)
+--- PASS: TestTheLedgerAnswersOnlyItsOwnPage (0.06s)
+ok  	github.com/gallowforge/holdfast/e2e	0.106s</code></pre>
+<p>The Go figure is 493 test functions, 578 named sub-cases, and 5 fuzz targets whose 539 seed inputs run as cases. The five scenarios at the end drive the built binary from outside. <code>TestAPersonAtTheCommandLine</code> stores a fact, changes the file under it, and fails unless the very next recall says BROKEN and <code>holdfast check</code> exits 1. <code>TestAnAgentOverThePipe</code> is a client of the suite's own. It starts <code>holdfast mcp</code>, does the handshake, requires the tool list to be exactly those four, and proposes three checks outside the policy. It fails if one of them comes back as anything but BLOCKED, or if the file the blocked command would have created exists.</p>
+<p>The protocol can be driven by hand as well. This is a whole session in bash, one request and one reply at a time, with the file changed in the middle.</p>
+<pre class="term term--wide" tabindex="0"><code><span class="p">$</span> <span class="c">mkdir atlas &amp;&amp; cd atlas</span>
+<span class="p">$</span> <span class="c">printf 'module example.com/atlas\n\ngo 1.24\n' &gt; go.mod</span>
+<span class="p">$</span> <span class="c">holdfast init</span>
+<span class="x">[...]</span>
+<span class="p">$</span> <span class="c">coproc MCP { holdfast mcp; }</span>
+<span class="p">$</span> <span class="c">rpc() { echo "$1" &gt;&amp;"${MCP[1]}"; read -r reply &lt;&amp;"${MCP[0]}"; }</span>
+<span class="p">$</span> <span class="c">rpc '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"by-hand","version":"1"}}}'</span>
+<span class="p">$</span> <span class="c">jq -c '.result | [.protocolVersion, .serverInfo.name]' &lt;&lt;&lt; "$reply"</span>
+["2025-11-25","holdfast"]
+<span class="p">$</span> <span class="c">echo '{"jsonrpc":"2.0","method":"notifications/initialized"}' &gt;&amp;"${MCP[1]}"</span>
+<span class="p">$</span> <span class="c">rpc '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'</span>
+<span class="p">$</span> <span class="c">jq -c '.result.tools | map(.name)' &lt;&lt;&lt; "$reply"</span>
+["remember","recall","verify","retract"]
+<span class="p">$</span> <span class="c">call() {</span>
+<span class="p">&gt;</span> <span class="c">  rpc "$(printf '{"jsonrpc":"2.0","id":%s,"method":"tools/call",' "$1"</span>
+<span class="p">&gt;</span> <span class="c">         printf '"params":{"name":"%s","arguments":%s}}' "$2" "$3")"</span>
+<span class="p">&gt;</span> <span class="c">  jq -r '.result.content[0].text' &lt;&lt;&lt; "$reply"</span>
+<span class="p">&gt;</span> <span class="c">}</span>
+<span class="p">$</span> <span class="c">call 3 remember '{"claim":"Go is pinned to 1.25","check":"contains go.mod \"go 1.25\""}'</span>
+the check fails right now, so this is not a fact yet: go.mod does not contain "go 1.25". Correct the claim or the check; or, to record that something is not so, start the check with "not".
+<span class="p">$</span> <span class="c">jq -c '.result.isError' &lt;&lt;&lt; "$reply"</span>
+true
+<span class="p">$</span> <span class="c">call 4 remember '{"claim":"Go is pinned to 1.24","check":"contains go.mod \"go 1.24\""}'</span>
+Stored, and proved just now.
+
+HOLDS     f-767mhc  Go is pinned to 1.24
+          proof: go.mod contains "go 1.24" (line 3) · checked just now
+<span class="p">$</span> <span class="c">printf 'module example.com/atlas\n\ngo 1.25\n' &gt; go.mod</span>
+<span class="p">$</span> <span class="c">call 5 recall '{"query":"which go version do we use"}'</span>
+1 fact: 1 broken.
+
+BROKEN    f-767mhc  Go is pinned to 1.24
+          proof failed: go.mod does not contain "go 1.24" · checked just now · it last held just now
+          check: contains go.mod "go 1.24"
+
+BROKEN: this was true once and is not now. Do not rely on it. If you find out what is true now, remember that with replaces set to the old id.
+<span class="p">$</span> <span class="c">exec {MCP[1]}&gt;&amp;-; wait $MCP_PID; echo $?</span>
+0</code></pre>
+<p>A guess was refused, a true fact was stored, the project changed, and the next question came back BROKEN with the reason.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+  <li>A check proves what it tests and nothing more. <code>port localhost:8080</code> proves that something accepts connections there, not that it is your API.</li>
+  <li>HOLDS on a network or command check can be up to 30 seconds old. In the demo, a recall made just before the API stopped and another made just after both answered HOLDS. A third, 31 seconds later, answered BROKEN.</li>
+  <li>Recall matches words. There is no model and no embedding, so <code>database</code> does not find a fact that says only <code>Postgres</code>.</li>
+  <li>A fact that cannot be tested stays a note. Holdfast marks it and lets it expire. It does not prove it.</li>
+  <li>The transport is stdio only. The server is tested by the suite's own client over a real pipe, and by hand as above. No third-party agent client runs in CI, so nothing here proves a session with Claude Code, Cursor or Codex CLI. Their setup lines in the documentation follow each vendor's documentation.</li>
+  <li>Linux and macOS only. CI runs the tests on Linux amd64 and macOS arm64. The linux/arm64 and darwin/amd64 binaries are cross-compiled and not run. Every session in this article ran on Linux amd64.</li>
+  <li>An agent that has a shell can edit the policy file. The policy keeps the memory from being a way around the agent's permissions. It is not a sandbox.</li>
+</ul>
+<h2 id="try-it">Try it</h2>
+<p>The <a href="https://gallowforge.dev/holdfast/">live demo</a> runs in a browser tab and installs nothing. Building it needs Go 1.24 or newer, Node 22 or newer and <code>make</code>.</p>
+<pre class="term" tabindex="0"><code><span class="p">$</span> <span class="c">git clone https://github.com/gallowforge/holdfast.git &amp;&amp; cd holdfast</span>
+<span class="p">$</span> <span class="c">make</span>
+<span class="x">[...]</span>
+<span class="p">$</span> <span class="c">bin/holdfast serve --demo</span>
+The ledger is open at http://127.0.0.1:7878  (Ctrl+C to close it)
+<span class="p">$</span> <span class="c">make verify</span>
+<span class="x">[...]</span>
+verify: every check passed</code></pre>
+<p>The source, the check reference and the policy rules are at <a href="https://github.com/gallowforge/holdfast">github.com/gallowforge/holdfast</a>.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<section class="sect sect--alt sect--more" aria-labelledby="more-h">
+  <div class="wrap">
+    <h2 class="minis-h" id="more-h">More writing</h2>
+    <ul class="notes">
+      <li class="note" data-rise>
+        <a class="note-a" href="/writing/docker-and-the-closed-port/">
+          <h3 class="note-t">Your firewall says the port is closed. Docker disagrees.</h3>
+          <p class="tool-kind">Seaward · 8 min read</p>
+          <p class="note-line">A port ufw never allowed still answers the internet once Docker publishes it. Why the kernel does that, and how Seaward finds it and proves its answer.</p>
+          <span class="note-go">Read <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+      </li>
+    </ul>
+    <p class="post-nav">
+      <a class="btn" href="/writing/"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg> All writing</a>
+      <a class="btn" href="/">The portfolio <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Ali Husain</span>
+    <span>No trackers, no cookies.</span>
+  </div>
+</footer>
+
+<script src="/assets/main.js?v=1224e" defer></script>
+</body>
+</html>

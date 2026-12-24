@@ -36,6 +36,11 @@ All MIT licensed, each with its tests, documentation and releases.
 - [bwtidy](https://github.com/gallowforge/bwtidy) (Python, version 1.1.0): Audit and tidy a Bitwarden or Vaultwarden vault locally: plan, dry run, confirm, undo. Python standard library only.
 - [agent-guardrails](https://github.com/gallowforge/agent-guardrails) (Python, version 2.0.0): A second look before Claude Code runs a risky shell command, plus reviewer and verifier subagents. Plain files, tested.
 
+## Writing
+
+- [Your firewall says the port is closed. Docker disagrees.](https://gallowforge.dev/writing/docker-and-the-closed-port/): A port ufw never allowed still answers the internet once Docker publishes it. Why the kernel does that, and how Seaward finds it and proves its answer.
+- [An agent's notes go stale. Make every fact prove itself.](https://gallowforge.dev/writing/memory-that-proves-itself/): A coding agent's notes outlive the project they describe. Holdfast stores each fact with a check and proves it again before the agent relies on it.
+
 ## Pages
 
 - [Portfolio](https://gallowforge.dev/): the apps, the open-source tools and the figures behind them.
