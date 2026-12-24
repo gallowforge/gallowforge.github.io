@@ -33,7 +33,7 @@ All MIT licensed, each with its tests, documentation and releases.
 - [homelab](https://github.com/gallowforge/homelab) (Bash, version 2.0.1): A home server kept as code: backups verified as they are written and restored in a weekly drill, drift checks, and one alert per problem.
 - [filmforge](https://github.com/gallowforge/filmforge) (Python, version 2.1.0): The technique for making painted films with AI image and video models: nine Claude Code skills, seven tested tools.
 - [Verbatim](https://github.com/gallowforge/verbatim) (Python, version 2.0.0): Every conversation with claude.ai, ChatGPT and Claude Code, kept word for word in one SQLite database you can search.
-- [bwtidy](https://github.com/gallowforge/bwtidy) (Python, version 1.1.0): Audit and tidy a Bitwarden or Vaultwarden vault locally: plan, dry run, confirm, undo. Python standard library only.
+- [bwtidy](https://github.com/gallowforge/bwtidy) (Python, version 1.2.0): Audit and tidy a Bitwarden or Vaultwarden vault locally: plan, dry run, confirm, undo. Python standard library only.
 - [agent-guardrails](https://github.com/gallowforge/agent-guardrails) (Python, version 2.0.1): A second look before Claude Code runs a risky shell command, plus reviewer and verifier subagents. Plain files, tested.
 
 ## Writing
