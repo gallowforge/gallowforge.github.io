@@ -1,6 +1,6 @@
 # gallowforge.dev
 
-The source of [gallowforge.dev](https://gallowforge.dev) (also served at gallowforge.github.io): one page, written by hand, about what I build, the apps I have shipped, the tools I have open-sourced and how I work.
+The source of [gallowforge.dev](https://gallowforge.dev) (gallowforge.github.io forwards to it): one page, written by hand, about what I build, the apps I have shipped, the tools I have open-sourced and how I work.
 
 What is here is what the browser gets, unminified and readable:
 
