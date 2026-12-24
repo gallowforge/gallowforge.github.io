@@ -25,7 +25,7 @@ This file is the whole of https://gallowforge.dev/ as plain text for language mo
 
 All MIT licensed, each with its tests, documentation and releases.
 
-- [Holdfast](https://github.com/gallowforge/holdfast) (Go, version 0.2.0): A memory for coding agents in which every fact carries a check that proves it. MCP server and CLI. 1,657 automated tests, 5 fuzz targets, 10 kinds of check, 4 tools for agents over MCP. Live demo: https://gallowforge.dev/holdfast/
+- [Holdfast](https://github.com/gallowforge/holdfast) (Go, version 0.2.1): A memory for coding agents in which every fact carries a check that proves it. MCP server and CLI. 1,657 automated tests, 5 fuzz targets, 10 kinds of check, 4 tools for agents over MCP. Live demo: https://gallowforge.dev/holdfast/
 - [Seaward](https://github.com/gallowforge/seaward) (Go, version 0.1.2): Which ports on a Linux server can really be reached from outside, and the firewall rule that decides each one. 1,215 automated tests, 7 fuzz targets, and 2,111 differential checks against a real Linux kernel with no disagreement. No third-party Go dependencies. Live demo: https://gallowforge.dev/seaward/
 - [Vesper](https://github.com/gallowforge/vesper) (Go, version 3.0.0): A read-only dashboard for a Linux home server: services, backups and alerts on one page that says what needs attention. 222 automated tests, 35 of them under real systemd. One static binary with the interface inside. Live demo: https://gallowforge.dev/vesper/
 - [Ballast](https://github.com/gallowforge/ballast) (TypeScript, version 1.3.0): Turns your savings into a monthly salary that lasts. Offline web app, no account, no server, exact in 40 currencies. 685 unit tests and 74 scenarios run in a real browser. Live demo: https://gallowforge.dev/ballast/
@@ -50,7 +50,7 @@ All MIT licensed, each with its tests, documentation and releases.
 - 12 fuzz targets across the Go tools.
 - 18 self-hosted services in production, backed up and restore-tested every week, with zero ports forwarded from the internet.
 - 700+ commits of infrastructure as code.
-- 37 tagged versions across the 10 open-source tools.
+- 38 tagged versions across the 10 open-source tools.
 
 ## CV
 

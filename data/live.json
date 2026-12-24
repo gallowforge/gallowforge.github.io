@@ -28,14 +28,14 @@
     },
     "holdfast": {
       "tags": 4,
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     "homelab": {
       "tags": 1,
       "version": "2.0.0"
     },
     "seaward": {
-      "tags": 3,
+      "tags": 4,
       "version": "0.1.2"
     },
     "verbatim": {
