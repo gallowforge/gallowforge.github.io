@@ -28,7 +28,7 @@
     },
     "holdfast": {
       "tags": 7,
-      "version": "0.2.3"
+      "version": "0.2.4"
     },
     "homelab": {
       "tags": 2,
@@ -36,7 +36,7 @@
     },
     "seaward": {
       "tags": 6,
-      "version": "0.1.4"
+      "version": "0.1.5"
     },
     "verbatim": {
       "tags": 4,
