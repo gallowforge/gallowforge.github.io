@@ -75,7 +75,7 @@
       "language": "Go",
       "line": "A memory for coding agents in which every fact carries a check that proves it. MCP server and CLI.",
       "demo": "https://gallowforge.dev/holdfast/",
-      "proof": "1,697 automated tests, 5 fuzz targets, 10 kinds of check, 4 tools for agents over MCP."
+      "proof": "1,698 automated tests, 5 fuzz targets, 10 kinds of check, 4 tools for agents over MCP."
     },
     {
       "name": "Seaward",
@@ -91,7 +91,7 @@
       "language": "Go",
       "line": "A read-only dashboard for a Linux home server: services, backups and alerts on one page that says what needs attention.",
       "demo": "https://gallowforge.dev/vesper/",
-      "proof": "222 automated tests, 35 of them under real systemd. One static binary with the interface inside."
+      "proof": "344 automated tests, 35 of them under real systemd. One static binary with the interface inside."
     },
     {
       "name": "Ballast",
@@ -121,14 +121,14 @@
       "slug": "filmforge",
       "language": "Python",
       "line": "The technique for making painted films with AI image and video models: nine Claude Code skills, seven tested tools.",
-      "proof": "56 automated tests."
+      "proof": "206 automated tests."
     },
     {
       "name": "Verbatim",
       "slug": "verbatim",
       "language": "Python",
       "line": "Every conversation with claude.ai, ChatGPT and Claude Code, kept word for word in one SQLite database you can search.",
-      "proof": "447 automated tests."
+      "proof": "457 automated tests."
     },
     {
       "name": "bwtidy",
@@ -145,7 +145,7 @@
     }
   ],
   "numbers": [
-    "7,000+ automated tests across 12 projects (the two apps and the ten open-source tools), run on every change; more than 4,900 of them are in the open-source tools, where one command runs them.",
+    "8,000+ automated tests across 12 projects (the two apps and the ten open-source tools), run on every change; more than 5,700 of them are in the open-source tools, where one command runs them.",
     "4 Apple platforms from one native codebase, live on the App Store: iPhone, iPad, Mac and Apple TV.",
     "320,000+ lines of native Swift across the two apps, and 3,700+ commits.",
     "12 fuzz targets across the Go tools.",
