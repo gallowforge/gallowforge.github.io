@@ -122,6 +122,8 @@ dropped       anyone (2001:db8:99::7) -> 2001:db8:1::10
 
 The second half is the same port over IPv6. The sample has no IPv6 NAT rule, so that packet stays addressed to the machine, goes to INPUT, and the policy drops it. One port number, two address families, two chains deciding.
 
+Do not read that as Docker leaving IPv6 to your firewall. It holds here because this container's network has no IPv6. Since [version 27.0](https://docs.docker.com/engine/release-notes/27/), Docker writes IPv6 rules of its own by default, so on a network with IPv6 switched on the packet takes the same way round `INPUT` as over IPv4. A `DOCKER-USER` rule added with `iptables` does not cover it either: IPv6 needs its own rule, added with `ip6tables`.
+
 Two design choices matter. First, the answer is worked out from the rules and no packet is sent. The obvious alternative is a port scan from outside, and I did not build on it: a scan shows what one address sees at one moment, and it cannot name the rule responsible. Working from the rules, Seaward asks from every outside interface, once for each group of senders the rules tell apart. That is how the chart can say port 9100 answers `198.51.100.0/24` only.
 
 Second, it does not guess. When a rule tests something the model cannot evaluate, the walk follows both answers. If every branch ends the same way, the result stands. If not, the port is reported as undecided and the rule is named. Without root, when the rules cannot be read, the report says nothing is decided. It does not show an empty firewall.
