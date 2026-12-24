@@ -128,14 +128,14 @@
       "slug": "verbatim",
       "language": "Python",
       "line": "Every conversation with claude.ai, ChatGPT and Claude Code, kept word for word in one SQLite database you can search.",
-      "proof": "312 automated tests."
+      "proof": "447 automated tests."
     },
     {
       "name": "bwtidy",
       "slug": "bwtidy",
       "language": "Python",
       "line": "Audit and tidy a Bitwarden or Vaultwarden vault locally: plan, dry run, confirm, undo. Python standard library only.",
-      "proof": "300 automated tests."
+      "proof": "312 automated tests."
     },
     {
       "name": "agent-guardrails",
