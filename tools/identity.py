@@ -152,6 +152,7 @@ def json_ld(ident, live, modified):
     p = ident['person']
     graph = [
         {'@type': 'WebSite', '@id': SITE + '/#site', 'url': SITE + '/', 'name': p['name'],
+         'alternateName': ['Gallowforge', 'gallowforge.dev'],
          'description': p['summary'], 'inLanguage': 'en', 'publisher': {'@id': ME}},
         {'@type': 'ProfilePage', '@id': SITE + '/#page', 'url': SITE + '/',
          'name': f"{p['name']} · {p['role']}", 'isPartOf': {'@id': SITE + '/#site'},
