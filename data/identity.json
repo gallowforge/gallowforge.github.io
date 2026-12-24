@@ -107,7 +107,7 @@
       "language": "Python",
       "line": "Names the cheapest model that is good enough for your own job: automatic checks, sandboxed code, blind judging.",
       "demo": "https://gallowforge.dev/evalbench/",
-      "proof": "326 automated tests, 7 kinds of automatic check, generated code run in a sandbox with no network."
+      "proof": "570 automated tests, 7 kinds of automatic check, generated code run in a sandbox with no network."
     },
     {
       "name": "homelab",
