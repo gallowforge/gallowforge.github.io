@@ -1,0 +1,169 @@
+{
+  "person": {
+    "name": "Ali Husain",
+    "alternate_name": "gallowforge",
+    "role": "Software engineer and product designer",
+    "email": "ali@gallowforge.dev",
+    "summary": "Ali Husain is a software engineer and product designer. He builds native Apple apps, AI agents and the tools that evaluate them, web apps and Linux infrastructure, and designs each product himself.",
+    "work": "native Apple apps (Swift, SwiftUI), AI agents and their evaluation, web apps, Linux infrastructure, product design.",
+    "same_as": [
+      "https://github.com/gallowforge",
+      "https://www.linkedin.com/in/gallowforge/",
+      "https://apps.apple.com/us/developer/ali-husain/id6837915657"
+    ],
+    "knows_about": [
+      "Swift",
+      "SwiftUI",
+      "iOS, iPadOS, macOS and tvOS apps",
+      "Go",
+      "TypeScript",
+      "Python",
+      "AI agents",
+      "Evaluation of language models",
+      "Model Context Protocol",
+      "Linux servers",
+      "Self-hosting",
+      "Firewalls and network reachability",
+      "Product design",
+      "Accessibility",
+      "Software testing"
+    ],
+    "links": [
+      [
+        "LinkedIn",
+        "https://www.linkedin.com/in/gallowforge/"
+      ],
+      [
+        "App Store developer page",
+        "https://apps.apple.com/us/developer/ali-husain/id6837915657"
+      ],
+      [
+        "CV (PDF)",
+        "https://gallowforge.dev/assets/Ali-Husain-CV.pdf"
+      ],
+      [
+        "CV, plain layout (PDF)",
+        "https://gallowforge.dev/assets/Ali-Husain-CV-plain.pdf"
+      ]
+    ]
+  },
+  "github": "https://github.com/gallowforge",
+  "apps": [
+    {
+      "slug": "repertory",
+      "name": "Repertory",
+      "store_name": "Repertory: Movie & TV Tracker",
+      "line": "a film and TV tracker for iPhone, iPad, Mac and Apple TV, from one SwiftUI codebase, synced privately through the owner's own iCloud.",
+      "app_store_id": "6838458690",
+      "app_store_url": "https://apps.apple.com/us/app/repertory-movie-tv-tracker/id6838458690",
+      "category": "EntertainmentApplication",
+      "platforms": "iOS, iPadOS, macOS, tvOS",
+      "proof": "1,219 automated tests."
+    },
+    {
+      "slug": "ethereal",
+      "name": "Ethereal",
+      "store_name": "Ethereal",
+      "line": "a daily coach for meals, movement and the day, for iPhone, iPad, Mac and Apple TV, with HealthKit and widgets. Version 1.0 is on its way to the App Store.",
+      "proof": "1,400+ automated tests."
+    }
+  ],
+  "tools": [
+    {
+      "name": "Holdfast",
+      "slug": "holdfast",
+      "language": "Go",
+      "line": "A memory for coding agents in which every fact carries a check that proves it. MCP server and CLI.",
+      "demo": "https://gallowforge.dev/holdfast/",
+      "proof": "1,652 automated tests, 5 fuzz targets, 10 kinds of check, 4 tools for agents over MCP."
+    },
+    {
+      "name": "Seaward",
+      "slug": "seaward",
+      "language": "Go",
+      "line": "Which ports on a Linux server can really be reached from outside, and the firewall rule that decides each one.",
+      "demo": "https://gallowforge.dev/seaward/",
+      "proof": "1,213 automated tests, 7 fuzz targets, and 2,111 differential checks against a real Linux kernel with no disagreement. No third-party Go dependencies."
+    },
+    {
+      "name": "Vesper",
+      "slug": "vesper",
+      "language": "Go",
+      "line": "A read-only dashboard for a Linux home server: services, backups and alerts on one page that says what needs attention.",
+      "demo": "https://gallowforge.dev/vesper/",
+      "proof": "222 automated tests, 35 of them under real systemd. One static binary with the interface inside."
+    },
+    {
+      "name": "Ballast",
+      "slug": "ballast",
+      "language": "TypeScript",
+      "line": "Turns your savings into a monthly salary that lasts. Offline web app, no account, no server, exact in 40 currencies.",
+      "demo": "https://gallowforge.dev/ballast/",
+      "proof": "685 unit tests and 74 scenarios run in a real browser."
+    },
+    {
+      "name": "Evalbench",
+      "slug": "evalbench",
+      "language": "Python",
+      "line": "Names the cheapest model that is good enough for your own job: automatic checks, sandboxed code, blind judging.",
+      "demo": "https://gallowforge.dev/evalbench/",
+      "proof": "323 automated tests, 7 kinds of automatic check, generated code run in a sandbox with no network."
+    },
+    {
+      "name": "homelab",
+      "slug": "homelab",
+      "language": "Bash",
+      "line": "A home server kept as code: backups verified as they are written and restored in a weekly drill, drift checks, and one alert per problem.",
+      "proof": "696 automated checks on invented data, 7 backup sets each restored in the drill, 54 conditions watched."
+    },
+    {
+      "name": "filmforge",
+      "slug": "filmforge",
+      "language": "Python",
+      "line": "The technique for making painted films with AI image and video models: nine Claude Code skills, seven tested tools.",
+      "proof": "56 automated tests."
+    },
+    {
+      "name": "Verbatim",
+      "slug": "verbatim",
+      "language": "Python",
+      "line": "Every conversation with claude.ai, ChatGPT and Claude Code, kept word for word in one SQLite database you can search.",
+      "proof": "312 automated tests."
+    },
+    {
+      "name": "bwtidy",
+      "slug": "bwtidy",
+      "language": "Python",
+      "line": "Audit and tidy a Bitwarden or Vaultwarden vault locally: plan, dry run, confirm, undo. Python standard library only.",
+      "proof": "130 automated tests."
+    },
+    {
+      "name": "agent-guardrails",
+      "slug": "agent-guardrails",
+      "language": "Python",
+      "line": "A second look before Claude Code runs a risky shell command, plus reviewer and verifier subagents. Plain files, tested."
+    }
+  ],
+  "numbers": [
+    "7,000+ automated tests across 12 projects (the two apps and the ten open-source tools), run on every change; more than 4,600 of them are in the open-source tools, where one command runs them.",
+    "4 Apple platforms from one native codebase, live on the App Store: iPhone, iPad, Mac and Apple TV.",
+    "320,000+ lines of native Swift across the two apps, and 3,700+ commits.",
+    "12 fuzz targets across the Go tools.",
+    "18 self-hosted services in production, backed up and restore-tested every week, with zero ports forwarded from the internet.",
+    "700+ commits of infrastructure as code."
+  ],
+  "pages": [
+    [
+      "Repertory privacy policy",
+      "https://gallowforge.dev/repertory/privacy/"
+    ],
+    [
+      "Repertory support",
+      "https://gallowforge.dev/repertory/support/"
+    ],
+    [
+      "Ethereal privacy policy",
+      "https://gallowforge.dev/ethereal/privacy/"
+    ]
+  ]
+}
