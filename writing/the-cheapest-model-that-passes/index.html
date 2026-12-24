@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pick the cheapest model that passes, and keep the evidence · Ali Husain</title>
+<meta name="description" content="Measure candidate models on your own examples, take the cheapest one that clears your bar, and keep the proof: checks, a sandbox, blind ratings.">
+<meta name="author" content="Ali Husain">
+<script>if(location.hostname==="gallowforge.github.io")location.replace("https://gallowforge.dev"+location.pathname+location.search+location.hash)</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07090c" media="(prefers-color-scheme: dark)">
+<script>(function(){var r=document.documentElement,m=null;try{m=localStorage.getItem("portfolio:theme")}catch(e){}if(m!=="light"&&m!=="dark")m="system";var t=m==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):m;r.setAttribute("data-theme",t);r.setAttribute("data-theme-mode",m);if(m!=="system"){var s=document.querySelector('meta[name="color-scheme"]');if(s)s.content=m;document.querySelectorAll('meta[name="theme-color"]').forEach(function(x){x.setAttribute("data-media",x.getAttribute("media")||"");x.removeAttribute("media");x.content=m==="light"?"#f6f7f9":"#07090c"})}})()</script>
+<link rel="canonical" href="https://gallowforge.dev/writing/the-cheapest-model-that-passes/">
+<link rel="author" href="https://gallowforge.dev/">
+<link rel="alternate" type="text/markdown" href="https://gallowforge.dev/writing/the-cheapest-model-that-passes/article.md" title="This article as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ali Husain">
+<meta property="og:title" content="Pick the cheapest model that passes, and keep the evidence">
+<meta property="og:description" content="Measure candidate models on your own examples, take the cheapest one that clears your bar, and keep the proof: checks, a sandbox, blind ratings.">
+<meta property="og:url" content="https://gallowforge.dev/writing/the-cheapest-model-that-passes/">
+<meta property="og:image" content="https://gallowforge.dev/writing/the-cheapest-model-that-passes/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The evidence under the pick in the Evalbench demo. A table gives each of five models one line: how many of 24 it got right, the cost of 1,000 answers, the median latency and a verdict, with the bar ruled between Orion Mini, the pick, and Atlas 70B, 1 short. Below it: the pick needs 22 of 24 and gets exactly 22, its true pass rate could be anywhere from 74% to 98%, a million answers cost $116 against $3,032 for Nimbus Pro, and the two examples it gets wrong are named.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pick the cheapest model that passes, and keep the evidence">
+<meta name="twitter:description" content="Measure candidate models on your own examples, take the cheapest one that clears your bar, and keep the proof: checks, a sandbox, blind ratings.">
+<meta name="twitter:image" content="https://gallowforge.dev/writing/the-cheapest-model-that-passes/og.jpg">
+<meta name="twitter:image:alt" content="The evidence under the pick in the Evalbench demo. A table gives each of five models one line: how many of 24 it got right, the cost of 1,000 answers, the median latency and a verdict, with the bar ruled between Orion Mini, the pick, and Atlas 70B, 1 short. Below it: the pick needs 22 of 24 and gets exactly 22, its true pass rate could be anywhere from 74% to 98%, a million answers cost $116 against $3,032 for Nimbus Pro, and the two examples it gets wrong are named.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://gallowforge.dev/writing/the-cheapest-model-that-passes/#article","headline":"Pick the cheapest model that passes, and keep the evidence","description":"Measure candidate models on your own examples, take the cheapest one that clears your bar, and keep the proof: checks, a sandbox, blind ratings.","url":"https://gallowforge.dev/writing/the-cheapest-model-that-passes/","mainEntityOfPage":"https://gallowforge.dev/writing/the-cheapest-model-that-passes/","inLanguage":"en","wordCount":1472,"author":{"@id":"https://gallowforge.dev/#ali"},"about":{"@type":"SoftwareSourceCode","@id":"https://gallowforge.dev/#evalbench","name":"Evalbench","codeRepository":"https://github.com/gallowforge/evalbench"},"keywords":["llm evaluation","model selection","bradley-terry","bootstrap","seccomp"],"image":"https://gallowforge.dev/writing/the-cheapest-model-that-passes/og.jpg","isPartOf":{"@id":"https://gallowforge.dev/#site"}}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=1224e">
+<noscript><style>.theme-seg { display: none; } [data-rise] { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="Ali Husain, home page">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M6.6 14.2H59.8V25.8H27.6Z"/><path d="M30.2 33.2H49.8L59 49.8H21Z"/></svg>
+      <span class="brand-name">Ali Husain</span>
+      <span class="brand-role">Software engineer and product designer</span>
+    </a>
+    <div class="theme-seg" role="radiogroup" aria-label="Theme" data-theme-seg>
+      <button type="button" role="radio" aria-checked="true" data-mode="system" aria-label="System theme" title="System theme: follows your device"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="2.6" width="12.4" height="8.4" rx="1.4"/><path d="M5.6 13.6h4.8M8 11v2.6"/></svg></button>
+      <button type="button" role="radio" aria-checked="false" data-mode="light" aria-label="Light theme" title="Light theme"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1"/></svg></button>
+      <button type="button" role="radio" aria-checked="false" data-mode="dark" aria-label="Dark theme" title="Dark theme"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.8 9.1A6 6 0 1 1 6.9 2.2a4.7 4.7 0 0 0 6.9 6.9z"/></svg></button>
+    </div>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="/#build">What I build</a></li>
+        <li><a href="/#apps">Apps</a></li>
+        <li><a href="/#open">Open source</a></li>
+        <li><a href="/writing/" class="is-on">Writing</a></li>
+        <li><a href="/#method">How I work</a></li>
+        <li><a href="/#proof">Proof</a></li>
+        <li><a href="/#toolkit">Toolkit</a></li>
+        <li><a class="nav-cta" href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="post">
+  <header class="wrap post-head">
+    <p class="sect-no"><a href="/writing/">Writing</a></p>
+    <h1>Pick the cheapest model that passes, <span>and keep the evidence</span></h1>
+    <p class="post-lede">A model's reputation was earned on someone else's tasks, so I measure the candidates on my own examples, take the cheapest one that clears a bar set in advance, and keep every number that led to the pick.</p>
+  </header>
+
+  <div class="wrap">
+    <div class="post-grid">
+      <aside class="post-side" aria-label="About this article">
+        <p class="tool-kind">The tool</p>
+        <p class="post-tool"><a href="/#evalbench">Evalbench</a></p>
+        <p class="post-tool-say">Evidence for choosing the right AI model.</p>
+        <div class="tool-links">
+          <a class="btn btn--ink" href="https://github.com/gallowforge/evalbench">Source <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+          <a class="btn" href="https://gallowforge.dev/evalbench/">Live demo <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+        </div>
+        <dl class="post-facts">
+        <div><dt>Reading time</dt><dd>8 minutes</dd></div>
+        <div><dt>Written by</dt><dd><a href="/" rel="author">Ali Husain</a></dd></div>
+        <div><dt>Topics</dt><dd>llm evaluation · model selection · bradley-terry · bootstrap · seccomp</dd></div>
+        </dl>
+      </aside>
+
+      <div class="prose">
+<h2 id="a-reputation-is-not-a-measurement">A reputation is not a measurement</h2>
+<p>The usual way to choose a language model for a job is to take the best name, or the top of a public leaderboard. That fails in two directions. The job gets a larger model than it needs and the bill follows, or a smaller one that fails quietly on the cases that matter.</p>
+<p>Here is the same decision made by measurement, on the demo job that ships with <a href="https://github.com/gallowforge/evalbench">Evalbench</a>, the tool I wrote: 24 support messages to label and answer, five candidate models, a bar of 90%. The models and their prices are invented, and their answers and the judges' choices are scripted. The grading, the costs, the fitted ratings and the verdict come from the code that grades a real run.</p>
+<pre class="term" tabindex="0"><code>model       right  tokens in/out  $ per 1,000  rating (95% range)
+Nimbus Pro  24/24     557.9/90.5       3.032     1302 (1234 to 1402)
+Orion Mini  22/24     557.9/53.3       0.116     1029 (957 to 1122)
+Atlas 70B   21/24     557.9/82.2       0.000     1079 (999 to 1175)
+Lyra Flash  20/24     557.9/57.6       0.677      929 (853 to 992)
+Vega 8B     15/24     557.9/44.2       0.000      660 (516 to 754)
+
+Use Orion Mini: 22 of 24 right at the 90% bar, $0.12 per 1,000 answers.
+Nimbus Pro gets 24 of 24, at 26x the price.
+It clears the bar with nothing to spare: one more miss and it would not.</code></pre>
+<p>The most accurate model costs 26 times as much as the one that is good enough. Both free local models miss the bar. Lyra Flash costs nearly six times as much as Orion Mini and gets two fewer right. The <a href="https://gallowforge.dev/evalbench/">live demo</a> shows the pick with the proof under it.</p>
+<figure class="fig">
+  <div class="fig-in"><a class="lt" href="figure-1-light.webp"><img src="figure-1-light.webp" alt="The evidence under the pick in the Evalbench demo. A table gives each of five models one line: how many of 24 it got right, the cost of 1,000 answers, the median latency and a verdict, with the bar ruled between Orion Mini, the pick, and Atlas 70B, 1 short. Below it: the pick needs 22 of 24 and gets exactly 22, its true pass rate could be anywhere from 74% to 98%, a million answers cost $116 against $3,032 for Nimbus Pro, and the two examples it gets wrong are named." width="2240" height="1910" loading="lazy"></a><a class="dk" href="figure-1-dark.webp"><img src="figure-1-dark.webp" alt="The evidence under the pick in the Evalbench demo. A table gives each of five models one line: how many of 24 it got right, the cost of 1,000 answers, the median latency and a verdict, with the bar ruled between Orion Mini, the pick, and Atlas 70B, 1 short. Below it: the pick needs 22 of 24 and gets exactly 22, its true pass rate could be anywhere from 74% to 98%, a million answers cost $116 against $3,032 for Nimbus Pro, and the two examples it gets wrong are named." width="2240" height="1910" loading="lazy"></a></div>
+</figure>
+<h2 id="why-a-name-or-a-price-cannot-answer-it">Why a name or a price cannot answer it</h2>
+<p>A leaderboard ranks models on tasks its authors chose. This job has rules of its own. Its prompt says "Never promise a refund or a credit", caps the reply at 60 words and fixes what counts as urgent. A model can be strong in general and still break one of those rules.</p>
+<p>The demo's judges lean towards Atlas 70B over Orion Mini, 1079 against 1029. Atlas still misses the bar by one: it promises a refund in one reply, runs past 60 words in another and gets one urgency wrong. Preference and passing are different measurements, so I take both.</p>
+<p>The table can be redone by hand. A 90% bar on 24 examples needs ceil(0.9 × 24) = 22 right. Cost is tokens times price: Orion Mini averaged 557.9 input and 53.3 output tokens per answer, and at its invented prices of $0.15 and $0.60 per million tokens that is $0.116 per 1,000 answers. The sample is small: the 95% Wilson score interval on 22 of 24 runs from 74% to 98% (formula in <a href="https://github.com/gallowforge/evalbench/blob/main/docs/statistics.md">the statistics page</a>).</p>
+<h2 id="how-the-pick-is-made">How the pick is made</h2>
+<p>A task carries its own checks and passes only when every one passes. There are seven kinds: <code>exact</code>, <code>contains</code>, <code>not_contains</code>, <code>regex</code>, <code>length</code>, <code>json</code> and <code>python</code>. The first six read the text, and each failure keeps its reason. Orion Mini's miss on "Polite, but locked out" reads <code>expected "high", got "normal"</code>.</p>
+<p>The seventh exists because code cannot be graded by reading it: <code>python</code> runs the task's tests against the code in the answer. Model-written code is the dangerous part, so the child process first installs a <a href="https://www.kernel.org/doc/html/latest/userspace-api/seccomp_filter.html">seccomp filter</a> on itself. The filter makes the <code>socket</code> and <code>io_uring_setup</code> system calls fail with <code>EPERM</code> whatever the address family, and a call made through another ABI is killed or refused. CPU, memory, file-size and open-file limits apply too, and a process limit of zero stops it forking. If the filter cannot be installed, nothing runs.</p>
+<pre class="term" tabindex="0"><code><span class="p">$</span> <span class="c">.venv/bin/python -c "</span>
+from evalbench.sandbox.runner import run_python
+r = run_python('import socket; socket.socket()')
+print(r.exit_code, r.stderr.strip().splitlines()[-1])"
+1 PermissionError: [Errno 1] Operation not permitted</code></pre>
+<p>The Docker setup adds a second wall: the sandbox container sits on a Compose network marked <a href="https://docs.docker.com/reference/compose-file/networks/#internal"><code>internal</code></a>, and the app answers 403 to anything that comes from it.</p>
+<p>Checks cannot count tone, so people judge as well. Two answers to the same task appear side by side, sides shuffled, and the server sends each as an answer id and its text, with no model name. Blind, because a judge who sees the name rates the reputation again. Pairwise, because I can answer "which of these would I send" the same way twice, and not "is this a 3 or a 4".</p>
+<p>The preferences are fitted with the <a href="https://www.jstor.org/stable/2334029">Bradley-Terry model</a>. Each model gets one positive strength, and the chance that judges prefer one model's answer to another's is its share of the two strengths. The fit finds the strengths that make the recorded preferences most likely, with a tie counted as half a win for each side. One virtual drawn game per model keeps an unbeaten model's rating finite.</p>
+<pre class="term" tabindex="0"><code>P(i preferred to j) = s_i / (s_i + s_j)
+rating_i = 1000 + 400 * log10(s_i / g)     g: geometric mean of all s</code></pre>
+<p>So 400 points is 10 to 1 odds. Nimbus Pro leads Orion Mini by 273 points, which is 10^(273/400) = 4.8 to 1, or 83%.</p>
+<p>The ranges come from a <a href="https://projecteuclid.org/journals/annals-of-statistics/volume-7/issue-1/Bootstrap-Methods-Another-Look-at-the-Jackknife/10.1214/aos/1176344552.full">bootstrap</a> over tasks. Group the 151 ratings by the task they judged, draw 24 tasks with replacement, keep every rating of each drawn task, refit, and repeat 1,000 times with a fixed seed. The range is the 2.5th to the 97.5th percentile. Resampling single ratings is the alternative I dropped: ratings of one task rise and fall together. In a simulation with five models and six ratings per task, the 95% range of a gap between two models held the true gap 91.1% of the time at 12 judged tasks, 92.6% at 24 and 93.2% at 48 when tasks were resampled. With single ratings it stayed between 91.0% and 91.3%. A true 95% range would hold it 95% of the time, so these are somewhat narrow, more so with few tasks: 80.3% at 4. None is shown below 12.</p>
+<p>One model is called clearly preferred only when the range of the gap, read from the same resamples, stays above zero. Nimbus Pro over Orion Mini is 169 to 394: clear. Atlas 70B over Orion Mini is -72 to 169, so the page says the ratings cannot separate them yet.</p>
+<figure class="fig">
+  <div class="fig-in"><a class="lt" href="figure-2-light.webp"><img src="figure-2-light.webp" alt="The judges&#x27; section of the Evalbench demo. It reads: Judges clearly prefer Nimbus Pro to Orion Mini (1,302 against 1,029). They also lean towards Atlas 70B (1,079 against 1,029), but the gap is within the noise: 151 ratings cannot separate the two yet. Each of five models has its rating with the 95% range drawn as a band, and a head-to-head grid shows how often each model was preferred over each other one." width="2240" height="2004" loading="lazy"></a><a class="dk" href="figure-2-dark.webp"><img src="figure-2-dark.webp" alt="The judges&#x27; section of the Evalbench demo. It reads: Judges clearly prefer Nimbus Pro to Orion Mini (1,302 against 1,029). They also lean towards Atlas 70B (1,079 against 1,029), but the gap is within the noise: 151 ratings cannot separate the two yet. Each of five models has its rating with the 95% range drawn as a band, and a head-to-head grid shows how often each model was preferred over each other one." width="2240" height="2004" loading="lazy"></a></div>
+</figure>
+<p>The rule is small on purpose. Take each model's latest finished run. Keep the models with at least ceil(bar × n) right. Of those, pick the cheapest by measured cost per 1,000 answers. A tie goes to the more accurate model, and a model with no price is never the cheapest. When nothing clears, the answer is <code>No model reaches the 95% bar.</code> The ratings do not move the pick. A blended quality-per-dollar score is the obvious alternative, and I do not use one: nobody can check it by hand, or say which requirement was traded for which.</p>
+<h2 id="how-it-is-proven">How it is proven</h2>
+<p>Each claim above has a test that fails if it stops being true.</p>
+<ul>
+  <li>Seven kinds of check: one test compares the list with the type the parser accepts and makes each kind pass once and fail once.</li>
+  <li>No network: seven tests try to open a socket inside the sandbox: a default socket, an IPv6 datagram socket, a Unix socket, a connection to 192.0.2.1, a connection to a loopback server the test has just reached, the raw system calls through libc, and <code>urllib</code>. Each must fail with <code>EPERM</code>.</li>
+  <li>Blind pairs: a test requires that no model name appears anywhere in a pair.</li>
+  <li>The fit: 12 wins in 16 must give 400 × log10(3) points, and a bootstrap range must equal the one worked out from the binomial distribution.</li>
+  <li>The rule: 33 cases in one JSON file run against the Python rule and its TypeScript twin, and a test pins the demo's scores and pick.</li>
+</ul>
+<pre class="term" tabindex="0"><code><span class="p">$</span> <span class="c">.venv/bin/pytest</span>
+<span class="x">[...]</span>
+170 passed in 74.65s (0:01:14)
+<span class="p">$</span> <span class="c">.venv/bin/pytest tests/test_sandbox.py \</span>
+    -k "socket or listening or kernel or urllib"
+.......                                                                  [100%]
+7 passed, 12 deselected in 0.48s</code></pre>
+<p>With 105 web unit tests, 19 end-to-end tests and 32 demo smoke tests, that is 326. I ran all four suites on a fresh clone, and <code>.venv/bin/python tests/coverage_simulation.py</code> printed the coverage figures above. CI runs three jobs: the Python suite (x86-64 on Python 3.12 and 3.14, arm64 on 3.14), the web suites, and a Docker job that starts the Compose stack and checks from inside the containers that <code>socket()</code> fails, that there is no route out, and that the app refuses the sandbox. I did not start Docker: that part rests on the <a href="https://github.com/gallowforge/evalbench/actions/workflows/ci.yml">public CI run</a>, which passed on the commit I tested.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+  <li>The bar is a rule on the measured rate, not a significance test, and 24 examples is a small sample.</li>
+  <li>The ratings do not enter the pick. If judges clearly prefer the model that costs 26 times as much, that trade is yours to make.</li>
+  <li>The ranges are somewhat narrow. Judges are pooled: a harsh or careless one is not modelled, and "slightly" counts the same as "clearly". Five models make ten gaps, with no correction for testing all of them.</li>
+  <li>Blind means the names are off the judging screen. Every judge signs in with the same account, which also opens the run's pages, so it is not a security boundary.</li>
+  <li>The socket filter covers Linux on x86-64 and arm64. Without Docker, the code can still read what your user can read. With it, the sandbox is a container, not a virtual machine.</li>
+</ul>
+<h2 id="try-it">Try it</h2>
+<pre class="term" tabindex="0"><code><span class="p">$</span> <span class="c">git clone https://github.com/gallowforge/evalbench &amp;&amp; cd evalbench</span>
+<span class="p">$</span> <span class="c">python3 -m venv .venv &amp;&amp; .venv/bin/pip install -q -e ".[dev]"</span>
+<span class="p">$</span> <span class="c">.venv/bin/pytest</span>
+<span class="x">[...]</span>
+170 passed in 74.65s (0:01:14)
+<span class="p">$</span> <span class="c">.venv/bin/python - &lt;&lt;'EOF'</span>
+import asyncio
+from evalbench.db import Database
+from evalbench.demo import load_demo
+from evalbench.sandbox import Sandbox
+from evalbench.verdict import explain, verdict
+
+db = Database(":memory:")
+asyncio.run(load_demo(db, Sandbox()))
+v = verdict(db, "support-triage")
+judges = v["human"]["models"]
+print("model       right  tokens in/out  $ per 1,000  rating (95% range)")
+for m in v["models"]:
+    j = judges[m["id"]]
+    lo, hi = j["ci"]
+    print(f"{m['label']:&lt;11} {m['passed']}/{m['attempted']}"
+          f"  {m['input_tokens']:&gt;8.1f}/{m['output_tokens']:&lt;5.1f}"
+          f"  {m['cost']:&gt;9.3f}   {j['rating']:&gt;6.0f} ({lo:.0f} to {hi:.0f})")
+print()
+print(*explain(v["models"], v["decision"]), sep="\n")
+EOF
+model       right  tokens in/out  $ per 1,000  rating (95% range)
+Nimbus Pro  24/24     557.9/90.5       3.032     1302 (1234 to 1402)
+<span class="x">[...]</span>
+Use Orion Mini: 22 of 24 right at the 90% bar, $0.12 per 1,000 answers.
+<span class="x">[...]</span></code></pre>
+<p>For your own job, start from <code>examples/suite-template.yaml</code> and pass the suite to <code>evalbench run</code> with your models and prices. It prints the same verdict lines. <code>evalbench stand-in</code> serves the demo's models, to try it with no key.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<section class="sect sect--alt sect--more" aria-labelledby="more-h">
+  <div class="wrap">
+    <h2 class="minis-h" id="more-h">More writing</h2>
+    <ul class="notes">
+      <li class="note" data-rise>
+        <a class="note-a" href="/writing/docker-and-the-closed-port/">
+          <h3 class="note-t">Your firewall says the port is closed. Docker disagrees.</h3>
+          <p class="tool-kind">Seaward · 8 min read</p>
+          <p class="note-line">A port ufw never allowed still answers the internet once Docker publishes it. Why the kernel does that, and how Seaward finds it and proves its answer.</p>
+          <span class="note-go">Read <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+      </li>
+      <li class="note" data-rise>
+        <a class="note-a" href="/writing/memory-that-proves-itself/">
+          <h3 class="note-t">An agent's notes go stale. Make every fact prove itself.</h3>
+          <p class="tool-kind">Holdfast · 8 min read</p>
+          <p class="note-line">A coding agent's notes outlive the project they describe. Holdfast stores each fact with a check and proves it again before the agent relies on it.</p>
+          <span class="note-go">Read <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+      </li>
+    </ul>
+    <p class="post-nav">
+      <a class="btn" href="/writing/"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg> All writing</a>
+      <a class="btn" href="/">The portfolio <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Ali Husain</span>
+    <span>No trackers, no cookies.</span>
+  </div>
+</footer>
+
+<script src="/assets/main.js?v=1224e" defer></script>
+</body>
+</html>

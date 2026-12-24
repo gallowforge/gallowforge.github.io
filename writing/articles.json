@@ -11,7 +11,7 @@
       "netfilter",
       "testing"
     ],
-    "words": 1453,
+    "words": 1460,
     "url": "https://gallowforge.dev/writing/docker-and-the-closed-port/"
   },
   {
@@ -26,7 +26,22 @@
       "go",
       "testing"
     ],
-    "words": 1375,
+    "words": 1401,
     "url": "https://gallowforge.dev/writing/memory-that-proves-itself/"
+  },
+  {
+    "slug": "the-cheapest-model-that-passes",
+    "title": "Pick the cheapest model that passes, and keep the evidence",
+    "description": "Measure candidate models on your own examples, take the cheapest one that clears your bar, and keep the proof: checks, a sandbox, blind ratings.",
+    "tool": "evalbench",
+    "tags": [
+      "llm evaluation",
+      "model selection",
+      "bradley-terry",
+      "bootstrap",
+      "seccomp"
+    ],
+    "words": 1472,
+    "url": "https://gallowforge.dev/writing/the-cheapest-model-that-passes/"
   }
 ]

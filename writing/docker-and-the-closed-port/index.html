@@ -28,7 +28,7 @@
 <meta name="twitter:description" content="A port ufw never allowed still answers the internet once Docker publishes it. Why the kernel does that, and how Seaward finds it and proves its answer.">
 <meta name="twitter:image" content="https://gallowforge.dev/writing/docker-and-the-closed-port/og.jpg">
 <meta name="twitter:image:alt" content="The chart of the sample server in Seaward&#x27;s demo page: ports 5432, 6379 and 8081 cross the shoreline in magenta although the column for ufw says not allowed, followed by the four ports ufw allows.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://gallowforge.dev/writing/docker-and-the-closed-port/#article","headline":"Your firewall says the port is closed. Docker disagrees.","description":"A port ufw never allowed still answers the internet once Docker publishes it. Why the kernel does that, and how Seaward finds it and proves its answer.","url":"https://gallowforge.dev/writing/docker-and-the-closed-port/","mainEntityOfPage":"https://gallowforge.dev/writing/docker-and-the-closed-port/","inLanguage":"en","wordCount":1453,"author":{"@id":"https://gallowforge.dev/#ali"},"about":{"@type":"SoftwareSourceCode","@id":"https://gallowforge.dev/#seaward","name":"Seaward","codeRepository":"https://github.com/gallowforge/seaward"},"keywords":["linux","firewall","docker","netfilter","testing"],"image":"https://gallowforge.dev/writing/docker-and-the-closed-port/og.jpg","isPartOf":{"@id":"https://gallowforge.dev/#site"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://gallowforge.dev/writing/docker-and-the-closed-port/#article","headline":"Your firewall says the port is closed. Docker disagrees.","description":"A port ufw never allowed still answers the internet once Docker publishes it. Why the kernel does that, and how Seaward finds it and proves its answer.","url":"https://gallowforge.dev/writing/docker-and-the-closed-port/","mainEntityOfPage":"https://gallowforge.dev/writing/docker-and-the-closed-port/","inLanguage":"en","wordCount":1460,"author":{"@id":"https://gallowforge.dev/#ali"},"about":{"@type":"SoftwareSourceCode","@id":"https://gallowforge.dev/#seaward","name":"Seaward","codeRepository":"https://github.com/gallowforge/seaward"},"keywords":["linux","firewall","docker","netfilter","testing"],"image":"https://gallowforge.dev/writing/docker-and-the-closed-port/og.jpg","isPartOf":{"@id":"https://gallowforge.dev/#site"}}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -192,18 +192,18 @@ dropped       anyone (2001:db8:99::7) -&gt; 2001:db8:1::10
 <p>Two design choices matter. First, the answer is worked out from the rules and no packet is sent. The obvious alternative is a port scan from outside, and I did not build on it: a scan shows what one address sees at one moment, and it cannot name the rule responsible. Working from the rules, Seaward asks from every outside interface, once for each group of senders the rules tell apart. That is how the chart can say port 9100 answers <code>198.51.100.0/24</code> only.</p>
 <p>Second, it does not guess. When a rule tests something the model cannot evaluate, the walk follows both answers. If every branch ends the same way, the result stands. If not, the port is reported as undecided and the rule is named. Without root, when the rules cannot be read, the report says nothing is decided. It does not show an empty firewall.</p>
 <h2 id="checked-against-a-real-kernel">Checked against a real kernel</h2>
-<p>A model is worth what the kernel says about it, so the tests ask the kernel. The CI job "the engine against the real kernel" builds 81 written rulesets and 40 random ones, each in throwaway network namespaces on a GitHub runner. In each one it starts listeners, takes a snapshot with the same listing commands the tool runs, and sends every probe as one real packet: a TCP connect or a UDP datagram, never retried. The kernel's answer is one of three: connected, refused, or silence. The engine reads the snapshot and predicts every probe, and the two are compared: open with connected, closed or rejected with refused, filtered with silence.</p>
+<p>A model is worth what the kernel says about it, so the tests ask the kernel. The CI job "the engine against the real kernel" builds 81 written rulesets and 40 random ones, each in throwaway network namespaces on a GitHub runner. In each one it starts listeners, takes a snapshot of the rules, sockets, addresses and routes with the same listing commands the tool runs, and sends every probe as one real packet: a TCP connect or a UDP datagram, never retried. The kernel's answer is one of three: connected, refused, or silence. The engine reads the snapshot and predicts every probe, and the two are compared: open with connected, closed or rejected with refused, filtered with silence.</p>
 <p>One difference fails the build. So does a packet the engine leaves undecided, and so does a written ruleset whose author expected something the kernel did not do. The scan is held to the same packets: a port the kernel answered on has to be a port the scan found by itself and did not call blocked or closed. Twelve of the written rulesets put a container behind Docker's kind of rules. One of them is the <code>DOCKER-USER</code> trap: a drop that names the published port with <code>--dport</code> and stops nothing.</p>
 <p>The size of a run is fixed, and a test that needs no root counts it:</p>
 <pre class="term" tabindex="0"><code><span class="p">$</span> <span class="c">go test ./internal/lab -run TestLabSize -v</span>
 === RUN   TestLabSize
-    lab_test.go:341: 81 scenarios, 40 random rulesets, 2111 probes
+    lab_test.go:380: 81 scenarios, 40 random rulesets, 2111 probes
 --- PASS: TestLabSize (0.01s)
 PASS
-ok  	github.com/gallowforge/seaward/internal/lab	0.013s</code></pre>
+ok  	github.com/gallowforge/seaward/internal/lab	0.014s</code></pre>
 <p>The run itself needs root on a machine that may be changed, so its result comes from CI. On the current head of the public repository the job reported 2,111 probes, 511 stated expectations matched, 0 disagreements, 0 undecided and 0 failed runs, on a 7.0 kernel with iptables 1.8.10 (nf_tables) and nftables 1.0.9.</p>
 <p>A second job checks whole machines: one Ubuntu 24.04 runner with ufw on and one with firewalld on, each allowing ssh and one more port while a real Docker publishes another. Seaward has to call the published port exposed, and then real connections from a separate network namespace have to do what it said. Both legs passed on the same commit. The gap is not ufw's alone.</p>
-<p>The rest runs anywhere with <code>make verify</code>: 1,135 Go test cases under the race detector and 78 tests of the demo page. The parsers of text from the machine have seven fuzz targets, and their saved inputs run as ordinary tests every time. The tool has no third-party Go dependencies:</p>
+<p>The rest runs anywhere with <code>make verify</code>: 1,137 Go test cases under the race detector and 78 tests of the demo page. The parsers of text from the machine have seven fuzz targets, and their saved inputs run as ordinary tests every time. The tool has no third-party Go dependencies:</p>
 <pre class="term" tabindex="0"><code><span class="p">$</span> <span class="c">go list -m all</span>
 github.com/gallowforge/seaward
 <span class="p">$</span> <span class="c">grep -rhE '^func Fuzz' --include='*_test.go' . | wc -l</span>
@@ -239,8 +239,16 @@ github.com/gallowforge/seaward
       <li class="note" data-rise>
         <a class="note-a" href="/writing/memory-that-proves-itself/">
           <h3 class="note-t">An agent's notes go stale. Make every fact prove itself.</h3>
-          <p class="tool-kind">Holdfast · 7 min read</p>
+          <p class="tool-kind">Holdfast · 8 min read</p>
           <p class="note-line">A coding agent's notes outlive the project they describe. Holdfast stores each fact with a check and proves it again before the agent relies on it.</p>
+          <span class="note-go">Read <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+      </li>
+      <li class="note" data-rise>
+        <a class="note-a" href="/writing/the-cheapest-model-that-passes/">
+          <h3 class="note-t">Pick the cheapest model that passes, and keep the evidence</h3>
+          <p class="tool-kind">Evalbench · 8 min read</p>
+          <p class="note-line">Measure candidate models on your own examples, take the cheapest one that clears your bar, and keep the proof: checks, a sandbox, blind ratings.</p>
           <span class="note-go">Read <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
         </a>
       </li>

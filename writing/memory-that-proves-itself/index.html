@@ -28,7 +28,7 @@
 <meta name="twitter:description" content="A coding agent&#x27;s notes outlive the project they describe. Holdfast stores each fact with a check and proves it again before the agent relies on it.">
 <meta name="twitter:image" content="https://gallowforge.dev/writing/memory-that-proves-itself/og.jpg">
 <meta name="twitter:image:alt" content="The Holdfast ledger for the demo project atlas after its API was stopped. The headline reads 2 facts are no longer true. Two facts are struck through, each with what its check found: localhost:8080 does not accept connections, and the health endpoint did not answer. On the right, a notes file still says the API listens on port 8080, marked as no longer true, and Holdfast answers the same question with BROKEN.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://gallowforge.dev/writing/memory-that-proves-itself/#article","headline":"An agent's notes go stale. Make every fact prove itself.","description":"A coding agent's notes outlive the project they describe. Holdfast stores each fact with a check and proves it again before the agent relies on it.","url":"https://gallowforge.dev/writing/memory-that-proves-itself/","mainEntityOfPage":"https://gallowforge.dev/writing/memory-that-proves-itself/","inLanguage":"en","wordCount":1375,"author":{"@id":"https://gallowforge.dev/#ali"},"about":{"@type":"SoftwareSourceCode","@id":"https://gallowforge.dev/#holdfast","name":"Holdfast","codeRepository":"https://github.com/gallowforge/holdfast"},"keywords":["coding agents","agent memory","mcp","go","testing"],"image":"https://gallowforge.dev/writing/memory-that-proves-itself/og.jpg","isPartOf":{"@id":"https://gallowforge.dev/#site"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://gallowforge.dev/writing/memory-that-proves-itself/#article","headline":"An agent's notes go stale. Make every fact prove itself.","description":"A coding agent's notes outlive the project they describe. Holdfast stores each fact with a check and proves it again before the agent relies on it.","url":"https://gallowforge.dev/writing/memory-that-proves-itself/","mainEntityOfPage":"https://gallowforge.dev/writing/memory-that-proves-itself/","inLanguage":"en","wordCount":1401,"author":{"@id":"https://gallowforge.dev/#ali"},"about":{"@type":"SoftwareSourceCode","@id":"https://gallowforge.dev/#holdfast","name":"Holdfast","codeRepository":"https://github.com/gallowforge/holdfast"},"keywords":["coding agents","agent memory","mcp","go","testing"],"image":"https://gallowforge.dev/writing/memory-that-proves-itself/og.jpg","isPartOf":{"@id":"https://gallowforge.dev/#site"}}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -86,7 +86,7 @@
           <a class="btn" href="https://gallowforge.dev/holdfast/">Live demo <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
         </div>
         <dl class="post-facts">
-        <div><dt>Reading time</dt><dd>7 minutes</dd></div>
+        <div><dt>Reading time</dt><dd>8 minutes</dd></div>
         <div><dt>Written by</dt><dd><a href="/" rel="author">Ali Husain</a></dd></div>
         <div><dt>Topics</dt><dd>coding agents · agent memory · mcp · go · testing</dd></div>
         </dl>
@@ -131,18 +131,18 @@ BROKEN: this was true once and is not now. Do not rely on it. If you find out wh
 <h2 id="how-it-is-proven">How it is proven</h2>
 <p><code>make verify</code> runs every step of the CI workflow's main job. CI adds the Go tests on macOS and on the oldest Go the module allows. These counts are from a fresh clone of the public repository.</p>
 <pre class="term term--wide" tabindex="0"><code><span class="p">$</span> <span class="c">go test ./... -v | grep -c '^=== RUN'</span>
-1615
+1620
 <span class="p">$</span> <span class="c">make page-test | grep -e 'Test Files' -e 'Tests'</span>
  Test Files  4 passed (4)
       Tests  37 passed (37)
 <span class="p">$</span> <span class="c">HOLDFAST_BIN=$PWD/bin/holdfast go test -count=1 -v ./e2e | grep -e '^---' -e '^ok'</span>
---- PASS: TestAPersonAtTheCommandLine (0.03s)
+--- PASS: TestAPersonAtTheCommandLine (0.04s)
 --- PASS: TestAnAgentOverThePipe (0.01s)
---- PASS: TestAnAgentWithoutAHandshake (0.00s)
+--- PASS: TestAnAgentWithoutAHandshake (0.01s)
 --- PASS: TestFactsTravelAndProofStaysHome (0.01s)
 --- PASS: TestTheLedgerAnswersOnlyItsOwnPage (0.06s)
-ok  	github.com/gallowforge/holdfast/e2e	0.106s</code></pre>
-<p>The Go figure is 493 test functions, 578 named sub-cases, and 5 fuzz targets whose 539 seed inputs run as cases. The five scenarios at the end drive the built binary from outside. <code>TestAPersonAtTheCommandLine</code> stores a fact, changes the file under it, and fails unless the very next recall says BROKEN and <code>holdfast check</code> exits 1. <code>TestAnAgentOverThePipe</code> is a client of the suite's own. It starts <code>holdfast mcp</code>, does the handshake, requires the tool list to be exactly those four, and proposes three checks outside the policy. It fails if one of them comes back as anything but BLOCKED, or if the file the blocked command would have created exists.</p>
+ok  	github.com/gallowforge/holdfast/e2e	0.140s</code></pre>
+<p>The Go figure is 494 test functions, 582 named sub-cases, and 5 fuzz targets whose 539 seed inputs run as cases. The five scenarios at the end drive the built binary from outside. <code>TestAPersonAtTheCommandLine</code> stores a fact, changes the file under it, and fails unless the very next recall says BROKEN and <code>holdfast check</code> exits 1. <code>TestAnAgentOverThePipe</code> is a client of the suite's own. It starts <code>holdfast mcp</code>, does the handshake, requires the tool list to be exactly those four, and proposes three checks outside the policy. It fails if one of them comes back as anything but BLOCKED, or if the file the blocked command would have created exists.</p>
 <p>The protocol can be driven by hand as well. This is a whole session in bash, one request and one reply at a time, with the file changed in the middle.</p>
 <pre class="term term--wide" tabindex="0"><code><span class="p">$</span> <span class="c">mkdir atlas &amp;&amp; cd atlas</span>
 <span class="p">$</span> <span class="c">printf 'module example.com/atlas\n\ngo 1.24\n' &gt; go.mod</span>
@@ -169,13 +169,13 @@ true
 <span class="p">$</span> <span class="c">call 4 remember '{"claim":"Go is pinned to 1.24","check":"contains go.mod \"go 1.24\""}'</span>
 Stored, and proved just now.
 
-HOLDS     f-767mhc  Go is pinned to 1.24
+HOLDS     f-9sacsp  Go is pinned to 1.24
           proof: go.mod contains "go 1.24" (line 3) · checked just now
 <span class="p">$</span> <span class="c">printf 'module example.com/atlas\n\ngo 1.25\n' &gt; go.mod</span>
 <span class="p">$</span> <span class="c">call 5 recall '{"query":"which go version do we use"}'</span>
 1 fact: 1 broken.
 
-BROKEN    f-767mhc  Go is pinned to 1.24
+BROKEN    f-9sacsp  Go is pinned to 1.24
           proof failed: go.mod does not contain "go 1.24" · checked just now · it last held just now
           check: contains go.mod "go 1.24"
 
@@ -186,7 +186,7 @@ BROKEN: this was true once and is not now. Do not rely on it. If you find out wh
 <h2 id="limits">Limits</h2>
 <ul>
   <li>A check proves what it tests and nothing more. <code>port localhost:8080</code> proves that something accepts connections there, not that it is your API.</li>
-  <li>HOLDS on a network or command check can be up to 30 seconds old. In the demo, a recall made just before the API stopped and another made just after both answered HOLDS. A third, 31 seconds later, answered BROKEN.</li>
+  <li>HOLDS on a network or command check can be up to 30 seconds old. Its line then gives that age: <code>checked just now</code> is kept for a check that ran in the call. In the demo, a recall made just before the API stopped and another made just after both answered HOLDS, the second with <code>checked under 1s ago</code>. A third, 31 seconds later, answered BROKEN.</li>
   <li>Recall matches words. There is no model and no embedding, so <code>database</code> does not find a fact that says only <code>Postgres</code>.</li>
   <li>A fact that cannot be tested stays a note. Holdfast marks it and lets it expire. It does not prove it.</li>
   <li>The transport is stdio only. The server is tested by the suite's own client over a real pipe, and by hand as above. No third-party agent client runs in CI, so nothing here proves a session with Claude Code, Cursor or Codex CLI. Their setup lines in the documentation follow each vendor's documentation.</li>
@@ -218,6 +218,14 @@ verify: every check passed</code></pre>
           <h3 class="note-t">Your firewall says the port is closed. Docker disagrees.</h3>
           <p class="tool-kind">Seaward · 8 min read</p>
           <p class="note-line">A port ufw never allowed still answers the internet once Docker publishes it. Why the kernel does that, and how Seaward finds it and proves its answer.</p>
+          <span class="note-go">Read <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+      </li>
+      <li class="note" data-rise>
+        <a class="note-a" href="/writing/the-cheapest-model-that-passes/">
+          <h3 class="note-t">Pick the cheapest model that passes, and keep the evidence</h3>
+          <p class="tool-kind">Evalbench · 8 min read</p>
+          <p class="note-line">Measure candidate models on your own examples, take the cheapest one that clears your bar, and keep the proof: checks, a sandbox, blind ratings.</p>
           <span class="note-go">Read <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
         </a>
       </li>

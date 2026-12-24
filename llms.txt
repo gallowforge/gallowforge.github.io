@@ -40,6 +40,7 @@ All MIT licensed, each with its tests, documentation and releases.
 
 - [Your firewall says the port is closed. Docker disagrees.](https://gallowforge.dev/writing/docker-and-the-closed-port/): A port ufw never allowed still answers the internet once Docker publishes it. Why the kernel does that, and how Seaward finds it and proves its answer.
 - [An agent's notes go stale. Make every fact prove itself.](https://gallowforge.dev/writing/memory-that-proves-itself/): A coding agent's notes outlive the project they describe. Holdfast stores each fact with a check and proves it again before the agent relies on it.
+- [Pick the cheapest model that passes, and keep the evidence](https://gallowforge.dev/writing/the-cheapest-model-that-passes/): Measure candidate models on your own examples, take the cheapest one that clears your bar, and keep the proof: checks, a sandbox, blind ratings.
 
 ## Pages
 

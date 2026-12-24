@@ -59,20 +59,20 @@ An agent reaches the memory through the Model Context Protocol. Its client start
 
 ```console
 $ go test ./... -v | grep -c '^=== RUN'
-1615
+1620
 $ make page-test | grep -e 'Test Files' -e 'Tests'
  Test Files  4 passed (4)
       Tests  37 passed (37)
 $ HOLDFAST_BIN=$PWD/bin/holdfast go test -count=1 -v ./e2e | grep -e '^---' -e '^ok'
---- PASS: TestAPersonAtTheCommandLine (0.03s)
+--- PASS: TestAPersonAtTheCommandLine (0.04s)
 --- PASS: TestAnAgentOverThePipe (0.01s)
---- PASS: TestAnAgentWithoutAHandshake (0.00s)
+--- PASS: TestAnAgentWithoutAHandshake (0.01s)
 --- PASS: TestFactsTravelAndProofStaysHome (0.01s)
 --- PASS: TestTheLedgerAnswersOnlyItsOwnPage (0.06s)
-ok  	github.com/gallowforge/holdfast/e2e	0.106s
+ok  	github.com/gallowforge/holdfast/e2e	0.140s
 ```
 
-The Go figure is 493 test functions, 578 named sub-cases, and 5 fuzz targets whose 539 seed inputs run as cases. The five scenarios at the end drive the built binary from outside. `TestAPersonAtTheCommandLine` stores a fact, changes the file under it, and fails unless the very next recall says BROKEN and `holdfast check` exits 1. `TestAnAgentOverThePipe` is a client of the suite's own. It starts `holdfast mcp`, does the handshake, requires the tool list to be exactly those four, and proposes three checks outside the policy. It fails if one of them comes back as anything but BLOCKED, or if the file the blocked command would have created exists.
+The Go figure is 494 test functions, 582 named sub-cases, and 5 fuzz targets whose 539 seed inputs run as cases. The five scenarios at the end drive the built binary from outside. `TestAPersonAtTheCommandLine` stores a fact, changes the file under it, and fails unless the very next recall says BROKEN and `holdfast check` exits 1. `TestAnAgentOverThePipe` is a client of the suite's own. It starts `holdfast mcp`, does the handshake, requires the tool list to be exactly those four, and proposes three checks outside the policy. It fails if one of them comes back as anything but BLOCKED, or if the file the blocked command would have created exists.
 
 The protocol can be driven by hand as well. This is a whole session in bash, one request and one reply at a time, with the file changed in the middle.
 
@@ -102,13 +102,13 @@ true
 $ call 4 remember '{"claim":"Go is pinned to 1.24","check":"contains go.mod \"go 1.24\""}'
 Stored, and proved just now.
 
-HOLDS     f-767mhc  Go is pinned to 1.24
+HOLDS     f-9sacsp  Go is pinned to 1.24
           proof: go.mod contains "go 1.24" (line 3) · checked just now
 $ printf 'module example.com/atlas\n\ngo 1.25\n' > go.mod
 $ call 5 recall '{"query":"which go version do we use"}'
 1 fact: 1 broken.
 
-BROKEN    f-767mhc  Go is pinned to 1.24
+BROKEN    f-9sacsp  Go is pinned to 1.24
           proof failed: go.mod does not contain "go 1.24" · checked just now · it last held just now
           check: contains go.mod "go 1.24"
 
@@ -122,7 +122,7 @@ A guess was refused, a true fact was stored, the project changed, and the next q
 ## Limits
 
 - A check proves what it tests and nothing more. `port localhost:8080` proves that something accepts connections there, not that it is your API.
-- HOLDS on a network or command check can be up to 30 seconds old. In the demo, a recall made just before the API stopped and another made just after both answered HOLDS. A third, 31 seconds later, answered BROKEN.
+- HOLDS on a network or command check can be up to 30 seconds old. Its line then gives that age: `checked just now` is kept for a check that ran in the call. In the demo, a recall made just before the API stopped and another made just after both answered HOLDS, the second with `checked under 1s ago`. A third, 31 seconds later, answered BROKEN.
 - Recall matches words. There is no model and no embedding, so `database` does not find a fact that says only `Postgres`.
 - A fact that cannot be tested stays a note. Holdfast marks it and lets it expire. It does not prove it.
 - The transport is stdio only. The server is tested by the suite's own client over a real pipe, and by hand as above. No third-party agent client runs in CI, so nothing here proves a session with Claude Code, Cursor or Codex CLI. Their setup lines in the documentation follow each vendor's documentation.
