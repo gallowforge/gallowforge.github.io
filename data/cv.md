@@ -54,7 +54,7 @@ Command-line tools
 
 Static Go tools that read a live system and report what is really true about it. Read-only by design, fuzzed, and checked by differential tests against the real Linux kernel.
 
-2,111 differential checks against the kernel. 0 third-party Go dependencies, in three binaries.
+2,136 differential checks against the kernel. 0 third-party Go dependencies, in three binaries.
 
 ### Design and creative
 
@@ -74,7 +74,7 @@ Automated WCAG 2.1 A and AA checks pass. 4K GPU mastering, every encode verified
 - AI evaluation. Rubrics, automatic checks and sandboxed code tests, then blind pairwise rating scored with Bradley-Terry ratings and confidence intervals, and preference pairs for training. Evidence: 7 check types; up to sandboxed code tests with no network.
 - Agent engineering. Agent memory re-checked before every use, an agent tool server, hooks and skills, reviewer and verifier agents that judge work they did not write, and an always-on operations agent. Evidence: Over 400 agent runs; coordinated teams of 9, 13 and 98 agents.
 - Infrastructure and operations. Linux, containers, systemd, CI/CD and infrastructure as code with drift checks, monitoring with a dead-man switch, and backups restored in a drill every week. Evidence: 700+ commits as code; 18 services, about 4,000 lines of runbooks.
-- Networking. DNS for a whole house over HTTPS with DNSSEC, TLS at one reverse proxy, a mesh VPN through carrier-grade NAT with zero port forwards, and Linux firewall internals. Evidence: 7-node mesh VPN; 2,111 differential checks against the kernel.
+- Networking. DNS for a whole house over HTTPS with DNSSEC, TLS at one reverse proxy, a mesh VPN through carrier-grade NAT with zero port forwards, and Linux firewall internals. Evidence: 7-node mesh VPN; 2,136 differential checks against the kernel.
 - Security practice. Threat models, privilege separation, systemd and container sandboxing, password hashing, web hardening, secret scanning and vault audits; zero port forwards. Evidence: systemd exposure 0.5 and 2.4; code tests run with no network.
 - Testing and releases. Unit, end-to-end, UI, fuzz and golden tests, differential tests against the real Linux kernel, accessibility and performance gates in CI, and checksummed, versioned releases. Evidence: 7,000+ tests, 40 tagged versions; 320,000+ lines of Swift, 12 fuzz targets.
 - Video, audio and media. Films made with AI image and video models and finished in code, with a beat tracker written from scratch, broadcast loudness and 4K GPU mastering; home automation and a home theatre tuned by measurement. Evidence: 7 tested tools, 9 skills; every encode verified; EBU R128 loudness.

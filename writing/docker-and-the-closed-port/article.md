@@ -128,26 +128,26 @@ Second, it does not guess. When a rule tests something the model cannot evaluate
 
 ## Checked against a real kernel
 
-A model is worth what the kernel says about it, so the tests ask the kernel. The CI job "the engine against the real kernel" builds 81 written rulesets and 40 random ones, each in throwaway network namespaces on a GitHub runner. In each one it starts listeners, takes a snapshot of the rules, sockets, addresses and routes with the same listing commands the tool runs, and sends every probe as one real packet: a TCP connect or a UDP datagram, never retried. The kernel's answer is one of three: connected, refused, or silence. The engine reads the snapshot and predicts every probe, and the two are compared: open with connected, closed or rejected with refused, filtered with silence.
+A model is worth what the kernel says about it, so the tests ask the kernel. The CI job "the engine against the real kernel" builds 90 written rulesets and 40 random ones, each in throwaway network namespaces on a GitHub runner. In each one it starts listeners, takes a snapshot of the rules, sockets, addresses and routes with the same listing commands the tool runs, and sends every probe as one real packet: a TCP connect or a UDP datagram, never retried. The kernel's answer is one of three: connected, refused, or silence. The engine reads the snapshot and predicts every probe, and the two are compared: open with connected, closed or rejected with refused, filtered with silence.
 
-One difference fails the build. So does a packet the engine leaves undecided, and so does a written ruleset whose author expected something the kernel did not do. The scan is held to the same packets: a port the kernel answered on has to be a port the scan found by itself and did not call blocked or closed. Twelve of the written rulesets put a container behind Docker's kind of rules. One of them is the `DOCKER-USER` trap: a drop that names the published port with `--dport` and stops nothing.
+One difference fails the build. So does a packet the engine leaves undecided without a ruleset that expects it, and so does a written ruleset whose author expected something the kernel did not do. The scan is held to the same packets: a port the kernel answered on has to be a port the scan found by itself and did not call blocked or closed. Twelve of the written rulesets put a container behind Docker's kind of rules. One of them is the `DOCKER-USER` trap: a drop that names the published port with `--dport` and stops nothing.
 
 The size of a run is fixed, and a test that needs no root counts it:
 
 ```console
 $ go test ./internal/lab -run TestLabSize -v
 === RUN   TestLabSize
-    lab_test.go:380: 81 scenarios, 40 random rulesets, 2111 probes
---- PASS: TestLabSize (0.01s)
+    lab_test.go:380: 90 scenarios, 40 random rulesets, 2136 probes
+--- PASS: TestLabSize (0.04s)
 PASS
-ok  	github.com/gallowforge/seaward/internal/lab	0.014s
+ok  	github.com/gallowforge/seaward/internal/lab	0.040s
 ```
 
-The run itself needs root on a machine that may be changed, so its result comes from CI. On the current head of the public repository the job reported 2,111 probes, 511 stated expectations matched, 0 disagreements, 0 undecided and 0 failed runs, on a 7.0 kernel with iptables 1.8.10 (nf_tables) and nftables 1.0.9.
+The run itself needs root on a machine that may be changed, so its result comes from CI. For version 0.1.4 the job reported 2,136 probes, 536 stated expectations matched, 0 disagreements, 12 undecided and 0 failed runs, on a 7.0 kernel with iptables 1.8.10 (nf_tables) and nftables 1.0.9. The 12 are undecided on purpose. The kernel runs chains of equal priority in the reverse of the order they were made, and a listing does not show that order across two tables. Where the orders end differently, Seaward names both chains and does not pick one. Up to 0.1.3 it had this order backwards, and no test noticed until mutation testing asked.
 
 A second job checks whole machines: one Ubuntu 24.04 runner with ufw on and one with firewalld on, each allowing ssh and one more port while a real Docker publishes another. Seaward has to call the published port exposed, and then real connections from a separate network namespace have to do what it said. Both legs passed on the same commit. The gap is not ufw's alone.
 
-The rest runs anywhere with `make verify`: 1,137 Go test cases under the race detector and 78 tests of the demo page. The parsers of text from the machine have seven fuzz targets, and their saved inputs run as ordinary tests every time. The tool has no third-party Go dependencies:
+The rest runs anywhere with `make verify`: 1,281 Go test cases under the race detector and 78 tests of the demo page. The parsers of text from the machine have seven fuzz targets, and their saved inputs run as ordinary tests every time. The tool has no third-party Go dependencies:
 
 ```console
 $ go list -m all
@@ -164,7 +164,7 @@ There is no `go.sum`. What runs under `sudo` is the repository and the Go standa
 - It is a model. eBPF programs, IPVS, IPsec, policy routing beyond the main table and reverse-path filtering are not modelled, and replies are assumed to get out. Chains on an egress hook or in a bridge table are not walked: a port behind one is reported as undecided.
 - A scan covers TCP and UDP and judges the first packet only. A rule that lets the first connection in and slows the tenth counts as open.
 - Only Docker is asked for its containers. Rules loaded by other runtimes are read like any others, without naming the container. Docker's nftables backend has not been tested.
-- The kernel comparison runs on one system, an Ubuntu 24.04 runner with the nf_tables backend. iptables-legacy and ipset are tested from fixtures only. The random rulesets come from a fixed seed, so every run sends the same 2,111 packets and explores nothing new by itself.
+- The kernel comparison runs on one system, an Ubuntu 24.04 runner with the nf_tables backend. iptables-legacy and ipset are tested from fixtures only. The random rulesets come from a fixed seed, so every run sends the same 2,136 packets and explores nothing new by itself.
 - Fuzzing runs on demand, not in CI. CI replays the saved inputs.
 - The whole-machine check is one container and three ports on each of two front ends.
 
