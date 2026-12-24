@@ -76,7 +76,7 @@ Automated WCAG 2.1 A and AA checks pass. 4K GPU mastering, every encode verified
 - Infrastructure and operations. Linux, containers, systemd, CI/CD and infrastructure as code with drift checks, monitoring with a dead-man switch, and backups restored in a drill every week. Evidence: 700+ commits as code; 18 services, about 4,000 lines of runbooks.
 - Networking. DNS for a whole house over HTTPS with DNSSEC, TLS at one reverse proxy, a mesh VPN through carrier-grade NAT with zero port forwards, and Linux firewall internals. Evidence: 7-node mesh VPN; 2,136 differential checks against the kernel.
 - Security practice. Threat models, privilege separation, systemd and container sandboxing, password hashing, web hardening, secret scanning and vault audits; zero port forwards. Evidence: systemd exposure 0.5 and 2.4; code tests run with no network.
-- Testing and releases. Unit, end-to-end, UI, fuzz and golden tests, differential tests against the real Linux kernel, accessibility and performance gates in CI, and checksummed, versioned releases. Evidence: 7,000+ tests, 40 tagged versions; 320,000+ lines of Swift, 12 fuzz targets.
+- Testing and releases. Unit, end-to-end, UI, fuzz and golden tests, differential tests against the real Linux kernel, accessibility and performance gates in CI, and checksummed, versioned releases. Evidence: 7,000+ tests, 45 tagged versions; 320,000+ lines of Swift, 12 fuzz targets.
 - Video, audio and media. Films made with AI image and video models and finished in code, with a beat tracker written from scratch, broadcast loudness and 4K GPU mastering; home automation and a home theatre tuned by measurement. Evidence: 7 tested tools, 9 skills; every encode verified; EBU R128 loudness.
 
 ## How I work
