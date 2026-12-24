@@ -51,7 +51,7 @@ All MIT licensed, each with its tests, documentation and releases.
 - 12 fuzz targets across the Go tools.
 - 18 self-hosted services in production, backed up and restore-tested every week, with zero ports forwarded from the internet.
 - 700+ commits of infrastructure as code.
-- 48 tagged versions across the 10 open-source tools.
+- 49 tagged versions across the 10 open-source tools.
 
 ## CV
 
@@ -314,6 +314,8 @@ dropped       anyone (2001:db8:99::7) -> 2001:db8:1::10
 ```
 
 The second half is the same port over IPv6. The sample has no IPv6 NAT rule, so that packet stays addressed to the machine, goes to INPUT, and the policy drops it. One port number, two address families, two chains deciding.
+
+Do not read that as Docker leaving IPv6 to your firewall. It holds here because this container's network has no IPv6. Since [version 27.0](https://docs.docker.com/engine/release-notes/27/), Docker writes IPv6 rules of its own by default, so on a network with IPv6 switched on the packet takes the same way round `INPUT` as over IPv4. A `DOCKER-USER` rule added with `iptables` does not cover it either: IPv6 needs its own rule, added with `ip6tables`.
 
 Two design choices matter. First, the answer is worked out from the rules and no packet is sent. The obvious alternative is a port scan from outside, and I did not build on it: a scan shows what one address sees at one moment, and it cannot name the rule responsible. Working from the rules, Seaward asks from every outside interface, once for each group of senders the rules tell apart. That is how the chart can say port 9100 answers `198.51.100.0/24` only.
 
