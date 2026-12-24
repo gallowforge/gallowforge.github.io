@@ -114,7 +114,7 @@
       "slug": "homelab",
       "language": "Bash",
       "line": "A home server kept as code: backups verified as they are written and restored in a weekly drill, drift checks, and one alert per problem.",
-      "proof": "696 automated checks on invented data, 7 backup sets each restored in the drill, 54 conditions watched."
+      "proof": "1,150 automated checks on invented data, 7 backup sets each restored in the drill, 54 conditions watched."
     },
     {
       "name": "filmforge",

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A backup is not a backup until you have restored it · Ali Husain</title>
+<meta name="description" content="An archive can exist, list and pass an integrity check, and still restore nothing. Two rules against a server&#x27;s quiet failures, and how they are tested.">
+<meta name="author" content="Ali Husain">
+<script>if(location.hostname==="gallowforge.github.io")location.replace("https://gallowforge.dev"+location.pathname+location.search+location.hash)</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07090c" media="(prefers-color-scheme: dark)">
+<script>(function(){var r=document.documentElement,m=null;try{m=localStorage.getItem("portfolio:theme")}catch(e){}if(m!=="light"&&m!=="dark")m="system";var t=m==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):m;r.setAttribute("data-theme",t);r.setAttribute("data-theme-mode",m);if(m!=="system"){var s=document.querySelector('meta[name="color-scheme"]');if(s)s.content=m;document.querySelectorAll('meta[name="theme-color"]').forEach(function(x){x.setAttribute("data-media",x.getAttribute("media")||"");x.removeAttribute("media");x.content=m==="light"?"#f6f7f9":"#07090c"})}})()</script>
+<link rel="canonical" href="https://gallowforge.dev/writing/a-backup-you-have-restored/">
+<link rel="author" href="https://gallowforge.dev/">
+<link rel="alternate" type="text/markdown" href="https://gallowforge.dev/writing/a-backup-you-have-restored/article.md" title="This article as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ali Husain">
+<meta property="og:title" content="A backup is not a backup until you have restored it">
+<meta property="og:description" content="An archive can exist, list and pass an integrity check, and still restore nothing. Two rules against a server&#x27;s quiet failures, and how they are tested.">
+<meta property="og:url" content="https://gallowforge.dev/writing/a-backup-you-have-restored/">
+<meta property="og:image" content="https://gallowforge.dev/writing/a-backup-you-have-restored/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A terminal session: a backup run that verifies seven sets, then a restore drill that passes all seven and says what it proved for each">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A backup is not a backup until you have restored it">
+<meta name="twitter:description" content="An archive can exist, list and pass an integrity check, and still restore nothing. Two rules against a server&#x27;s quiet failures, and how they are tested.">
+<meta name="twitter:image" content="https://gallowforge.dev/writing/a-backup-you-have-restored/og.jpg">
+<meta name="twitter:image:alt" content="A terminal session: a backup run that verifies seven sets, then a restore drill that passes all seven and says what it proved for each">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://gallowforge.dev/writing/a-backup-you-have-restored/#article","headline":"A backup is not a backup until you have restored it","description":"An archive can exist, list and pass an integrity check, and still restore nothing. Two rules against a server's quiet failures, and how they are tested.","url":"https://gallowforge.dev/writing/a-backup-you-have-restored/","mainEntityOfPage":"https://gallowforge.dev/writing/a-backup-you-have-restored/","inLanguage":"en","wordCount":1446,"author":{"@id":"https://gallowforge.dev/#ali"},"about":{"@type":"SoftwareSourceCode","@id":"https://gallowforge.dev/#homelab","name":"homelab","codeRepository":"https://github.com/gallowforge/homelab"},"keywords":["backups","sqlite","monitoring","self-hosting","testing"],"image":"https://gallowforge.dev/writing/a-backup-you-have-restored/og.jpg","isPartOf":{"@id":"https://gallowforge.dev/#site"}}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=1224e">
+<noscript><style>.theme-seg { display: none; } [data-rise] { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="Ali Husain, home page">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M6.6 14.2H59.8V25.8H27.6Z"/><path d="M30.2 33.2H49.8L59 49.8H21Z"/></svg>
+      <span class="brand-name">Ali Husain</span>
+      <span class="brand-role">Software engineer and product designer</span>
+    </a>
+    <div class="theme-seg" role="radiogroup" aria-label="Theme" data-theme-seg>
+      <button type="button" role="radio" aria-checked="true" data-mode="system" aria-label="System theme" title="System theme: follows your device"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="2.6" width="12.4" height="8.4" rx="1.4"/><path d="M5.6 13.6h4.8M8 11v2.6"/></svg></button>
+      <button type="button" role="radio" aria-checked="false" data-mode="light" aria-label="Light theme" title="Light theme"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1"/></svg></button>
+      <button type="button" role="radio" aria-checked="false" data-mode="dark" aria-label="Dark theme" title="Dark theme"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.8 9.1A6 6 0 1 1 6.9 2.2a4.7 4.7 0 0 0 6.9 6.9z"/></svg></button>
+    </div>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="/#build">What I build</a></li>
+        <li><a href="/#apps">Apps</a></li>
+        <li><a href="/#open">Open source</a></li>
+        <li><a href="/writing/" class="is-on">Writing</a></li>
+        <li><a href="/#method">How I work</a></li>
+        <li><a href="/#proof">Proof</a></li>
+        <li><a href="/#toolkit">Toolkit</a></li>
+        <li><a class="nav-cta" href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="post">
+  <header class="wrap post-head">
+    <p class="sect-no"><a href="/writing/">Writing</a></p>
+    <h1>A backup is not a backup until you have restored it</h1>
+    <p class="post-lede">A server left alone for months fails quietly in two ways, an archive that restores nothing and an alert that was muted, and each has a rule that can be tested.</p>
+  </header>
+
+  <div class="wrap">
+    <div class="post-grid">
+      <aside class="post-side" aria-label="About this article">
+        <p class="tool-kind">The tool</p>
+        <p class="post-tool"><a href="/#homelab">homelab</a></p>
+        <p class="post-tool-say">A home server kept as code.</p>
+        <div class="tool-links">
+          <a class="btn btn--ink" href="https://github.com/gallowforge/homelab">Source <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+        </div>
+        <dl class="post-facts">
+        <div><dt>Reading time</dt><dd>8 minutes</dd></div>
+        <div><dt>Written by</dt><dd><a href="/" rel="author">Ali Husain</a></dd></div>
+        <div><dt>Topics</dt><dd>backups · sqlite · monitoring · self-hosting · testing</dd></div>
+        </dl>
+      </aside>
+
+      <div class="prose">
+<h2 id="an-archive-that-lists-fine-and-restores-nothing">An archive that lists fine and restores nothing</h2>
+<p>Here is a backup job that looks reasonable: archive the application's database file every night. I ran it against a SQLite database in write-ahead mode while another process held it open, as a running app does.</p>
+<pre class="term" tabindex="0"><code><span class="p">$</span> <span class="c">sqlite3 vault.db 'PRAGMA journal_mode=WAL; CREATE TABLE users(id)'</span>
+wal
+<span class="p">$</span> <span class="c">(echo "INSERT INTO users VALUES (1), (2);"; sleep 60) | sqlite3 vault.db &amp;</span>
+<span class="p">$</span> <span class="c">sleep 1; sqlite3 vault.db 'SELECT count(*) FROM users'</span>
+2
+<span class="p">$</span> <span class="c">tar -czf vault.tar.gz vault.db &amp;&amp; tar -tzf vault.tar.gz</span>
+vault.db
+<span class="p">$</span> <span class="c">mkdir restored &amp;&amp; tar -xzf vault.tar.gz -C restored</span>
+<span class="p">$</span> <span class="c">sqlite3 restored/vault.db 'PRAGMA integrity_check'</span>
+ok
+<span class="p">$</span> <span class="c">sqlite3 restored/vault.db 'SELECT count(*) FROM users'</span>
+0</code></pre>
+<p>The live database has two rows. The archive exists, <code>tar</code> lists its member, the restored file passes SQLite's integrity check, and the table is empty. No step exits with an error, so the job reports success every night until the night someone needs the rows.</p>
+<p>The second quiet failure is on the alerting side. A check that works, and reports the same problem on every run, sends the same message every time. Someone who has received two hundred copies mutes the channel, and a muted channel does not carry the next problem either.</p>
+<h2 id="why-each-one-happens">Why each one happens</h2>
+<p>In write-ahead mode SQLite appends committed transactions to a second file beside the database and moves them into the main file later. Its documentation says: "The WAL file is part of the persistent state of the database and should be kept with the database if the database is copied or moved" (<a href="https://www.sqlite.org/wal.html">Write-Ahead Logging</a>). The two rows were committed, but they lived in <code>vault.db-wal</code>, and the job archived only <code>vault.db</code>. A copy taken in the middle of a write can be worse than stale: SQLite lists <a href="https://www.sqlite.org/howtocorrupt.html#_backup_or_restore_while_a_transaction_is_active">a backup made while a transaction is active</a> among the ways to corrupt a database.</p>
+<p>Each check in that session answered a narrower question than "can I restore this". That the archive exists proves a file was created. The listing proves the archive can be read, and names its members. The <a href="https://www.sqlite.org/pragma.html#pragma_integrity_check">integrity check</a> proves that the pages form a consistent database, and an empty table is consistent. The reverse case exists too: a database can answer every count while some of its pages belong to nothing, and only the integrity check sees that.</p>
+<p>A check that runs every five minutes and reports each time sends 288 messages a day. The public ntfy.sh service has <a href="https://docs.ntfy.sh/publish/#limitations">a daily message limit of 250</a>, so the repeats can use up the allowance a different alert needs. Google's SRE book gives the human side: "Every page should be actionable", and "I can only react with a sense of urgency a few times a day before I become fatigued" (<a href="https://sre.google/sre-book/monitoring-distributed-systems/">Monitoring Distributed Systems</a>).</p>
+<h2 id="what-counts-as-a-backup">What counts as a backup</h2>
+<p><a href="https://github.com/gallowforge/homelab">homelab</a> is a repository that keeps a home server as code: seven container stacks, the host scripts and timers around them, and tests. Its first rule is that a backup counts only after it is verified and after it has been restored.</p>
+<p>Verified, every night. <code>homelab-backup</code> does not copy a database file. It uses SQLite's <a href="https://www.sqlite.org/backup.html">online backup</a>, which reads through the database engine and so includes what is still in the write-ahead file:</p>
+<pre class="term" tabindex="0"><code><span class="p">$</span> <span class="c">sqlite3 vault.db '.backup copy.db'</span>
+<span class="p">$</span> <span class="c">sqlite3 copy.db 'PRAGMA integrity_check; SELECT count(*) FROM users'</span>
+ok
+2</code></pre>
+<p>It then runs <code>PRAGMA quick_check</code> on the copy, counts the rows of one named table, reads the archive's member list back, and requires the members that matter, such as the vault's signing key. The archive keeps a temporary name until all of this has passed, so a final name means verified. Only then are older archives pruned, and never the newest three. A set that fails keeps everything it had.</p>
+<p>Restored, every week. <code>homelab-restore-drill</code> restores the newest archive of every set into RAM and proves something specific for each kind of data:</p>
+<ul>
+  <li><strong>A SQLite database</strong>: the full <code>integrity_check</code>, then the row count of the named table, printed beside the live count. A copy with no rows while the live table has rows is a failure.</li>
+  <li><strong>A key file</strong>: identical to the live file, byte for byte. Vaultwarden <a href="https://github.com/dani-garcia/vaultwarden/wiki/Backing-up-your-vault">signs login tokens with its key</a>, so a restore without it logs every user out.</li>
+  <li><strong>The repository</strong>: it travels as a <a href="https://git-scm.com/docs/git-bundle">git bundle</a>. The drill clones the bundle, and its HEAD must be the live HEAD or an ancestor of it.</li>
+  <li><strong>A folder of files</strong>: it extracts, the required members are present, and a named file contains an expected line.</li>
+</ul>
+<figure class="fig">
+  <div class="fig-in"><a class="lt" href="figure-1-light.webp"><img src="figure-1-light.webp" alt="A terminal session: a backup run that verifies seven sets, then a restore drill that passes all seven and says what it proved for each" width="2560" height="1414" loading="lazy"></a><a class="dk" href="figure-1-dark.webp"><img src="figure-1-dark.webp" alt="A terminal session: a backup run that verifies seven sets, then a restore drill that passes all seven and says what it proved for each" width="2560" height="1414" loading="lazy"></a></div>
+</figure>
+<p>A PASS line says what was proven, so "7 passed" is never the only evidence. The alternative I rejected is the cheap one: trust the job's exit status and the archive's size. The opening case passes both.</p>
+<h2 id="one-problem-one-alert-one-all-clear">One problem, one alert, one all-clear</h2>
+<p>Every alert carries a key that names the incident, and the notifier keeps a small state file for each key. The same key again is suppressed until its repeat interval has passed, 20 hours for the daily health check. When the check is healthy again, one all-clear goes out, and only if the alert had reached the endpoint. A healthy run sends nothing.</p>
+<pre class="term term--wide" tabindex="0"><code><span class="p">$</span> <span class="c">chmod 644 couchdb/.env                 # a secret file becomes readable by everyone</span>
+<span class="p">$</span> <span class="c">homelab-health</span>
+<span class="x">[...]</span>
+PROBLEM [guards/high] Stack secrets readable by other accounts: couchdb/.env (644). They must be mode 600
+homelab-notify: sent prio=high key=health-guards title="homelab: guards" http=200 attempts=1
+1 problem(s) in 1 of 17 categories
+<span class="p">$</span> <span class="c">homelab-health                         # still wrong: no second alert</span>
+<span class="x">[...]</span>
+homelab-notify: suppressed key=health-guards title="homelab: guards" (already sent 0 min ago; repeat every 20h)
+1 problem(s) in 1 of 17 categories
+<span class="p">$</span> <span class="c">chmod 600 couchdb/.env</span>
+<span class="p">$</span> <span class="c">homelab-health</span>
+<span class="x">[...]</span>
+homelab-notify: resolved key=health-guards prio=default title="homelab: guards is fine again" http=200 attempts=1
+all healthy (17 categories checked)
+<span class="p">$</span> <span class="c">jq -r '"\(.priority)\t\(.title)"' $ALERTS     # what the endpoint received</span>
+high	homelab: guards
+default	homelab: guards is fine again</code></pre>
+<p>Three runs, two messages. I rejected repeating on every run until the problem is fixed, because that is the design that gets muted.</p>
+<p>Silence as the healthy state has one flaw: a dead server is silent too. This is what a dead-man switch is for. The server pings a URL at an outside service every five minutes, and that service raises the alert when the pings stop. <a href="https://healthchecks.io/docs/">Healthchecks.io</a> describes the idea: it "keeps silent as long as pings arrive on time". The ping is also withheld when the uptime prober is unhealthy, or when the daily health check has not finished a run for 29 hours. A broken watcher then looks like a dead server from outside.</p>
+<h2 id="how-it-is-proven">How it is proven</h2>
+<p>I planted faults in a copy of the repository, one at a time, and ran the matching test file after each: a check removed, a failed step ignored, a condition turned around.</p>
+<p>The backup engine and the restore drill got one fault for every refusal they can make, 105 in all. The tests of release 2.0.0 noticed 30. One of the 75 they missed was the nightly <code>quick_check</code> switched off: the only test of a broken database used a file that failed earlier, at the copy. Release 2.0.1 adds a test for each, and all 105 now fail a test. The <code>quick_check</code> test uses the reverse case from above: a database with orphaned pages answers every query, and the online backup copies it without complaint.</p>
+<p>The sweep also found two defects, both fixed. An archive got its final name before its member list was checked, so one with a forbidden member carried a trusted name for a moment. And one check could not fail: it looked for a tab in a list whose headings contain tabs.</p>
+<p>The alerts and the dead-man switch got five faults, a sample and not a sweep:</p>
+<ul>
+  <li>A repeat sent again (six checks fail in <code>tests/04-notify.sh</code>), an all-clear sent for an alert nobody received (two), no all-clear from the health check (two in <code>tests/05-health.sh</code>).</li>
+  <li>A ping sent although the health check is stale, and although the prober is unhealthy. Three checks fail each time in <code>tests/09-watchdogs.sh</code>.</li>
+</ul>
+<p><code>make verify</code> runs the suite against a synthetic server, with stand-ins for every command that reaches outside: 1150 checks in 10 files, 465 of them for the backup, 135 for the drill and 74 for the notifier.</p>
+<p>The CI workflow has a job that installs the repository from scratch on an Ubuntu 24.04 runner, starts three stacks as real containers, takes a backup and runs the drill. It then moves the vault's signing key away and requires exactly one alert at a local endpoint, still one after a second failing run, and exactly one all-clear after the repair.</p>
+<h2 id="limits">Limits</h2>
+<p>The README states these limits, in its words:</p>
+<ul>
+  <li>"Proven on x86-64 Linux, and nowhere else yet. [...] No run on arm64, on a real install of another distribution, with Podman or with rootless Docker backs any claim here."</li>
+  <li>"The restore drill proves an archive is usable, not that an application starts from it. It restores into RAM and inspects the copy. Starting a second instance of each app is not attempted."</li>
+  <li>"Backups stay on the server until you say where they go." There is no cloud or off-site target built in.</li>
+  <li>"The CI run uses three stacks."</li>
+  <li>"It is one server. No clustering, no high availability."</li>
+</ul>
+<p>The <a href="https://github.com/gallowforge/homelab#limits">README</a> lists four more. Two limits follow from the design. The drill is weekly, so an archive can be up to a week old before one has been restored. And a problem that stays is repeated only every 20 hours, so the first message has to be read.</p>
+<h2 id="try-it">Try it</h2>
+<p><code>make demo</code> runs the homelab sessions shown above on synthetic data, without root and without Docker. It needs bash, git, sqlite3, jq, tar, openssl and python3.</p>
+<pre class="term" tabindex="0"><code><span class="p">$</span> <span class="c">git clone https://github.com/gallowforge/homelab</span>
+<span class="p">$</span> <span class="c">cd homelab</span>
+<span class="p">$</span> <span class="c">make demo</span>
+<span class="x">[...]</span>
+<span class="p">$</span> <span class="c">make verify | tail -n 1</span>
+RESULT: 1150 checks in 10 files, all passed</code></pre>
+      </div>
+    </div>
+  </div>
+</article>
+
+<section class="sect sect--alt sect--more" aria-labelledby="more-h">
+  <div class="wrap">
+    <h2 class="minis-h" id="more-h">More writing</h2>
+    <ul class="notes">
+      <li class="note" data-rise>
+        <a class="note-a" href="/writing/docker-and-the-closed-port/">
+          <h3 class="note-t">Your firewall says the port is closed. Docker disagrees.</h3>
+          <p class="tool-kind">Seaward · 8 min read</p>
+          <p class="note-line">A port ufw never allowed still answers the internet once Docker publishes it. Why the kernel does that, and how Seaward finds it and proves its answer.</p>
+          <span class="note-go">Read <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+      </li>
+      <li class="note" data-rise>
+        <a class="note-a" href="/writing/memory-that-proves-itself/">
+          <h3 class="note-t">An agent's notes go stale. Make every fact prove itself.</h3>
+          <p class="tool-kind">Holdfast · 8 min read</p>
+          <p class="note-line">A coding agent's notes outlive the project they describe. Holdfast stores each fact with a check and proves it again before the agent relies on it.</p>
+          <span class="note-go">Read <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+      </li>
+      <li class="note" data-rise>
+        <a class="note-a" href="/writing/the-cheapest-model-that-passes/">
+          <h3 class="note-t">Pick the cheapest model that passes, and keep the evidence</h3>
+          <p class="tool-kind">Evalbench · 8 min read</p>
+          <p class="note-line">Measure candidate models on your own examples, take the cheapest one that clears your bar, and keep the proof: checks, a sandbox, blind ratings.</p>
+          <span class="note-go">Read <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+      </li>
+    </ul>
+    <p class="post-nav">
+      <a class="btn" href="/writing/"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg> All writing</a>
+      <a class="btn" href="/">The portfolio <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Ali Husain</span>
+    <span>No trackers, no cookies.</span>
+  </div>
+</footer>
+
+<script src="/assets/main.js?v=1224e" defer></script>
+</body>
+</html>

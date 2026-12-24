@@ -15,6 +15,21 @@
     "url": "https://gallowforge.dev/writing/docker-and-the-closed-port/"
   },
   {
+    "slug": "a-backup-you-have-restored",
+    "title": "A backup is not a backup until you have restored it",
+    "description": "An archive can exist, list and pass an integrity check, and still restore nothing. Two rules against a server's quiet failures, and how they are tested.",
+    "tool": "homelab",
+    "tags": [
+      "backups",
+      "sqlite",
+      "monitoring",
+      "self-hosting",
+      "testing"
+    ],
+    "words": 1446,
+    "url": "https://gallowforge.dev/writing/a-backup-you-have-restored/"
+  },
+  {
     "slug": "memory-that-proves-itself",
     "title": "An agent's notes go stale. Make every fact prove itself.",
     "description": "A coding agent's notes outlive the project they describe. Holdfast stores each fact with a check and proves it again before the agent relies on it.",

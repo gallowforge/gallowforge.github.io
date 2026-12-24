@@ -1,0 +1,12 @@
+{
+  "title": "A backup is not a backup until you have restored it",
+  "description": "An archive can exist, list and pass an integrity check, and still restore nothing. Two rules against a server's quiet failures, and how they are tested.",
+  "tool": "homelab",
+  "tags": [
+    "backups",
+    "sqlite",
+    "monitoring",
+    "self-hosting",
+    "testing"
+  ]
+}
