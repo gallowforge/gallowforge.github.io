@@ -1,5 +1,23 @@
 [
   {
+    "slug": "where-a-path-leads",
+    "title": "Is this file in that folder? The advice, tested",
+    "answer": "Of the five functions that CWE, the public list of software weaknesses, advises for the check whether a file is inside a folder, three never called an outside file inside on Linux, and two did.",
+    "abstract": "Programs often ask: is this file inside that folder? CWE, the public list of software weaknesses, advises a built-in function that removes .. (one folder up) and symbolic links (names that stand for another path), and names five. We gave these and 27 others the same 22,106 paths on Linux and let the kernel open or create each file. realpath of C, Perl and PHP never called an outside file inside. getCanonicalPath of Java did for 504 of 15,676 outside paths, all of them links to a missing target, and GetFullPath of .NET for 13,461. In 8 of 11 languages no tested function is right for every new file. What to call. If the file exists: a function in row three of Figure 1 (Node.js: the native one; C#: that of C). If it may be new: Cwd::realpath in Perl, os.path.realpath with strict=os.path.ALLOW_MISSING in Python, File.realdirpath in Ruby, elsewhere the recipe under Table 1. Compare answer and folder name by name, and open the answer, not the path. The check reads the disk and refuses some harmless names. We counted made-up paths on one system, not real programs.",
+    "state": "Preprint, not peer reviewed",
+    "author": "Ali Husain",
+    "date": "2026-12-25",
+    "date_long": "25 December 2026",
+    "url": "https://gallowforge.dev/research/where-a-path-leads/",
+    "data": "https://github.com/gallowforge/where-a-path-leads",
+    "short": {
+      "title": "Is this file in that folder? The advice, tested",
+      "url": "https://gallowforge.dev/research/where-a-path-leads/",
+      "pdf": "https://gallowforge.dev/research/where-a-path-leads/where-a-path-leads.pdf",
+      "pages": 5
+    }
+  },
+  {
     "slug": "notes-that-rot",
     "title": "Notes that rot: how statements in the notes for coding agents go stale, and which rule catches them",
     "answer": "Of 100 file paths that were true when written into the notes for coding agents, about 1 is stale a year later (made false by a later commit and still there), against 9 of 100 stated versions.",

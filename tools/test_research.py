@@ -186,8 +186,23 @@ class Site(unittest.TestCase):
             self.assertIn(STATE, tree[f])
         self.assertEqual(tree["index.html"].count("research:start"), 1)
 
+    def test_a_paper_with_one_version_speaks_of_no_other(self):
+        paper = self.paper()
+        del paper["full"]
+        run = self.build([paper])
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.facts()
+        tree = {f: data.decode("utf-8", "ignore") for f, data in self.tree().items()}
+        self.assertNotIn("research/heron-count/full/index.html", tree)
+        self.assertIn('name="citation_pdf_url"', tree["research/heron-count/index.html"])
+        for f in ("research/heron-count/index.html", "research/index.html"):
+            self.assertIn("heron-count-short.pdf", tree[f])
+            self.assertNotRegex(tree[f].lower(), "(short|full) version")
+        self.assertNotIn("Full version", tree["llms.txt"])
+        self.assertNotIn("heron-count/full", tree["sitemap.xml"])
+
     def test_every_link_inside_the_pages_leads_somewhere(self):
-        self.build([self.paper()])
+        self.build([self.paper(), {k: v for k, v in self.paper("ink", "Ink: a study", "Ink dries.").items() if k != "full"}])
         for f in [p for p in self.tree() if p.startswith("research/") and p.endswith(".html")] + ["index.html"]:
             text = (self.site / f).read_text()
             if f == "index.html":       # its other links lead to pages of other repositories too

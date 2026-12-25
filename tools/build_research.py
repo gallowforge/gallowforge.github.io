@@ -15,6 +15,8 @@ does not say so is never mentioned, in no file and in no message of this script:
                  "short": "folder of the built short version", "full": "folder of the built full version",
                  "data": "https://address.of/the-data-and-code"}]}
 
+A paper with one version only leaves "full" out. Then nothing speaks of a short or a full version.
+
 A built folder holds index.html (one self-contained page), a PDF and social.png. The title, the date,
 the answer, the abstract and the figure are read from that page, so no number is typed here.
 
@@ -22,9 +24,9 @@ What a run writes when a paper is public:
 
     research/index.html               the list of papers
     research/SLUG/                    the short version: page, PDF and share picture
-    research/SLUG/full/               the full version, the same
+    research/SLUG/full/               the full version, the same, if there is one
     research/papers.json              the public papers as data; tools/identity.py reads it
-    index.html                        a few lines after the list of articles
+    index.html                        the newest papers, after the list of articles
 
 With no public paper it removes all of that, and the site is byte for byte what it was. A run that has
 nothing to change writes nothing. Run tools/identity.py afterwards: it writes the sitemap, the
@@ -61,6 +63,13 @@ BLOCK = re.compile(r"\n *<!-- research:start.*?<!-- research:end -->", re.S)
 
 DOWN = '<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg>'
 VERSIONS = (("short", "Short version", ""), ("full", "Full version", "full/"))
+ALONE = (("short", "The paper", ""),)
+
+
+def versions(p):
+    """The versions of a paper: of an entry of the list, or of what the site says about it."""
+    return VERSIONS if "full" in p else ALONE
+
 # The parts of a paper's page that were drawn after this site and share its class names on purpose.
 SHARED = set("""brand brand-name brand-role btn fig foot foot-in i is-on js mark n post-grid post-head post-lede post-side prose sect-no skip
                  theme-seg top top-in w wrap""".split())
@@ -99,6 +108,8 @@ class Built:
         self.lede = html.unescape(one(r'<meta name="description" content="([^"]*)"', page, where + "the description"))
         # A sentence ends at a full stop with a capital letter after it: "2.6 to 6.9" and "AGENTS.md is" do not end one.
         self.answer = re.split(r"(?<=[.!?])\s+(?=[A-Z])", self.lede)[0]
+        if len(self.answer) > 220 and ": " in self.answer:     # too long for a line in a list: without the details after the colon
+            self.answer = self.answer.rpartition(": ")[0] + "."
         self.abstract = re.sub(r"\s+", " ", plain(re.sub(r"</p>", " ", one(r'<h2 id="abstract">.*?</h2>(.*?)</section>', page, where + "the abstract")))).strip()
         self.main = one(r'(<main id="main">.*?</main>)', page, where + "the text")
         self.css = re.sub(r"@font-face\{.*?\}", "", one(r"<style>(.*?)</style>", page, where + "the styles")).strip()
@@ -144,8 +155,8 @@ def entry(paper, folder, site):
         raise Stop("the address of the data and code must start with https://")
     if not paper.get("state", "").strip():
         raise Stop("a paper must say its state")
-    built = {key: Built((folder / paper[key]).resolve(), paper["state"]) for key, _, _ in VERSIONS}
-    short, full = built["short"], built["full"]
+    built = {key: Built((folder / paper[key]).resolve(), paper["state"]) for key, _, _ in versions(paper)}
+    short, full = built["short"], built.get("full", built["short"])
     if short.css != full.css or short.js != full.js:
         raise Stop("the two versions come from different builds of the page: build both again")
     apart(built)
@@ -155,7 +166,7 @@ def entry(paper, folder, site):
         "author": site.author, "date": max(short.date, full.date), "date_long": max(short, full, key=lambda b: b.date).date_long,
         "url": url, "data": paper["data"],
         **{key: {"title": built[key].title, "url": url + at, "pdf": url + at + built[key].pdf.name, "pages": built[key].pages}
-           for key, _, at in VERSIONS},
+           for key, _, at in versions(paper)},
     }, built
 
 
@@ -249,15 +260,16 @@ def linked(main, address):
 def paper_main(p, key, built):
     """The text of one version, with the head, the links and the citation that the site adds."""
     main = built.main
-    label, other = next((l, o) for k, l, o in (("short", "Short version", "full"), ("full", "Full version", "short")) if k == key)
-    there = {"full": ("full/", "Full version"), "short": ("../", "Short version")}[other]
+    label = next(l for k, l, _ in versions(p) if k == key)
+    there = {"short": ("full/", "Full version"), "full": ("../", "Short version")}[key]
+    other = f'\n      <a class="btn btn--ink" href="{there[0]}">{there[1]} {ARROW_ON}</a>' if "full" in p else ""
+    ink = "btn" if other else "btn btn--ink"
     top = f"""<header class="wrap post-head">
-    <p class="sect-no"><a href="/research/">{LABEL}</a><span>{label}</span></p>
+    <p class="sect-no"><a href="/research/">{LABEL}</a>{f"<span>{label}</span>" if other else ""}</p>
     <h1>{quiet(built.title)}</h1>
     <p class="on-paper">{esc(p["author"])} · {p["date_long"]} · {esc(p["state"])}<br>{p[key]["url"]}</p>
-    <p class="post-nav">
-      <a class="btn btn--ink" href="{there[0]}">{there[1]} {ARROW_ON}</a>
-      <a class="btn" href="{built.pdf.name}">PDF, {built.pages} pages {DOWN}</a>
+    <p class="post-nav">{other}
+      <a class="{ink}" href="{built.pdf.name}">PDF, {built.pages} pages {DOWN}</a>
       <a class="btn" href="{attr(p["data"])}">Data and code {ARROW_OUT}</a>
       <a class="btn" href="#cite">Cite</a>
     </p>
@@ -298,7 +310,7 @@ def paper_page(p, key, main, site, css, js):
             "encoding": {"@type": "MediaObject", "contentUrl": v["pdf"], "encodingFormat": "application/pdf"},
             "isBasedOn": p["data"], "isPartOf": {"@id": f"{site.url}/#site"}}
     extra = [f'<link rel="alternate" type="application/pdf" href="{v["pdf"]}" title="This version as PDF">']
-    if key == "full":     # the version of record: what a catalogue of papers reads
+    if key == versions(p)[-1][0]:     # the version of record: what a catalogue of papers reads
         extra += [f'<meta name="citation_{k}" content="{attr(x)}">' for k, x in (
             ("title", p["title"]), ("author", p["author"]), ("publication_date", p["date"].replace("-", "/")), ("pdf_url", v["pdf"]), ("abstract_html_url", v["url"]))]
     extra += [social(site.author, "article", title, p["answer"], v["url"], v["url"] + "social.png", 1200, 630, f"{v['title']}. {p['answer']}"), ld(data)]
@@ -325,7 +337,7 @@ def study(p, main):
     at = f"/research/{p['slug']}/"
     way = lambda key, label, to: (f'          <div><dt>{label}</dt><dd><a href="{at}{to}" aria-label="Read the {label.lower()}">Read {ARROW_ON}</a>'
                                   f'<a href="{at}{to}{p[key]["pdf"].rsplit("/", 1)[1]}" aria-label="The {label.lower()} as PDF, {p[key]["pages"]} pages">PDF, {p[key]["pages"]} pages {DOWN}</a></dd></div>')
-    ways = "\n".join(way(key, label, to) for key, label, to in VERSIONS)
+    ways = "\n".join(way(key, label, to) for key, label, to in versions(p))
     return f"""      <li class="study">
         <div class="study-say">
           <p class="tool-kind">{p["date_long"]} · {esc(p["state"])}</p>
@@ -372,22 +384,25 @@ def list_page(papers, mains, site, css):
 """
 
 
+SHOWN = 3     # papers on the home page
+
+
 def home_block(papers):
-    """The newest paper, as one more row under the articles, and the way to the others when there are others."""
-    p = papers[0]
+    """The newest papers, as more rows under the articles, and the way to the others when there are others."""
     more = "" if len(papers) == 1 else (f'\n    <p class="post-nav" data-rise>\n      <a class="btn" href="research/">All {len(papers)} papers {ARROW_ON}</a>\n    </p>')
-    return f"""
-    {START}
-    <h3 class="minis-h">{LABEL}</h3>
-    <ul class="notes" style="margin-top: 24px">
-      <li class="note" data-rise>
+    rows = "\n".join(f"""      <li class="note" data-rise>
         <a class="note-a" href="research/{p["slug"]}/">
           <h3 class="note-t" aria-level="4">{esc(p["short"]["title"])}</h3>
           <p class="tool-kind">{esc(p["state"])}</p>
           <p class="note-line">{esc(p["answer"])}</p>
           <span class="note-go">Read {ARROW_ON}</span>
         </a>
-      </li>
+      </li>""" for p in papers[:SHOWN])
+    return f"""
+    {START}
+    <h3 class="minis-h">{LABEL}</h3>
+    <ul class="notes" style="margin-top: 24px">
+{rows}
     </ul>{more}
     {END}"""
 
@@ -429,7 +444,7 @@ def from_list(data, site):
         folder = RESEARCH / p["slug"]
         sheets[p["slug"]] = paper_css(built["short"])
         files[folder / "paper.css"], files[folder / "paper.js"] = sheets[p["slug"]], paper_js(built["short"])
-        for key, _, at in VERSIONS:
+        for key, _, at in versions(paper):
             mains[p["slug"], key] = paper_main(p, key, built[key])
             for source, name in ((built[key].pdf, built[key].pdf.name), (built[key].card, "social.png")):
                 files[folder / at / name] = source.read_bytes()
@@ -448,7 +463,7 @@ def from_site():
     pages = {p.name for p in RESEARCH.rglob("index.html")}
     files = {p: p.read_bytes() for p in RESEARCH.rglob("*") if p.is_file() and p.name not in pages}
     mains = {(p["slug"], key): one(r'(<main id="main">.*?</main>)', (RESEARCH / p["slug"] / at / "index.html").read_text(encoding="utf-8"), "the text of a paper")
-             for p in papers for key, _, at in VERSIONS}
+             for p in papers for key, _, at in versions(p)}
     return papers, mains, files
 
 
@@ -469,7 +484,7 @@ def main(argv=None):
         for p in papers:
             folder, at = RESEARCH / p["slug"], f"/research/{p['slug']}/"
             css, js = (stamped(at + name, text(files[folder / name])) for name in ("paper.css", "paper.js"))
-            for key, _, to in VERSIONS:
+            for key, _, to in versions(p):
                 files[folder / to / "index.html"] = paper_page(p, key, mains[p["slug"], key], site, css, js)
         if papers:
             files[RESEARCH / "index.html"] = list_page(papers, {p["slug"]: mains[p["slug"], "short"] for p in papers}, site,

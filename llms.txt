@@ -45,6 +45,7 @@ All MIT licensed, each with its tests, documentation and releases.
 
 ## Research
 
+- [Is this file in that folder? The advice, tested](https://gallowforge.dev/research/where-a-path-leads/): Of the five functions that CWE, the public list of software weaknesses, advises for the check whether a file is inside a folder, three never called an outside file inside on Linux, and two did. Preprint, not peer reviewed. Data and code: https://github.com/gallowforge/where-a-path-leads.
 - [Notes that rot: how statements in the notes for coding agents go stale, and which rule catches them](https://gallowforge.dev/research/notes-that-rot/): Of 100 file paths that were true when written into the notes for coding agents, about 1 is stale a year later (made false by a later commit and still there), against 9 of 100 stated versions. Preprint, not peer reviewed. Full version: https://gallowforge.dev/research/notes-that-rot/full/. Data and code: https://github.com/gallowforge/notes-that-rot.
 
 ## Pages

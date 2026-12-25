@@ -206,7 +206,7 @@ def papers():
 
 
 def pages_of(papers):
-    return [SITE + '/research/'] * bool(papers) + [p[v]['url'] for p in papers for v in ('short', 'full')]
+    return [SITE + '/research/'] * bool(papers) + [p[v]['url'] for p in papers for v in ('short', 'full') if v in p]
 
 
 def tool_line(ident, live, t, full=False):
@@ -258,7 +258,7 @@ def llms(ident, live, full=False):
     research = papers()
     if research:
         out += ['', '## Research', '']
-        out += [f"- [{r['title']}]({r['url']}): {r['answer']} {r['state']}. Full version: {r['full']['url']}. "
+        out += [f"- [{r['title']}]({r['url']}): {r['answer']} {r['state']}. " + (f"Full version: {r['full']['url']}. " if 'full' in r else '') +
                 f"Data and code: {r['data']}." + (f" Abstract: {r['abstract']}" if full else '') for r in research]
     if full:
         out += ['', '## In numbers', ''] + ['- ' + line for line in ident['numbers']]

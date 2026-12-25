@@ -1,6 +1,8 @@
 /* The list of papers at /research/. Everything else on that page is in assets/style.css. */
 .studies { border-top: 1px solid var(--line-2); }
 .study { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px clamp(40px, 7vw, 112px); align-items: start; padding: clamp(32px, 4vw, 56px) 0; border-bottom: 1px solid var(--line); }
+/* the words stay in view beside a figure that is taller than the screen */
+@media screen and (min-width: 961px) and (min-height: 640px) { .study-say { position: sticky; top: 104px; } }
 .study h2 { margin-top: 16px; font-size: clamp(27px, 2.9vw, 40px); line-height: 1.08; letter-spacing: -.036em; }
 .study h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: var(--line-3); }
 .study-answer { margin-top: 20px; max-width: 34em; color: var(--ink); font-size: clamp(17px, 1.4vw, 19.5px); line-height: 1.5; text-wrap: pretty; }
