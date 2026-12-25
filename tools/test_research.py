@@ -46,7 +46,7 @@ def png(width=1200, height=630):
             + chunk(b"IDAT", zlib.compress(b"\0" * (height * (width // 8 + 1)))) + chunk(b"IEND", b""))
 
 
-def page(name, title, answer, state):
+def page(name, title, answer, state, data):
     """A page with the parts that the real build gives every paper, and a class that the site uses too."""
     return f"""<!doctype html><html lang="en"><head><title>{title}</title>
 <meta name="description" content="{answer} A second sentence.">
@@ -65,7 +65,7 @@ def page(name, title, answer, state):
   <aside class="post-side"><a class="btn" href="{name}.pdf">Print version</a>
   <a href="https://gallowforge.dev/" rel="author">Ali Husain</a><time datetime="2031-05-06">6 May 2031</time></aside>
   <div class="prose"><section class="abstract"><h2 id="abstract">Abstract</h2><p>A wadingbird was seen.</p></section>
-  <div class="tab stack"><p>Text.</p></div></div>
+  <div class="tab stack"><p>Data: {data}. The plan: {data}-plan.</p></div></div>
 </article>
 </main>
 <script>(function () {{ var b = '.theme-seg button';
@@ -88,16 +88,16 @@ class Site(unittest.TestCase):
 
     # ---- helpers
 
-    def paper(self, slug="heron-count", title="Herons: a count", answer="We saw forty-one herons.", state=STATE, sheets=None, public=True, **more):
+    def paper(self, slug="heron-count", title="Herons: a count", answer="We saw forty-one herons.", state=STATE, sheets=None, public=True, named=None, **more):
+        data = more.setdefault("data", "https://example.org/herons-of-the-delta")
         for version in ("short", "full"):
             name = f"{slug}-{version}"
             folder = self.box / name
             folder.mkdir(exist_ok=True)
-            (folder / "index.html").write_text(page(name, title, answer, state))
+            (folder / "index.html").write_text(page(name, title, answer, state, named or data))
             (folder / f"{name}.pdf").write_bytes(pdf(sheets or [f"One. {state}", f"Two. {state}"]))
             (folder / "social.png").write_bytes(png())
-        return {"slug": slug, "public": public, "state": STATE, "short": f"{slug}-short", "full": f"{slug}-full",
-                "data": "https://example.org/herons-of-the-delta", **more}
+        return {"slug": slug, "public": public, "state": STATE, "short": f"{slug}-short", "full": f"{slug}-full", **more}
 
     def run_tool(self, *command):
         return subprocess.run([sys.executable, *command], cwd=self.site, capture_output=True, text=True, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
@@ -155,6 +155,7 @@ class Site(unittest.TestCase):
                           (lambda: self.paper(sheets=[f"One. {STATE}", "Two, and nothing about its state"]), "not every page"),
                           (lambda: self.paper(answer="It costs {{price}}."), "gap"),
                           (lambda: self.paper(data="http://example.org"), "https"),
+                          (lambda: self.paper(named="https://example.org/elsewhere"), "does not name the address"),
                           (lambda: {**self.paper(), "short": "../secret-NOT-PUBLIC/x"}, "not public")):
             run = self.build([make()])
             self.assertIn(why, run.stderr)
@@ -170,7 +171,8 @@ class Site(unittest.TestCase):
         base = "https://gallowforge.dev/research/heron-count/"
         for f, address in (("research/heron-count/index.html", base), ("research/heron-count/full/index.html", base + "full/")):
             for part in (f'<link rel="canonical" href="{address}">', f'<meta property="og:image" content="{address}social.png">', f"<b>{STATE}</b>",
-                         '<meta name="description" content="We saw forty-one herons.">', "@misc{husain2031herons,", 'data-cite="bibtex"', 'href="/#open"', 'class="tab p-stack"'):
+                         '<meta name="description" content="We saw forty-one herons.">', "@misc{husain2031herons,", 'data-cite="bibtex"', 'href="/#open"',
+                         '<p>Data: <a href="https://example.org/herons-of-the-delta">https://example.org/herons-of-the-delta</a>. The plan: https://example.org/herons-of-the-delta-plan.</p>', 'class="tab p-stack"'):
                 self.assertIn(part, tree[f])
             for part in ("noindex", "base64", "Series", ">Print version<", "{{ "):
                 self.assertNotIn(part, tree[f])

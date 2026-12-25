@@ -235,6 +235,17 @@ def ld(data):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
 
 
+def linked(main, address):
+    """The address of the data as a link where the text only names it: the paper was built before that address opened."""
+    top, text = main.split('<div class="prose">', 1)
+    shown = re.compile(re.escape(esc(address)) + r"(?![\w/-])")
+    parts = re.split(r"(<a\b.*?</a>|<[^>]*>)", text, flags=re.S)       # the words of the text are the even ones
+    if not any(shown.search(part) for part in parts[::2]) and f'href="{attr(address)}"' not in text:
+        raise Stop("the text of the paper does not name the address of the data and code that the list gives")
+    parts[::2] = [shown.sub(lambda m: f'<a href="{attr(address)}">{m[0]}</a>', part) for part in parts[::2]]
+    return top + '<div class="prose">' + "".join(parts)
+
+
 def paper_main(p, key, built):
     """The text of one version, with the head, the links and the citation that the site adds."""
     main = built.main
@@ -271,6 +282,7 @@ def paper_main(p, key, built):
   </div>
 </section>
 </main>""", main, count=1)
+    main = linked(main, p["data"])
     if (a, b, c, d) != (1, 1, 1, 1):
         raise Stop("the page of the paper has changed: its head, its PDF link, its author or its end was not found")
     return main
