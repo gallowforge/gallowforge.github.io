@@ -18,6 +18,7 @@ on:
       - "data/**"
       - "tools/**"
       - "writing/**"
+      - "research/**"
       - "index.html"
 
 permissions:

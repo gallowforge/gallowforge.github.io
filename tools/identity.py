@@ -186,6 +186,10 @@ def json_ld(ident, live, modified):
     for a in articles():
         graph.append({'@type': 'TechArticle', '@id': a['url'] + '#article', 'url': a['url'], 'headline': a['title'],
                       'description': a['description'], 'author': {'@id': ME}, 'inLanguage': 'en'})
+    for r in papers():
+        graph.append({'@type': 'ScholarlyArticle', '@id': r['url'] + '#paper', 'url': r['url'], 'headline': r['title'],
+                      'description': r['answer'], 'datePublished': r['date'], 'creativeWorkStatus': r['state'],
+                      'author': {'@id': ME}, 'inLanguage': 'en'})
     body = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, separators=(',', ':'))
     return '<script type="application/ld+json">' + body.replace('</', '<\\/') + '</script>'
 
@@ -193,6 +197,16 @@ def json_ld(ident, live, modified):
 def articles():
     text = read('writing/articles.json')
     return json.loads(text) if text else []
+
+
+def papers():
+    """The public papers, written by tools/build_research.py. Without one there is no such file."""
+    text = read('research/papers.json')
+    return json.loads(text) if text else []
+
+
+def pages_of(papers):
+    return [SITE + '/research/'] * bool(papers) + [p[v]['url'] for p in papers for v in ('short', 'full')]
 
 
 def tool_line(ident, live, t, full=False):
@@ -241,6 +255,11 @@ def llms(ident, live, full=False):
     if arts:
         out += ['', '## Writing', '']
         out += [f"- [{a['title']}]({a['url']}): {a['description']}" for a in arts]
+    research = papers()
+    if research:
+        out += ['', '## Research', '']
+        out += [f"- [{r['title']}]({r['url']}): {r['answer']} {r['state']}. Full version: {r['full']['url']}. "
+                f"Data and code: {r['data']}." + (f" Abstract: {r['abstract']}" if full else '') for r in research]
     if full:
         out += ['', '## In numbers', ''] + ['- ' + line for line in ident['numbers']]
         tags = sum((live.get('tools', {}).get(t['slug']) or {}).get('tags', 0) for t in ident['tools'])
@@ -274,8 +293,9 @@ def live_elements(page, values):
 def sitemap(changed, today):
     old = read('sitemap.xml', '')
     known = dict(re.findall(r'<loc>([^<]+)</loc>(?:<lastmod>([^<]+)</lastmod>)?', old))
-    urls = [SITE + '/'] + [SITE + '/writing/'] * bool(articles()) + [a['url'] for a in articles()]
-    urls += [u for u in known if u not in urls]
+    urls = [SITE + '/'] + [SITE + '/writing/'] * bool(articles()) + [a['url'] for a in articles()] + pages_of(papers())
+    # An address stays once it is known, but a paper that is no longer public leaves.
+    urls += [u for u in known if u not in urls and not u.startswith(SITE + '/research/')]
     rows = []
     for u in urls:
         stamp = today if (u in changed or u not in known) else known.get(u)
@@ -321,6 +341,7 @@ def main(argv):
     new = [a['url'] for a in articles() if a['url'] not in known]
     if new and SITE + '/writing/' not in changed:
         changed += [SITE + '/writing/'] + new
+    changed += [u for u in pages_of(papers()) if u not in known]
     write('sitemap.xml', sitemap(changed, today))
     write('data/live.json', json.dumps(live, indent=2, sort_keys=True) + '\n')
     print('changed:' if changed else 'nothing changed')
