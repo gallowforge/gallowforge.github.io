@@ -1,5 +1,23 @@
 [
   {
+    "slug": "the-waiting-room",
+    "title": "The waiting room",
+    "answer": "Of 1,096 pull requests by newcomers whose checks were held for a maintainer, 38% had them started within 30 days, half of those within 23 hours. 32% stayed open and unstarted for all 30 days, and 30% were closed or merged first.",
+    "abstract": "When a newcomer opens a pull request on GitHub, its automatic checks may be held until a maintainer starts them. The gate stops strangers from running code on other people’s machines. We drew 800 of 46,520 public repositories by lot and took at most ten pull requests by newcomers from each; 1,096, in 274 repositories, were held. Of these, within 30 days 38% had their checks started, the middle case after 23 hours; 32% stayed open and unstarted for all 30 days; 30% were closed or merged first. Checks take 6.5 minutes in the middle case (4.5 to 8.7). Of those still held after a week, 16% were started later. After a start, 81% of the newer pushes were held again. A small script lists the open pull requests that wait now. We saw records, not reasons: a held check may have been left on purpose. The numbers are for newcomers in public repositories with 500 stars or more, in one month of 2026.",
+    "state": "Preprint, not peer reviewed",
+    "author": "Ali Husain",
+    "date": "2026-12-25",
+    "date_long": "25 December 2026",
+    "url": "https://gallowforge.dev/research/the-waiting-room/",
+    "data": "https://github.com/gallowforge/the-waiting-room",
+    "short": {
+      "title": "The waiting room",
+      "url": "https://gallowforge.dev/research/the-waiting-room/",
+      "pdf": "https://gallowforge.dev/research/the-waiting-room/the-waiting-room.pdf",
+      "pages": 4
+    }
+  },
+  {
     "slug": "the-day-the-tests-expire",
     "title": "The day the tests expire",
     "answer": "Of the test certificates still in place 90 days before their last day, hardly any were dealt with in time (11 of 257 cases).",
