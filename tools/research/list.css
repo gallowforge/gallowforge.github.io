@@ -1,0 +1,34 @@
+/* The list of papers at /research/. Everything else on that page is in assets/style.css. */
+.studies { border-top: 1px solid var(--line-2); }
+.study { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px clamp(40px, 7vw, 112px); align-items: start; padding: clamp(32px, 4vw, 56px) 0; border-bottom: 1px solid var(--line); }
+.study h2 { margin-top: 16px; font-size: clamp(27px, 2.9vw, 40px); line-height: 1.08; letter-spacing: -.036em; }
+.study h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: var(--line-3); }
+.study-answer { margin-top: 20px; max-width: 34em; color: var(--ink); font-size: clamp(17px, 1.4vw, 19.5px); line-height: 1.5; text-wrap: pretty; }
+.study-ways { margin-top: 30px; max-width: 34rem; border-top: 1px dashed var(--line-2); }
+.study-ways > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); align-items: baseline; gap: 0 20px; border-bottom: 1px solid var(--line); }
+.study-ways dt { font-size: 15px; color: var(--muted); }
+.study-ways dd { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.study-ways a { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; color: var(--ink); font-size: 15px; font-weight: 520; overflow-wrap: anywhere; }
+.study-ways a .i { color: var(--muted); }
+.study-ways a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--line-3); }
+.study-fig { max-width: 440px; width: 100%; justify-self: end; }
+.study-fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+.study-fig figcaption { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+@media (max-width: 960px) {
+  .study { grid-template-columns: minmax(0, 1fr); }
+  .study-fig { justify-self: start; }
+}
+@media (max-width: 640px) {
+  .study-ways > div { grid-template-columns: minmax(0, 1fr); padding: 12px 0 2px; }
+  .study-ways a { min-height: 44px; }
+}
+@media print {
+  .skip, .sect--page .post-nav { display: none; }
+  .sect--page { padding: 0; }
+  .sect--page .sect-head { margin-bottom: 8mm; }
+  .study { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 8mm; padding: 7mm 0; break-inside: avoid; }
+  .study h2 { font-size: 17pt; }
+  .study-answer { font-size: 11.5pt; }
+  .study-ways > div { grid-template-columns: 7rem minmax(0, 1fr); padding: 0; }
+  .study-ways a { min-height: 34px; font-size: 13px; }
+}
