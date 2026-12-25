@@ -1,0 +1,41 @@
+/* The list of papers at /research/. Everything else on that page is in assets/style.css. */
+.studies { border-top: 1px solid var(--line-2); }
+.study { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px clamp(40px, 7vw, 112px); align-items: start; padding: clamp(32px, 4vw, 56px) 0; border-bottom: 1px solid var(--line); }
+.study h2 { margin-top: 16px; font-size: clamp(27px, 2.9vw, 40px); line-height: 1.08; letter-spacing: -.036em; }
+.study h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: var(--line-3); }
+.study-answer { margin-top: 20px; max-width: 34em; color: var(--ink); font-size: clamp(17px, 1.4vw, 19.5px); line-height: 1.5; text-wrap: pretty; }
+.study-ways { margin-top: 30px; max-width: 34rem; border-top: 1px dashed var(--line-2); }
+.study-ways > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); align-items: baseline; gap: 0 20px; border-bottom: 1px solid var(--line); }
+.study-ways dt { font-size: 15px; color: var(--muted); }
+.study-ways dd { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.study-ways a { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; color: var(--ink); font-size: 15px; font-weight: 520; overflow-wrap: anywhere; }
+.study-ways a .i { color: var(--muted); }
+.study-ways a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--line-3); }
+.study-fig { max-width: 440px; width: 100%; justify-self: end; }
+.study-fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+.study-fig figcaption { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+@media (max-width: 960px) {
+  .study { grid-template-columns: minmax(0, 1fr); }
+  .study-fig { justify-self: start; }
+}
+@media (max-width: 640px) {
+  .study-ways > div { grid-template-columns: minmax(0, 1fr); padding: 12px 0 2px; }
+  .study-ways a { min-height: 44px; }
+}
+@media print {
+  .skip, .sect--page .post-nav { display: none; }
+  .sect--page { padding: 0; }
+  .sect--page .sect-head { margin-bottom: 8mm; }
+  .study { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 8mm; padding: 7mm 0; break-inside: avoid; }
+  .study h2 { font-size: 17pt; }
+  .study-answer { font-size: 11.5pt; }
+  .study-ways > div { grid-template-columns: 7rem minmax(0, 1fr); padding: 0; }
+  .study-ways a { min-height: 34px; font-size: 13px; }
+}
+
+/* the colours of the figures, from the papers */
+:root {--k-surface:#07090c;--k-ink:#f3f5f8;--k-body:#b3bcc9;--k-muted:#8d96a4;--k-line:#1d222b;--k-line2:#4a5361;--k-wash:#181e29;--k-s1:#7ea2ff;--k-s2:#d9662a;--k-s3:#8ff0d6;--k-s4:#ffffff;--k-q0:#10162a;--k-q1:#182548;--k-q2:#23387a;--k-q3:#3c5cc0;--k-q4:#7ea2ff;--k-q5:#c3d3ff;--k-q0t:#f3f5f8;--k-q1t:#f3f5f8;--k-q2t:#f3f5f8;--k-q3t:#ffffff;--k-q4t:#07090c;--k-q5t:#07090c;--k-quiet:#2b333f;--k-strong:#7ea2ff;--k-alert:#d9662a;--k-dead:#ffffff;--k-odd:#8ff0d6;--k-sign:#07090c;--k-trace:#626c7a;--k-awash:#26140b;--k-after:#4a260f;}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {--k-surface:#f6f7f9;--k-ink:#0b0e13;--k-body:#36404d;--k-muted:#5a6370;--k-line:#dadfe6;--k-line2:#a9b1bc;--k-wash:#e9edf3;--k-s1:#1b3d9e;--k-s2:#b8480b;--k-s3:#1f9f8a;--k-s4:#0b0e13;--k-q0:#eef2fb;--k-q1:#d5dff6;--k-q2:#b0c2ee;--k-q3:#7f9ae0;--k-q4:#3f5fc0;--k-q5:#1b3d9e;--k-q0t:#0b0e13;--k-q1t:#0b0e13;--k-q2t:#0b0e13;--k-q3t:#0b0e13;--k-q4t:#ffffff;--k-q5t:#ffffff;--k-quiet:#d3dae5;--k-strong:#1b3d9e;--k-alert:#b8480b;--k-dead:#0b0e13;--k-odd:#1f9f8a;--k-sign:#ffffff;--k-trace:#7d8794;--k-awash:#fcefe7;--k-after:#f6d5c3;} }
+:root[data-theme="light"] {--k-surface:#f6f7f9;--k-ink:#0b0e13;--k-body:#36404d;--k-muted:#5a6370;--k-line:#dadfe6;--k-line2:#a9b1bc;--k-wash:#e9edf3;--k-s1:#1b3d9e;--k-s2:#b8480b;--k-s3:#1f9f8a;--k-s4:#0b0e13;--k-q0:#eef2fb;--k-q1:#d5dff6;--k-q2:#b0c2ee;--k-q3:#7f9ae0;--k-q4:#3f5fc0;--k-q5:#1b3d9e;--k-q0t:#0b0e13;--k-q1t:#0b0e13;--k-q2t:#0b0e13;--k-q3t:#0b0e13;--k-q4t:#ffffff;--k-q5t:#ffffff;--k-quiet:#d3dae5;--k-strong:#1b3d9e;--k-alert:#b8480b;--k-dead:#0b0e13;--k-odd:#1f9f8a;--k-sign:#ffffff;--k-trace:#7d8794;--k-awash:#fcefe7;--k-after:#f6d5c3;}
+/* on paper the page is light, also when the screen is dark */
+@media print { :root, :root[data-theme], :root:not([data-theme="dark"]) { color-scheme: light; --bg: #f6f7f9; --bg-1: #eef1f5; --bg-2: #e7ebf1; --ink: #0b0e13; --body: #36404d; --muted: #5a6370; --faint: #666f7c; --h-2: #737d8b; --line: rgba(16, 24, 40, .11); --line-2: rgba(16, 24, 40, .2); --line-3: rgba(16, 24, 40, .34); --tint: rgba(16, 24, 40, .05); --ok: #0f783a; --glow: 15, 120, 58; --cool: 60, 90, 200; --bar: rgba(246, 247, 249, .84); --focus: #0b0e13; --on-ink: #ffffff; --ink-hover: #262d39; --plate: linear-gradient(150deg, #ffffff, #eef1f6 70%); --plate-edge: rgba(16, 24, 40, .16); --plate-shadow: 0 2cqw 4cqw -1.6cqw rgba(16, 24, 40, .28); --draw: rgba(20, 28, 42, .66); --draw-soft: rgba(20, 28, 42, .3); --draw-grid: rgba(20, 28, 42, .14); --cell: rgba(20, 28, 42, .035); --panel: linear-gradient(180deg, #ffffff, #fbfcfd); --panel-edge: rgba(16, 24, 40, .12); --panel-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 18px 40px -24px rgba(16, 24, 40, .22); --shot-edge: rgba(16, 24, 40, .14); --shot-shadow: 0 22px 44px -18px rgba(16, 24, 40, .38); --rep: 214, 128, 16; --eth: 22, 160, 104; --rep-ink: #a35c00; --eth-ink: #0d7a4f; --glow-a: .13; --k-surface:#f6f7f9;--k-ink:#0b0e13;--k-body:#36404d;--k-muted:#5a6370;--k-line:#dadfe6;--k-line2:#a9b1bc;--k-wash:#e9edf3;--k-s1:#1b3d9e;--k-s2:#b8480b;--k-s3:#1f9f8a;--k-s4:#0b0e13;--k-q0:#eef2fb;--k-q1:#d5dff6;--k-q2:#b0c2ee;--k-q3:#7f9ae0;--k-q4:#3f5fc0;--k-q5:#1b3d9e;--k-q0t:#0b0e13;--k-q1t:#0b0e13;--k-q2t:#0b0e13;--k-q3t:#0b0e13;--k-q4t:#ffffff;--k-q5t:#ffffff;--k-quiet:#d3dae5;--k-strong:#1b3d9e;--k-alert:#b8480b;--k-dead:#0b0e13;--k-odd:#1f9f8a;--k-sign:#ffffff;--k-trace:#7d8794;--k-awash:#fcefe7;--k-after:#f6d5c3; --bg: #fff; --k-surface: #fff; } }

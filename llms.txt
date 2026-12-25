@@ -43,6 +43,10 @@ All MIT licensed, each with its tests, documentation and releases.
 - [An agent's notes go stale. Make every fact prove itself.](https://gallowforge.dev/writing/memory-that-proves-itself/): A coding agent's notes outlive the project they describe. Holdfast stores each fact with a check and proves it again before the agent relies on it.
 - [Pick the cheapest model that passes, and keep the evidence](https://gallowforge.dev/writing/the-cheapest-model-that-passes/): Measure candidate models on your own examples, take the cheapest one that clears your bar, and keep the proof: checks, a sandbox, blind ratings.
 
+## Research
+
+- [Notes that rot: how statements in the notes for coding agents go stale, and which rule catches them](https://gallowforge.dev/research/notes-that-rot/): Of 100 file paths that were true when written into the notes for coding agents, about 1 is stale a year later (made false by a later commit and still there), against 9 of 100 stated versions. Preprint, not peer reviewed. Full version: https://gallowforge.dev/research/notes-that-rot/full/. Data and code: https://github.com/gallowforge/notes-that-rot.
+
 ## Pages
 
 - [Portfolio](https://gallowforge.dev/): the apps, the open-source tools and the figures behind them.
