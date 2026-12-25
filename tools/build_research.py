@@ -118,7 +118,8 @@ class Built:
         says = plain(one(r'<div class="status">(.*?)</div>', page, where + "the line that says its state")).strip()
         if says != state:
             raise Stop(f"the page {folder.name} says {says!r}, and the list says {state!r}: build the paper again, or correct the list")
-        if re.search(r"to be filled in|\bTODO\b|\{\{|\}\}", self.lede + plain(self.main)):
+        words = re.sub(r"<script\b.*?</script>", " ", self.main, flags=re.S)     # the data of a figure may well hold two braces
+        if re.search(r"to be filled in|\bTODO\b|\{\{|\}\}", self.lede + plain(words)):
             raise Stop(f"the page {folder.name} still has a gap that was to be filled in")
 
         self.pdf = folder / one(r'href="([^"/]+\.pdf)"', page, where + "the link to its PDF")
