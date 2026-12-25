@@ -113,7 +113,9 @@ class Built:
         self.abstract = re.sub(r"\s+", " ", plain(re.sub(r"</p>", " ", one(r'<h2 id="abstract">.*?</h2>(.*?)</section>', page, where + "the abstract")))).strip()
         self.main = one(r'(<main id="main">.*?</main>)', page, where + "the text")
         self.css = re.sub(r"@font-face\{.*?\}", "", one(r"<style>(.*?)</style>", page, where + "the styles")).strip()
-        self.js = one(r"<script>((?:(?!</?script).)*)</script>\s*</body>", page, where + "the script").strip()
+        # the script of the paper kit, and after it any that the paper has of its own, for a figure one can handle
+        last = one(r"((?:<script>(?:(?!</?script).)*</script>\s*)+)</body>", page, where + "the script")
+        self.js = "\n".join(s.strip() for s in re.findall(r"<script>(.*?)</script>", last, re.S))
 
         says = plain(one(r'<div class="status">(.*?)</div>', page, where + "the line that says its state")).strip()
         if says != state:

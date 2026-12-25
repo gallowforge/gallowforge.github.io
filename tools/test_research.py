@@ -230,6 +230,18 @@ class Site(unittest.TestCase):
         self.assertIn("articles, 0 files written", self.run_tool("tools/build_writing.py").stdout)
         self.assertEqual(self.tree(), done)
 
+    def test_a_figure_one_can_handle_keeps_its_data_and_its_script(self):
+        entry = self.paper()
+        for f in self.box.glob("heron-count-*/index.html"):
+            text = f.read_text().replace("</article>", '<script type="application/json">{"a":{"b":{}}}</script></article>')
+            f.write_text(text.replace("</script>\n</body>", "</script>\n<script>\n(function(){ var slider = 7; })();\n</script></body>"))
+        self.build([entry])
+        self.assertIn('{"a":{"b":{}}}', (self.site / "research/heron-count/index.html").read_text())
+        script = (self.site / "research/heron-count/paper.js").read_text()
+        self.assertIn("var tip = 1;", script)
+        self.assertIn("var slider = 7;", script)
+        self.assertNotIn("theme-seg", script)
+
     def test_the_pages_follow_the_header_of_the_home_page(self):
         self.build([self.paper()])
         home = self.site / "index.html"
