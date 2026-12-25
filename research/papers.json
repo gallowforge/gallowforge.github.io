@@ -1,5 +1,23 @@
 [
   {
+    "slug": "half-an-installer",
+    "title": "Half an Installer",
+    "answer": "If the download stops early, 298 of 494 scripts that popular READMEs hand to a shell can be left unfinished with no error; by a narrow rule, 182.",
+    "abstract": "Many projects are installed with one line, curl … | sh. The shell runs the script while it arrives, so a download that stops early leaves a part that has run. That is long known; we found no count of what such parts do. We took the scripts that the READMEs of the 10,000 most starred GitHub repositories hand to sh or bash from a fixed address, except 22 addresses of well-known installers that we had read before the plan: 494 distinct scripts. From the text of each we computed, for a cut after every byte, what the shell has run and whether it reports an error. None was run. 298 of 494 scripts can stop unfinished while the shell reports no error. By a narrow rule, added after the results, which asks for one lasting thing in place and another missing, it is 182. Two lines help: with a brace before and after the same scripts, 0 of 494 can stop unfinished. The computation reads what a script may do, not what it did on a machine, and it says nothing about how often downloads break.",
+    "state": "Preprint, not peer reviewed",
+    "author": "Ali Husain",
+    "date": "2026-12-25",
+    "date_long": "25 December 2026",
+    "url": "https://gallowforge.dev/research/half-an-installer/",
+    "data": "https://github.com/gallowforge/half-an-installer",
+    "short": {
+      "title": "Half an Installer",
+      "url": "https://gallowforge.dev/research/half-an-installer/",
+      "pdf": "https://gallowforge.dev/research/half-an-installer/half-an-installer.pdf",
+      "pages": 5
+    }
+  },
+  {
     "slug": "the-waiting-room",
     "title": "The waiting room",
     "answer": "Of 1,096 pull requests by newcomers whose checks were held for a maintainer, 38% had them started within 30 days, half of those within 23 hours. 32% stayed open and unstarted for all 30 days, and 30% were closed or merged first.",
