@@ -1,5 +1,23 @@
 [
   {
+    "slug": "the-day-the-tests-expire",
+    "title": "The day the tests expire",
+    "answer": "Of the test certificates still in place 90 days before their last day, hardly any were dealt with in time (11 of 257 cases).",
+    "abstract": "Test suites carry certificates, and each has its last day written inside. Do projects replace them before that day, or only after? A program read the history of 322 much-starred projects on GitHub and found 378 last days of test certificates that have passed. 101 of them had no certificate left 90 days before. Of the 257 that still had theirs, hardly any (11) were dealt with in time: 75 were in the 30 days after the day, 47 later, and at 124 the old certificate is still there. Replacements went from 3% of those still open in the 30 days before to 28% in the 30 days after, 25 more per 100 (18 to 33), and at two false dates there is no such step. In 2027 and 2028 another 51 last days come; we forecast that 17 (9 to 26) will be dealt with only after the day. What to do: let a check fail 180 days early. Its price is a red build while nothing is broken yet. We ran no test: a certificate that has run out may do no harm. Those made at run time, in key stores or in source code are not seen, so careful projects are partly missing.",
+    "state": "Preprint, not peer reviewed",
+    "author": "Ali Husain",
+    "date": "2026-12-25",
+    "date_long": "25 December 2026",
+    "url": "https://gallowforge.dev/research/the-day-the-tests-expire/",
+    "data": "https://github.com/gallowforge/the-day-the-tests-expire",
+    "short": {
+      "title": "The day the tests expire",
+      "url": "https://gallowforge.dev/research/the-day-the-tests-expire/",
+      "pdf": "https://gallowforge.dev/research/the-day-the-tests-expire/the-day-the-tests-expire.pdf",
+      "pages": 5
+    }
+  },
+  {
     "slug": "where-a-path-leads",
     "title": "Is this file in that folder? The advice, tested",
     "answer": "Of the five functions that CWE, the public list of software weaknesses, advises for the check whether a file is inside a folder, three never called an outside file inside on Linux, and two did.",
