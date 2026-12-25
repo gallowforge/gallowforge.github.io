@@ -249,7 +249,7 @@ def ld(data):
 def linked(main, address):
     """The address of the data as a link where the text only names it: the paper was built before that address opened."""
     top, text = main.split('<div class="prose">', 1)
-    shown = re.compile(re.escape(esc(address)) + r"(?![\w/-])")
+    shown = re.compile(r"(?<![\w./-])(?:https://)?" + re.escape(esc(address.removeprefix("https://"))) + r"(?![\w/-])")   # with or without https://
     parts = re.split(r"(<a\b.*?</a>|<[^>]*>)", text, flags=re.S)       # the words of the text are the even ones
     if not any(shown.search(part) for part in parts[::2]) and f'href="{attr(address)}"' not in text:
         raise Stop("the text of the paper does not name the address of the data and code that the list gives")
