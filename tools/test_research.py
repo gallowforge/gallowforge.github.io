@@ -201,6 +201,13 @@ class Site(unittest.TestCase):
         self.assertNotIn("Full version", tree["llms.txt"])
         self.assertNotIn("heron-count/full", tree["sitemap.xml"])
 
+    def test_the_list_may_choose_a_sentence_of_the_paper_and_no_other(self):
+        self.build([self.paper() | {"answer": "A second sentence."}])
+        self.assertIn('<p class="study-answer">A second sentence.</p>', (self.site / "research/index.html").read_text())
+        run = self.build([self.paper() | {"answer": "Herons are the best birds."}])
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn("not a sentence of the paper", run.stdout + run.stderr)
+
     def test_every_link_inside_the_pages_leads_somewhere(self):
         self.build([self.paper(), {k: v for k, v in self.paper("ink", "Ink: a study", "Ink dries.").items() if k != "full"}])
         for f in [p for p in self.tree() if p.startswith("research/") and p.endswith(".html")] + ["index.html"]:

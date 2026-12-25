@@ -159,13 +159,16 @@ def entry(paper, folder, site):
     if not paper.get("state", "").strip():
         raise Stop("a paper must say its state")
     built = {key: Built((folder / paper[key]).resolve(), paper["state"]) for key, _, _ in versions(paper)}
+    said = paper.get("answer")          # the sentence for the lists, where the first one of the paper is not the answer
+    if said and said not in built["short"].lede:
+        raise Stop(f"the answer that the list gives for {paper['slug']} is not a sentence of the paper")
     short, full = built["short"], built.get("full", built["short"])
     if short.css != full.css or short.js != full.js:
         raise Stop("the two versions come from different builds of the page: build both again")
     apart(built)
     url = f"{site.url}/research/{paper['slug']}/"
     return {
-        "slug": paper["slug"], "title": full.title, "answer": short.answer, "abstract": full.abstract, "state": paper["state"],
+        "slug": paper["slug"], "title": full.title, "answer": said or short.answer, "abstract": full.abstract, "state": paper["state"],
         "author": site.author, "date": max(short.date, full.date), "date_long": max(short, full, key=lambda b: b.date).date_long,
         "url": url, "data": paper["data"],
         **{key: {"title": built[key].title, "url": url + at, "pdf": url + at + built[key].pdf.name, "pages": built[key].pages}
