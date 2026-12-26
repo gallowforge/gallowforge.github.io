@@ -226,6 +226,50 @@ class Site(unittest.TestCase):
                 if anchor:
                     self.assertIn(f'id="{anchor}"', target.read_text(), f"{f}: {link}")
 
+    def chart(self, state="Reference chart, not peer reviewed", small='<svg viewBox="0 0 343 9" class="n"><path d="M0 0h2"/></svg>', sheets=1, **more):
+        folder = self.box / "tide-table"
+        folder.mkdir(exist_ok=True)
+        text = page("tide-table", "How high is the water?", "It was high at nine places.", state, "https://example.org/tides")
+        body = ('<main id="main"><header class="wrap post-head"><p class="sect-no">Reference chart</p><h1>How high is the water?</h1><p class="sub">Nine places</p></header>'
+                '<section class="wrap"><details id="north"><summary>North</summary></details></section><section class="wrap notes"><p>Again: https://example.org/tides</p></section></main>')
+        text = re.sub(r"<main.*</main>", body, text, flags=re.S).replace("<body>", '<body><a href="tide-table.pdf">PDF</a><time datetime="2031-05-07">7 May 2031</time>')
+        text = re.sub(r"  // A small label.*?\n.*?}\)", "})", text)
+        (folder / "index.html").write_text(text)
+        (folder / "tide-table.pdf").write_bytes(pdf([f"One. {state}"] * sheets))
+        (folder / "social.png").write_bytes(png())
+        (folder / "list.svg").write_text(small)
+        return {"slug": "tide-table", "kind": "chart", "public": True, "state": state, "short": "tide-table", "data": "https://example.org/tides", **more}
+
+    def test_a_chart_is_not_called_a_paper(self):
+        entries = [self.chart(), self.paper()]
+        run = self.build(entries)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.facts()
+        there = self.tree()
+        tree = {f: data.decode("utf-8", "ignore") for f, data in there.items()}
+        mine = tree["research/tide-table/index.html"]
+        for part in ('<a href="https://example.org/tides">https://example.org/tides</a>', "Cite this chart", "PDF, one page", '<details id="north">', '"TechArticle"', "<b>Reference chart, not peer reviewed</b>", '<p class="sub">Nine places</p>'):
+            self.assertIn(part, mine)
+        for part in ("ScholarlyArticle", "citation_title", "Cite this paper", "theme-seg'"):
+            self.assertNotIn(part, mine)
+        self.assertNotIn("theme-seg", tree["research/tide-table/paper.js"])
+        self.assertIn("<dt>The chart</dt>", tree["research/index.html"])
+        self.assertIn(">PDF, one page <", tree["research/index.html"])
+        self.assertIn('<path d="M0 0h2"/>', tree["research/index.html"])
+        self.assertIn("Cite this paper", tree["research/heron-count/index.html"])
+        self.assertNotIn("papers <", re.search(r"<!-- research:start.*?<!-- research:end -->", tree["index.html"], re.S)[0])
+        self.assertIn("<loc>https://gallowforge.dev/research/tide-table/</loc>", tree["sitemap.xml"])
+        self.assertIn("nothing to change", self.build(entries).stdout)
+        self.assertIn("nothing to change", self.run_tool("tools/build_research.py", "--frame").stdout)
+        self.assertEqual(self.tree(), there)
+
+    def test_a_chart_that_is_not_ready_does_not_go_out(self):
+        for make, why in ((lambda: self.chart(public=True, small="<svg><script>1</script></svg>"), "one plain drawing"), (lambda: self.chart(sheets=2), "longer than one page"),
+                          (lambda: self.chart(kind="poster"), "the one other kind"), (lambda: self.chart(full="tide-table"), "one version")):
+            run = self.build([make()])
+            self.assertIn(why, run.stderr)
+            self.assertEqual(self.tree(), self.before)
+
     def test_a_second_run_changes_nothing(self):
         papers = [self.paper(), self.paper("ink", "Ink: a study", "Ink dries.")]
         self.build(papers)

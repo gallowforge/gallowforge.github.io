@@ -17,6 +17,9 @@ does not say so is never mentioned, in no file and in no message of this script:
 
 A paper with one version only leaves "full" out. Then nothing speaks of a short or a full version.
 
+An entry with "kind": "chart" is a reference chart: a page of its own form, without an abstract, sections
+or numbered figures. Its folder also holds list.svg, the small drawing for the list of research.
+
 A built folder holds index.html (one self-contained page), a PDF and social.png. The title, the date,
 the answer, the abstract and the figure are read from that page, so no number is typed here.
 
@@ -64,11 +67,16 @@ BLOCK = re.compile(r"\n *<!-- research:start.*?<!-- research:end -->", re.S)
 DOWN = '<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg>'
 VERSIONS = (("short", "Short version", ""), ("full", "Full version", "full/"))
 ALONE = (("short", "The paper", ""),)
+CHART = (("short", "The chart", ""),)
 
 
 def versions(p):
     """The versions of a paper: of an entry of the list, or of what the site says about it."""
-    return VERSIONS if "full" in p else ALONE
+    return VERSIONS if "full" in p else CHART if is_chart(p) else ALONE
+
+
+def is_chart(p):
+    return p.get("kind") == "chart"
 
 # The parts of a paper's page that were drawn after this site and share its class names on purpose.
 SHARED = set("""brand brand-name brand-role btn fig foot foot-in i is-on js mark n post-grid post-head post-lede post-side prose sect-no skip
@@ -97,7 +105,7 @@ def tool(*command):
 class Built:
     """One version of a paper, read from the folder that its own build wrote."""
 
-    def __init__(self, folder, state):
+    def __init__(self, folder, state, chart=False):
         if "not-public" in str(folder).lower():
             raise Stop("this folder says of itself that it is not public")
         page = (folder / "index.html").read_text(encoding="utf-8")
@@ -110,7 +118,7 @@ class Built:
         self.answer = re.split(r"(?<=[.!?])\s+(?=[A-Z])", self.lede)[0]
         if len(self.answer) > 220 and ": " in self.answer:     # too long for a line in a list: without the details after the colon
             self.answer = self.answer.rpartition(": ")[0] + "."
-        self.abstract = re.sub(r"\s+", " ", plain(re.sub(r"</p>", " ", one(r'<h2 id="abstract">.*?</h2>(.*?)</section>', page, where + "the abstract")))).strip()
+        self.abstract = self.lede if chart else re.sub(r"\s+", " ", plain(re.sub(r"</p>", " ", one(r'<h2 id="abstract">.*?</h2>(.*?)</section>', page, where + "the abstract")))).strip()
         self.main = one(r'(<main id="main">.*?</main>)', page, where + "the text")
         self.css = re.sub(r"@font-face\{.*?\}", "", one(r"<style>(.*?)</style>", page, where + "the styles")).strip()
         # the script of the paper kit, and after it any that the paper has of its own, for a figure one can handle
@@ -126,6 +134,9 @@ class Built:
 
         self.pdf = folder / one(r'href="([^"/]+\.pdf)"', page, where + "the link to its PDF")
         self.card = folder / "social.png"
+        self.small = (folder / "list.svg").read_text(encoding="utf-8").strip() if chart else ""
+        if chart and not re.fullmatch(r"<svg\b(?:(?!<script|<style|</svg>|\bon\w+=).)*</svg>", self.small, re.S):
+            raise Stop(f"{folder.name}: list.svg is not one plain drawing")
         text = tool("pdftotext", "-layout", str(self.pdf), "-").rstrip("\f").split("\f")
         self.pages = int(one(r"Pages:\s+(\d+)", tool("pdfinfo", str(self.pdf)), "the number of pages"))
         if len(text) != self.pages or any(state not in re.sub(r"\s+", " ", sheet) for sheet in text):
@@ -158,7 +169,9 @@ def entry(paper, folder, site):
         raise Stop("the address of the data and code must start with https://")
     if not paper.get("state", "").strip():
         raise Stop("a paper must say its state")
-    built = {key: Built((folder / paper[key]).resolve(), paper["state"]) for key, _, _ in versions(paper)}
+    if paper.get("kind", "chart") != "chart" or is_chart(paper) and "full" in paper:
+        raise Stop("the one other kind is a chart, and a chart has one version")
+    built = {key: Built((folder / paper[key]).resolve(), paper["state"], is_chart(paper)) for key, _, _ in versions(paper)}
     said = paper.get("answer")          # the sentence for the lists, where the first one of the paper is not the answer
     if said and said not in built["short"].lede:
         raise Stop(f"the answer that the list gives for {paper['slug']} is not a sentence of the paper")
@@ -168,7 +181,7 @@ def entry(paper, folder, site):
     apart(built)
     url = f"{site.url}/research/{paper['slug']}/"
     return {
-        "slug": paper["slug"], "title": full.title, "answer": said or short.answer, "abstract": full.abstract, "state": paper["state"],
+        "slug": paper["slug"], **({"kind": "chart"} if is_chart(paper) else {}), "title": full.title, "answer": said or short.answer, "abstract": full.abstract, "state": paper["state"],
         "author": site.author, "date": max(short.date, full.date), "date_long": max(short, full, key=lambda b: b.date).date_long,
         "url": url, "data": paper["data"],
         **{key: {"title": built[key].title, "url": url + at, "pdf": url + at + built[key].pdf.name, "pages": built[key].pages}
@@ -199,6 +212,12 @@ def own_tokens(css):
     return set(re.findall(r"(--[\w-]+)\s*:", " ".join(re.findall(r":root[^{]*\{(.*?)\}", css, re.S))))
 
 
+CHART_CSS = """/* a chart: its scale stays in view under the bar of the site, the line that says the state included */
+.axis { top: var(--bar-h); }
+.r { scroll-margin-top: 48px; }
+"""
+
+
 def paper_css(built):
     """The styles the paper was built with, without its typefaces and without any colour that the site sets
     itself, then the few rules that settle the two. In print the paper's own colours stay."""
@@ -206,11 +225,13 @@ def paper_css(built):
     screen, mark, paper = built.css.partition("@media print")
     names = "|".join(sorted(map(re.escape, own_tokens(site_css)), key=len, reverse=True))
     screen = re.sub(rf"(?<![\w-])(?:{names})\s*:[^;{{}}]*(?:;[ \t]*|(?=\}}))", "", screen)
-    return screen + mark + paper + "\n\n" + (PARTS / "paper.css").read_text(encoding="utf-8")
+    return screen + mark + paper + "\n\n" + (PARTS / "paper.css").read_text(encoding="utf-8") + (CHART_CSS if built.small else "")
 
 
 def paper_js(built):
     """The script of the paper without its theme switch, since the site's own switch is on the page."""
+    if "// A small label beside a mark." not in built.js and built.small:       # a chart has nothing but the theme switch
+        return (PARTS / "cite.js").read_text(encoding="utf-8")
     at = built.js.find("// A small label beside a mark.")
     if at < 0 or "theme-seg" in built.js[at:]:
         raise Stop("the script of the paper has changed: its theme switch can no longer be told from the rest")
@@ -252,19 +273,53 @@ def ld(data):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
 
 
-def linked(main, address):
+def linked(main, address, start='<div class="prose">'):
     """The address of the data as a link where the text only names it: the paper was built before that address opened."""
-    top, text = main.split('<div class="prose">', 1)
+    top, text = main.split(start, 1)
     shown = re.compile(r"(?<![\w./-])(?:https://)?" + re.escape(esc(address.removeprefix("https://"))) + r"(?![\w/-])")   # with or without https://
     parts = re.split(r"(<a\b.*?</a>|<[^>]*>)", text, flags=re.S)       # the words of the text are the even ones
     if not any(shown.search(part) for part in parts[::2]) and f'href="{attr(address)}"' not in text:
         raise Stop("the text of the paper does not name the address of the data and code that the list gives")
     parts[::2] = [shown.sub(lambda m: f'<a href="{attr(address)}">{m[0]}</a>', part) for part in parts[::2]]
-    return top + '<div class="prose">' + "".join(parts)
+    return top + start + "".join(parts)
+
+
+def cite_block(p):
+    return f"""<section class="sect sect--alt sect--more" id="cite" aria-labelledby="cite-h">
+  <div class="wrap">
+    <h2 class="minis-h" id="cite-h">Cite this {"chart" if is_chart(p) else "paper"}</h2>
+    <pre class="term" id="bibtex" tabindex="0" role="region" aria-label="The citation as BibTeX"><code>{re.sub(r"(?<=[^/]/)(?=[^/])", "<wbr>", esc(bibtex(p)))}</code></pre>
+    <p class="post-nav cite-do"><button class="btn" type="button" data-cite="bibtex">Copy BibTeX</button><span role="status"></span></p>
+    <p class="post-nav">
+      <a class="btn" href="/research/">{ARROW_BACK} All research</a>
+      <a class="btn" href="/">The portfolio {ARROW_ON}</a>
+    </p>
+  </div>
+</section>
+</main>"""
+
+
+def chart_main(p, built):
+    """A chart keeps its own head, with the way to the list, the links and, in print, its address added to it."""
+    head = one(r'(<header class="wrap post-head">.*?</header>)', built.main, "the head of the chart")
+    new, a = re.subn(r'<p class="sect-no">.*?</p>', f'<p class="sect-no"><a href="/research/">{LABEL}</a><span>Reference chart</span></p>', head, count=1, flags=re.S)
+    new, b = re.subn(r"</h1>", f'</h1><p class="on-paper">{esc(p["author"])} · {p["date_long"]} · {esc(p["state"])}<br>{p["url"]}</p>', new, count=1)
+    new = new.replace("</header>", f"""
+    <p class="post-nav">
+      <a class="btn btn--ink" href="{built.pdf.name}">PDF, one page {DOWN}</a>
+      <a class="btn" href="{attr(p["data"])}">Data and code {ARROW_OUT}</a>
+      <a class="btn" href="#cite">Cite</a>
+    </p>
+  </header>""")
+    if (a, b, built.pages) != (1, 1, 1):
+        raise Stop("the head of the chart was not found, or its PDF is longer than one page")
+    return linked(built.main.replace(head, new).removesuffix("</main>") + cite_block(p), p["data"], "</header>")
 
 
 def paper_main(p, key, built):
     """The text of one version, with the head, the links and the citation that the site adds."""
+    if is_chart(p):
+        return chart_main(p, built)
     main = built.main
     label = next(l for k, l, _ in versions(p) if k == key)
     there = {"short": ("full/", "Full version"), "full": ("../", "Short version")}[key]
@@ -288,18 +343,7 @@ def paper_main(p, key, built):
     main, c = re.subn(re.escape(f'href="{p["url"].split("/research/")[0]}/" rel="author"'), 'href="/" rel="author"', main, count=1)
     main, d = re.subn(r"</article>\s*</main>", lambda _: f"""</article>
 
-<section class="sect sect--alt sect--more" id="cite" aria-labelledby="cite-h">
-  <div class="wrap">
-    <h2 class="minis-h" id="cite-h">Cite this paper</h2>
-    <pre class="term" id="bibtex" tabindex="0" role="region" aria-label="The citation as BibTeX"><code>{re.sub(r"(?<=[^/]/)(?=[^/])", "<wbr>", esc(bibtex(p)))}</code></pre>
-    <p class="post-nav cite-do"><button class="btn" type="button" data-cite="bibtex">Copy BibTeX</button><span role="status"></span></p>
-    <p class="post-nav">
-      <a class="btn" href="/research/">{ARROW_BACK} All research</a>
-      <a class="btn" href="/">The portfolio {ARROW_ON}</a>
-    </p>
-  </div>
-</section>
-</main>""", main, count=1)
+{cite_block(p)}""", main, count=1)
     main = linked(main, p["data"])
     if (a, b, c, d) != (1, 1, 1, 1):
         raise Stop("the page of the paper has changed: its head, its PDF link, its author or its end was not found")
@@ -310,13 +354,13 @@ def paper_page(p, key, main, site, css, js):
     """One version inside the site's own head, header and footer. Everything but `main` comes from papers.json and index.html."""
     v = p[key]
     title = v["title"] if key == "short" else p["title"]
-    data = {"@context": "https://schema.org", "@type": "ScholarlyArticle", "@id": v["url"] + "#paper", "headline": title,
+    data = {"@context": "https://schema.org", "@type": "TechArticle" if is_chart(p) else "ScholarlyArticle", "@id": v["url"] + ("#chart" if is_chart(p) else "#paper"), "headline": title,
             "description": p["answer"], "url": v["url"], "mainEntityOfPage": v["url"], "inLanguage": "en", "datePublished": p["date"],
             "creativeWorkStatus": p["state"], "author": {"@id": f"{site.url}/#ali"}, "image": v["url"] + "social.png",
             "encoding": {"@type": "MediaObject", "contentUrl": v["pdf"], "encodingFormat": "application/pdf"},
             "isBasedOn": p["data"], "isPartOf": {"@id": f"{site.url}/#site"}}
     extra = [f'<link rel="alternate" type="application/pdf" href="{v["pdf"]}" title="This version as PDF">']
-    if key == versions(p)[-1][0]:     # the version of record: what a catalogue of papers reads
+    if key == versions(p)[-1][0] and not is_chart(p):     # the version of record: what a catalogue of papers reads
         extra += [f'<meta name="citation_{k}" content="{attr(x)}">' for k, x in (
             ("title", p["title"]), ("author", p["author"]), ("publication_date", p["date"].replace("-", "/")), ("pdf_url", v["pdf"]), ("abstract_html_url", v["url"]))]
     extra += [social(site.author, "article", title, p["answer"], v["url"], v["url"] + "social.png", 1200, 630, f"{v['title']}. {p['answer']}"), ld(data)]
@@ -339,10 +383,15 @@ def small_figure(main):
             f'          <figcaption>{plain(title)}.</figcaption>\n        </figure>')
 
 
-def study(p, main):
+def chart_figure(p, svg):
+    return (f'<figure class="study-fig">\n          <div role="img" aria-label="{attr(p["answer"])}">{svg}</div>\n        </figure>')
+
+
+def study(p, figure):
     at = f"/research/{p['slug']}/"
+    long = lambda n: "one page" if n == 1 else f"{n} pages"
     way = lambda key, label, to: (f'          <div><dt>{label}</dt><dd><a href="{at}{to}" aria-label="Read the {label.lower()}">Read {ARROW_ON}</a>'
-                                  f'<a href="{at}{to}{p[key]["pdf"].rsplit("/", 1)[1]}" aria-label="The {label.lower()} as PDF, {p[key]["pages"]} pages">PDF, {p[key]["pages"]} pages {DOWN}</a></dd></div>')
+                                  f'<a href="{at}{to}{p[key]["pdf"].rsplit("/", 1)[1]}" aria-label="The {label.lower()} as PDF, {long(p[key]["pages"])}">PDF, {long(p[key]["pages"])} {DOWN}</a></dd></div>')
     ways = "\n".join(way(key, label, to) for key, label, to in versions(p))
     return f"""      <li class="study">
         <div class="study-say">
@@ -354,11 +403,11 @@ def study(p, main):
           <div><dt>Data and code</dt><dd><a href="{attr(p["data"])}">{esc(re.sub("^https://", "", p["data"]))} {ARROW_OUT}</a></dd></div>
           </dl>
         </div>
-        {small_figure(main)}
+        {figure}
       </li>"""
 
 
-def list_page(papers, mains, site, css):
+def list_page(papers, figures, site, css):
     address = f"{site.url}/research/"
     extra = social(site.author, "website", f"{LABEL} · {site.author}", INTRO, address, *writing.home_card(site))
     page = head(site, LABEL, INTRO, address, extra).replace("\n</head>", f'\n<link rel="stylesheet" href="{css}">\n</head>', 1)
@@ -373,7 +422,7 @@ def list_page(papers, mains, site, css):
       <p>{INTRO}</p>
     </header>
     <ul class="studies">
-{chr(10).join(study(p, mains[p["slug"]]) for p in papers)}
+{chr(10).join(study(p, figures[p["slug"]]) for p in papers)}
     </ul>
     <p class="post-nav">
       <a class="btn" href="/">{ARROW_BACK} The portfolio</a>
@@ -395,7 +444,7 @@ SHOWN = 3     # papers on the home page
 
 def home_block(papers):
     """The newest papers, as more rows under the articles, and the way to the others when there are others."""
-    more = "" if len(papers) == 1 else (f'\n    <p class="post-nav" data-rise>\n      <a class="btn" href="research/">All {len(papers)} papers {ARROW_ON}</a>\n    </p>')
+    more = "" if len(papers) == 1 else (f'\n    <p class="post-nav" data-rise>\n      <a class="btn" href="research/">All {"research" if any(map(is_chart, papers)) else f"{len(papers)} papers"} {ARROW_ON}</a>\n    </p>')
     rows = "\n".join(f"""      <li class="note" data-rise>
         <a class="note-a" href="research/{p["slug"]}/">
           <h3 class="note-t" aria-level="4">{esc(p["short"]["title"])}</h3>
@@ -450,6 +499,8 @@ def from_list(data, site):
         folder = RESEARCH / p["slug"]
         sheets[p["slug"]] = paper_css(built["short"])
         files[folder / "paper.css"], files[folder / "paper.js"] = sheets[p["slug"]], paper_js(built["short"])
+        if is_chart(p):
+            files[folder / "list.svg"] = built["short"].small
         for key, _, at in versions(paper):
             mains[p["slug"], key] = paper_main(p, key, built[key])
             for source, name in ((built[key].pdf, built[key].pdf.name), (built[key].card, "social.png")):
@@ -492,8 +543,9 @@ def main(argv=None):
             css, js = (stamped(at + name, text(files[folder / name])) for name in ("paper.css", "paper.js"))
             for key, _, to in versions(p):
                 files[folder / to / "index.html"] = paper_page(p, key, mains[p["slug"], key], site, css, js)
+        figure_of = lambda p: (chart_figure(p, text(files[RESEARCH / p["slug"] / "list.svg"])) if is_chart(p) else small_figure(mains[p["slug"], "short"]))
         if papers:
-            files[RESEARCH / "index.html"] = list_page(papers, {p["slug"]: mains[p["slug"], "short"] for p in papers}, site,
+            files[RESEARCH / "index.html"] = list_page(papers, {p["slug"]: figure_of(p) for p in papers}, site,
                                                        stamped("/research/research.css", text(files[RESEARCH / "research.css"])))
         for path, data in files.items():     # everything was made before the first file is written
             log(path, put(path, data))
