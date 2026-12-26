@@ -131,18 +131,19 @@ BROKEN: this was true once and is not now. Do not rely on it. If you find out wh
 <h2 id="how-it-is-proven">How it is proven</h2>
 <p><code>make verify</code> runs every step of the CI workflow's main job. CI adds the Go tests on macOS and on the oldest Go the module allows. These counts are from a fresh clone of the public repository.</p>
 <pre class="term term--wide" tabindex="0"><code><span class="p">$</span> <span class="c">go test ./... -v | grep -c '^=== RUN'</span>
-1620
+1698
 <span class="p">$</span> <span class="c">make page-test | grep -e 'Test Files' -e 'Tests'</span>
  Test Files  4 passed (4)
       Tests  37 passed (37)
 <span class="p">$</span> <span class="c">HOLDFAST_BIN=$PWD/bin/holdfast go test -count=1 -v ./e2e | grep -e '^---' -e '^ok'</span>
---- PASS: TestAPersonAtTheCommandLine (0.04s)
---- PASS: TestAnAgentOverThePipe (0.01s)
+--- PASS: TestAClientInstallsTheBundle (0.60s)
+--- PASS: TestAPersonAtTheCommandLine (0.03s)
+--- PASS: TestAnAgentOverThePipe (0.02s)
 --- PASS: TestAnAgentWithoutAHandshake (0.01s)
 --- PASS: TestFactsTravelAndProofStaysHome (0.01s)
 --- PASS: TestTheLedgerAnswersOnlyItsOwnPage (0.06s)
-ok  	github.com/gallowforge/holdfast/e2e	0.140s</code></pre>
-<p>The Go figure is 494 test functions, 582 named sub-cases, and 5 fuzz targets whose 539 seed inputs run as cases. The five scenarios at the end drive the built binary from outside. <code>TestAPersonAtTheCommandLine</code> stores a fact, changes the file under it, and fails unless the very next recall says BROKEN and <code>holdfast check</code> exits 1. <code>TestAnAgentOverThePipe</code> is a client of the suite's own. It starts <code>holdfast mcp</code>, does the handshake, requires the tool list to be exactly those four, and proposes three checks outside the policy. It fails if one of them comes back as anything but BLOCKED, or if the file the blocked command would have created exists.</p>
+ok  	github.com/gallowforge/holdfast/e2e	0.746s</code></pre>
+<p>The Go figure is 541 test functions, 613 named sub-cases, and 5 fuzz targets whose 539 seed inputs run as cases. The six scenarios at the end drive the built binary from outside. <code>TestAPersonAtTheCommandLine</code> stores a fact, changes the file under it, and fails unless the very next recall says BROKEN and <code>holdfast check</code> exits 1. <code>TestAnAgentOverThePipe</code> is a client of the suite's own. It starts <code>holdfast mcp</code>, does the handshake, requires the tool list to be exactly those four, and proposes three checks outside the policy. It fails if one of them comes back as anything but BLOCKED, or if the file the blocked command would have created exists.</p>
 <p>The protocol can be driven by hand as well. This is a whole session in bash, one request and one reply at a time, with the file changed in the middle.</p>
 <pre class="term term--wide" tabindex="0"><code><span class="p">$</span> <span class="c">mkdir atlas &amp;&amp; cd atlas</span>
 <span class="p">$</span> <span class="c">printf 'module example.com/atlas\n\ngo 1.24\n' &gt; go.mod</span>

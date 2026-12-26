@@ -28,7 +28,7 @@ All MIT licensed, each with its tests, documentation and releases.
 - [Holdfast](https://github.com/gallowforge/holdfast) (Go, version 0.2.4): A memory for coding agents in which every fact carries a check that proves it. MCP server and CLI. 1,698 automated tests, 5 fuzz targets, 10 kinds of check, 4 tools for agents over MCP. Live demo: https://gallowforge.dev/holdfast/
 - [Seaward](https://github.com/gallowforge/seaward) (Go, version 0.1.5): Which ports on a Linux server can really be reached from outside, and the firewall rule that decides each one. 1,359 automated tests, 7 fuzz targets, and 2,136 differential checks against a real Linux kernel with no disagreement. No third-party Go dependencies. Live demo: https://gallowforge.dev/seaward/
 - [Vesper](https://github.com/gallowforge/vesper) (Go, version 3.0.2): A read-only dashboard for a Linux home server: services, backups and alerts on one page that says what needs attention. 344 automated tests, 35 of them under real systemd. One static binary with the interface inside. Live demo: https://gallowforge.dev/vesper/
-- [Ballast](https://github.com/gallowforge/ballast) (TypeScript, version 1.3.1): Turns your savings into a monthly salary that lasts. Offline web app, no account, no server, exact in 40 currencies. 685 unit tests and 74 scenarios run in a real browser. Live demo: https://gallowforge.dev/ballast/
+- [Ballast](https://github.com/gallowforge/ballast) (TypeScript, version 1.3.1): Turns your savings into a monthly salary that lasts. Offline web app, no account, no server, exact in 40 currencies. 1,082 unit tests and 74 scenarios run in a real browser. Live demo: https://gallowforge.dev/ballast/
 - [Evalbench](https://github.com/gallowforge/evalbench) (Python, version 2.1.2): Names the cheapest model that is good enough for your own job: automatic checks, sandboxed code, blind judging. 570 automated tests, 7 kinds of automatic check, generated code run in a sandbox with no network. Live demo: https://gallowforge.dev/evalbench/
 - [homelab](https://github.com/gallowforge/homelab) (Bash, version 2.0.1): A home server kept as code: backups verified as they are written and restored in a weekly drill, drift checks, and one alert per problem. 1,150 automated checks on invented data, 7 backup sets each restored in the drill, 54 conditions watched.
 - [filmforge](https://github.com/gallowforge/filmforge) (Python, version 2.2.0): The technique for making painted films with AI image and video models: nine Claude Code skills, seven tested tools. 206 automated tests.
@@ -51,7 +51,7 @@ All MIT licensed, each with its tests, documentation and releases.
 ## Research
 
 - [How long will it wait?](https://gallowforge.dev/research/how-long-will-it-wait/): Of 36 HTTP clients with no timeout set, 17 were still waiting after 5.5 hours when the server said nothing. Reference chart, not peer reviewed. Data and code: https://github.com/gallowforge/how-long-will-it-wait. Abstract: Of 36 HTTP clients with no timeout set, 17 were still waiting after 5.5 hours when the server said nothing.
-- [Half an Installer](https://gallowforge.dev/research/half-an-installer/): If the download stops early, 298 of 494 scripts that popular READMEs hand to a shell can be left unfinished with no error; by a narrow rule, 182. Preprint, not peer reviewed. Data and code: https://github.com/gallowforge/half-an-installer. Abstract: Many projects are installed with one line, curl … | sh. The shell runs the script while it arrives, so a download that stops early leaves a part that has run. That is long known; we found no count of what such parts do. We took the scripts that the READMEs of the 10,000 most starred GitHub repositories hand to sh or bash from a fixed address, except 22 addresses of well-known installers that we had read before the plan: 494 distinct scripts. From the text of each we computed, for a cut after every byte, what the shell has run and whether it reports an error. None was run. 298 of 494 scripts can stop unfinished while the shell reports no error. By a narrow rule, added after the results, which asks for one lasting thing in place and another missing, it is 182. Two lines help: with a brace before and after the same scripts, 0 of 494 can stop unfinished. The computation reads what a script may do, not what it did on a machine, and it says nothing about how often downloads break.
+- [Half an Installer](https://gallowforge.dev/research/half-an-installer/): If the download stops early, 298 of 494 scripts that popular READMEs hand to a shell can be left unfinished with no error; by a narrow rule, 182. Preprint, not peer reviewed. Data and code: https://github.com/gallowforge/half-an-installer. Abstract: Many projects are installed with one line, curl … | sh. The shell runs the script while it arrives, so a download that stops early leaves a part that has run. That is long known; we found no count of what such parts do. We took the scripts that the READMEs of the 10,000 most starred GitHub repositories hand to sh or bash from a fixed address, except 22 addresses of well-known installers that we had read before the plan: 494 distinct scripts. From the text of each we computed, for a cut after every byte but the last, what the shell has run and whether it reports an error. None was run. 298 of 494 scripts can stop unfinished while the shell reports no error. By a narrow rule, added after the results, which asks for one lasting thing in place and another missing, it is 182. Two lines help: with a brace before and after the same scripts, 0 of 494 can stop unfinished. The computation reads what a script may do, not what it did on a machine, and it says nothing about how often downloads break.
 - [The waiting room](https://gallowforge.dev/research/the-waiting-room/): Of 1,096 pull requests by newcomers whose checks were held for a maintainer, 38% had them started within 30 days, half of those within 23 hours. 32% stayed open and unstarted for all 30 days, and 30% were closed or merged first. Preprint, not peer reviewed. Data and code: https://github.com/gallowforge/the-waiting-room. Abstract: When a newcomer opens a pull request on GitHub, its automatic checks may be held until a maintainer starts them. The gate stops strangers from running code on other people’s machines. We drew 800 of 46,520 public repositories by lot and took at most ten pull requests by newcomers from each; 1,096, in 274 repositories, were held. Of these, within 30 days 38% had their checks started, the middle case after 23 hours; 32% stayed open and unstarted for all 30 days; 30% were closed or merged first. Checks take 6.5 minutes in the middle case (4.5 to 8.7). Of those still held after a week, 16% were started later. After a start, 81% of the newer pushes were held again. A small script lists the open pull requests that wait now. We saw records, not reasons: a held check may have been left on purpose. The numbers are for newcomers in public repositories with 500 stars or more, in one month of 2026.
 - [The day the tests expire](https://gallowforge.dev/research/the-day-the-tests-expire/): Of the test certificates still in place 90 days before their last day, hardly any were dealt with in time (11 of 257 cases). Preprint, not peer reviewed. Data and code: https://github.com/gallowforge/the-day-the-tests-expire. Abstract: Test suites carry certificates, and each has its last day written inside. Do projects replace them before that day, or only after? A program read the history of 322 much-starred projects on GitHub and found 378 last days of test certificates that have passed. 101 of them had no certificate left 90 days before. Of the 257 that still had theirs, hardly any (11) were dealt with in time: 75 were in the 30 days after the day, 47 later, and at 124 the old certificate is still there. Replacements went from 3% of those still open in the 30 days before to 28% in the 30 days after, 25 more per 100 (18 to 33), and at two false dates there is no such step. In 2027 and 2028 another 51 last days come; we forecast that 17 (9 to 26) will be dealt with only after the day. What to do: let a check fail 180 days early. Its price is a red build while nothing is broken yet. We ran no test: a certificate that has run out may do no harm. Those made at run time, in key stores or in source code are not seen, so careful projects are partly missing.
 - [Is this file in that folder? The advice, tested](https://gallowforge.dev/research/where-a-path-leads/): Of the five functions that CWE, the public list of software weaknesses, advises for the check whether a file is inside a folder, three never called an outside file inside on Linux, and two did. Preprint, not peer reviewed. Data and code: https://github.com/gallowforge/where-a-path-leads. Abstract: Programs often ask: is this file inside that folder? CWE, the public list of software weaknesses, advises a built-in function that removes .. (one folder up) and symbolic links (names that stand for another path), and names five. We gave these and 27 others the same 22,106 paths on Linux and let the kernel open or create each file. realpath of C, Perl and PHP never called an outside file inside. getCanonicalPath of Java did for 504 of 15,676 outside paths, all of them links to a missing target, and GetFullPath of .NET for 13,461. In 8 of 11 languages no tested function is right for every new file. What to call. If the file exists: a function in row three of Figure 1 (Node.js: the native one; C#: that of C). If it may be new: Cwd::realpath in Perl, os.path.realpath with strict=os.path.ALLOW_MISSING in Python, File.realdirpath in Ruby, elsewhere the recipe under Table 1. Compare answer and folder name by name, and open the answer, not the path. The check reads the disk and refuses some harmless names. We counted made-up paths on one system, not real programs.
@@ -63,7 +63,7 @@ All MIT licensed, each with its tests, documentation and releases.
 - 4 Apple platforms from one native codebase, live on the App Store: iPhone, iPad, Mac and Apple TV.
 - 320,000+ lines of native Swift across the two apps, and 3,700+ commits.
 - 12 fuzz targets across the Go tools.
-- 18 self-hosted services in production, backed up and restore-tested every week, with zero ports forwarded from the internet.
+- 18 self-hosted services in production, with 12 backup sets restored in a weekly drill and zero ports forwarded from the internet.
 - 700+ commits of infrastructure as code.
 - 57 tagged versions across the 10 open-source tools.
 
@@ -111,7 +111,7 @@ Agents and evaluation
 
 Agents trusted with real work, and the evaluation that proves which model should do a job. Rubrics, automatic checks, sandboxed code tests and blind pairwise rating; agent memory, tool servers and reviewers.
 
-400+ agent runs, directed and verified. 98 agents in the largest coordinated team.
+400+ agent runs, directed and verified. 199 agents in the largest coordinated team.
 
 ##### Infrastructure and reliability
 
@@ -142,12 +142,12 @@ Automated WCAG 2.1 A and AA checks pass. 4K GPU mastering, every encode verified
 - Native Apple platforms. SwiftUI and SwiftData across iPhone, iPad, Mac and Apple TV from one codebase: private iCloud sync, widgets, Live Activities, App Intents, Swift Charts and system notifications. Evidence: 2 apps, 4 platforms each; one live on the App Store, one on its way; 2,600+ tests.
 - Product design. Interfaces designed for phone and desktop together and accessible by default, each with its own design system, light and dark themes, data charts and motion. Evidence: Lighthouse 100 on desktop, key pages; automated WCAG 2.1 A and AA checks pass; light and dark in every product.
 - Front end. Installable apps that work offline with no account or server, files parsed on the device, Go engines in the browser as WebAssembly, and live interfaces streamed from the server. Evidence: Two offline-first apps; 1,000+ automated tests, unit and end to end.
-- Back end. Services and command-line tools in Go, Python, TypeScript, Bash, SQL, C and C++, cross-compiled to single binaries and shipped with their documentation. Evidence: Three static Go binaries; each with no third-party Go dependencies.
+- Back end. Back-end and systems programming in Go, Python, TypeScript, Bash, SQL, C and C++. Services and command-line tools shipped with their documentation, the Go ones cross-compiled to single static binaries. Evidence: Three static Go binaries; each with no third-party Go dependencies.
 - Data and statistics. SQLite schema design with full-text search, SQL triggers, statement parsing and reconciliation, exact money arithmetic, and the statistics behind a fair comparison. Evidence: 40 currencies, exact integers; BM25 full-text search; Bradley-Terry ratings.
 - AI evaluation. Rubrics, automatic checks and sandboxed code tests, then blind pairwise rating scored with Bradley-Terry ratings and confidence intervals, and preference pairs for training. Evidence: 7 check types; up to sandboxed code tests with no network.
-- Agent engineering. Agent memory re-checked before every use, an agent tool server, hooks and skills, reviewer and verifier agents that judge work they did not write, and an always-on operations agent. Evidence: Over 400 agent runs; coordinated teams of 9, 13 and 98 agents.
+- Agent engineering. Agent memory re-checked before every use, an agent tool server, hooks and skills, reviewer and verifier agents that judge work they did not write, and an always-on operations agent. Evidence: Over 400 agent runs; coordinated teams of 9, 13 and 199 agents.
 - Infrastructure and operations. Linux, containers, systemd, CI/CD and infrastructure as code with drift checks, monitoring with a dead-man switch, and backups restored in a drill every week. Evidence: 700+ commits as code; 18 services, about 4,000 lines of runbooks.
-- Networking. DNS for a whole house over HTTPS with DNSSEC, TLS at one reverse proxy, a mesh VPN through carrier-grade NAT with zero port forwards, and Linux firewall internals. Evidence: 7-node mesh VPN; 2,136 differential checks against the kernel.
+- Networking. DNS for a whole house over HTTPS with DNSSEC, TLS at one reverse proxy, a mesh VPN through carrier-grade NAT with zero port forwards, and Linux firewall internals. Evidence: 5 machines on a mesh VPN; 2,136 differential checks against the kernel.
 - Security practice. Threat models, privilege separation, systemd and container sandboxing, password hashing, web hardening, secret scanning and vault audits; zero port forwards. Evidence: systemd exposure 0.5 and 2.4; code tests run with no network.
 - Testing and releases. Unit, end-to-end, UI, fuzz and golden tests, differential tests against the real Linux kernel, accessibility and performance gates in CI, and checksummed, versioned releases. Evidence: 8,000+ tests, 57 tagged versions; 320,000+ lines of Swift, 12 fuzz targets.
 - Video, audio and media. Films made with AI image and video models and finished in code, with a beat tracker written from scratch, broadcast loudness and 4K GPU mastering; home automation and a home theatre tuned by measurement. Evidence: 7 tested tools, 9 skills; every encode verified; EBU R128 loudness.
@@ -189,7 +189,7 @@ Specified before it is built, tested before it ships, documented so it runs with
 #### Engagements
 
 - Open to. A product from a blank page; a native app for iPhone, iPad, Mac and Apple TV; AI evaluation and training work; infrastructure, hardening and audits of systems you already run.
-- Open source. Ten MIT-licensed tools: Holdfast, Seaward, Vesper, Ballast, Evalbench, homelab, filmforge, Verbatim, bwtidy and agent-guardrails. Two fixes merged into Kubescape, the CNCF security scanner for Kubernetes: the Helm charts of a cloned repository can no longer lead a scan to files outside it (pull request #7326), and its list of control inputs shows what a scan really uses (#7489). Found and fixed a long-standing bug in a self-hosted app that its maintainers had missed.
+- Open source. Ten MIT-licensed tools: Holdfast, Seaward, Vesper, Ballast, Evalbench, homelab, filmforge, Verbatim, bwtidy and agent-guardrails. Two fixes merged into Kubescape, the CNCF security scanner for Kubernetes: the Helm charts of a cloned repository can no longer lead a scan to files outside it (pull request #7326), and its list of control inputs shows what a scan really uses (#7489). Found the cause of a crash in Yamtrack, a self-hosted media tracker, and posted the patch; the same fix shipped in its next release (issue #670).
 
 #### Education
 
@@ -517,7 +517,7 @@ The [README](https://github.com/gallowforge/homelab#limits) lists four more. Two
 
 ### Try it
 
-`make demo` runs the homelab sessions shown above on synthetic data, without root and without Docker. It needs bash, git, sqlite3, jq, tar, openssl and python3.
+`make demo` runs the homelab sessions shown above on synthetic data, without root and without Docker. It needs bash, git, sqlite3, jq, tar, gzip, openssl and python3.
 
 ```console
 $ git clone https://github.com/gallowforge/homelab
@@ -593,20 +593,21 @@ An agent reaches the memory through the Model Context Protocol. Its client start
 
 ```console
 $ go test ./... -v | grep -c '^=== RUN'
-1620
+1698
 $ make page-test | grep -e 'Test Files' -e 'Tests'
  Test Files  4 passed (4)
       Tests  37 passed (37)
 $ HOLDFAST_BIN=$PWD/bin/holdfast go test -count=1 -v ./e2e | grep -e '^---' -e '^ok'
---- PASS: TestAPersonAtTheCommandLine (0.04s)
---- PASS: TestAnAgentOverThePipe (0.01s)
+--- PASS: TestAClientInstallsTheBundle (0.60s)
+--- PASS: TestAPersonAtTheCommandLine (0.03s)
+--- PASS: TestAnAgentOverThePipe (0.02s)
 --- PASS: TestAnAgentWithoutAHandshake (0.01s)
 --- PASS: TestFactsTravelAndProofStaysHome (0.01s)
 --- PASS: TestTheLedgerAnswersOnlyItsOwnPage (0.06s)
-ok  	github.com/gallowforge/holdfast/e2e	0.140s
+ok  	github.com/gallowforge/holdfast/e2e	0.746s
 ```
 
-The Go figure is 494 test functions, 582 named sub-cases, and 5 fuzz targets whose 539 seed inputs run as cases. The five scenarios at the end drive the built binary from outside. `TestAPersonAtTheCommandLine` stores a fact, changes the file under it, and fails unless the very next recall says BROKEN and `holdfast check` exits 1. `TestAnAgentOverThePipe` is a client of the suite's own. It starts `holdfast mcp`, does the handshake, requires the tool list to be exactly those four, and proposes three checks outside the policy. It fails if one of them comes back as anything but BLOCKED, or if the file the blocked command would have created exists.
+The Go figure is 541 test functions, 613 named sub-cases, and 5 fuzz targets whose 539 seed inputs run as cases. The six scenarios at the end drive the built binary from outside. `TestAPersonAtTheCommandLine` stores a fact, changes the file under it, and fails unless the very next recall says BROKEN and `holdfast check` exits 1. `TestAnAgentOverThePipe` is a client of the suite's own. It starts `holdfast mcp`, does the handshake, requires the tool list to be exactly those four, and proposes three checks outside the policy. It fails if one of them comes back as anything but BLOCKED, or if the file the blocked command would have created exists.
 
 The protocol can be driven by hand as well. This is a whole session in bash, one request and one reply at a time, with the file changed in the middle.
 
@@ -767,14 +768,14 @@ Each claim above has a test that fails if it stops being true.
 ```console
 $ .venv/bin/pytest
 [...]
-170 passed in 74.65s (0:01:14)
+412 passed in 52.14s
 $ .venv/bin/pytest tests/test_sandbox.py \
     -k "socket or listening or kernel or urllib"
 .......                                                                  [100%]
-7 passed, 12 deselected in 0.48s
+7 passed, 12 deselected in 0.43s
 ```
 
-With 105 web unit tests, 19 end-to-end tests and 32 demo smoke tests, that is 326. I ran all four suites on a fresh clone, and `.venv/bin/python tests/coverage_simulation.py` printed the coverage figures above. CI runs three jobs: the Python suite (x86-64 on Python 3.12 and 3.14, arm64 on 3.14), the web suites, and a Docker job that starts the Compose stack and checks from inside the containers that `socket()` fails, that there is no route out, and that the app refuses the sandbox. I did not start Docker: that part rests on the [public CI run](https://github.com/gallowforge/evalbench/actions/workflows/ci.yml), which passed on the commit I tested.
+With 107 web unit tests, 19 end-to-end tests and 32 demo smoke tests, that is 570. I ran all four suites on a fresh clone, and `.venv/bin/python tests/coverage_simulation.py` printed the coverage figures above. CI runs three jobs: the Python suite (x86-64 on Python 3.12 and 3.14, arm64 on 3.14), the web suites, and a Docker job that starts the Compose stack and checks from inside the containers that `socket()` fails, that there is no route out, and that the app refuses the sandbox. I did not start Docker: that part rests on the [public CI run](https://github.com/gallowforge/evalbench/actions/workflows/ci.yml), which passed on the commit I tested.
 
 ### Limits
 
@@ -791,7 +792,7 @@ $ git clone https://github.com/gallowforge/evalbench && cd evalbench
 $ python3 -m venv .venv && .venv/bin/pip install -q -e ".[dev]"
 $ .venv/bin/pytest
 [...]
-170 passed in 74.65s (0:01:14)
+412 passed in 52.14s
 $ .venv/bin/python - <<'EOF'
 import asyncio
 from evalbench.db import Database

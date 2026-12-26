@@ -145,12 +145,12 @@ rating_i = 1000 + 400 * log10(s_i / g)     g: geometric mean of all s</code></pr
 </ul>
 <pre class="term" tabindex="0"><code><span class="p">$</span> <span class="c">.venv/bin/pytest</span>
 <span class="x">[...]</span>
-170 passed in 74.65s (0:01:14)
+412 passed in 52.14s
 <span class="p">$</span> <span class="c">.venv/bin/pytest tests/test_sandbox.py \</span>
     -k "socket or listening or kernel or urllib"
 .......                                                                  [100%]
-7 passed, 12 deselected in 0.48s</code></pre>
-<p>With 105 web unit tests, 19 end-to-end tests and 32 demo smoke tests, that is 326. I ran all four suites on a fresh clone, and <code>.venv/bin/python tests/coverage_simulation.py</code> printed the coverage figures above. CI runs three jobs: the Python suite (x86-64 on Python 3.12 and 3.14, arm64 on 3.14), the web suites, and a Docker job that starts the Compose stack and checks from inside the containers that <code>socket()</code> fails, that there is no route out, and that the app refuses the sandbox. I did not start Docker: that part rests on the <a href="https://github.com/gallowforge/evalbench/actions/workflows/ci.yml">public CI run</a>, which passed on the commit I tested.</p>
+7 passed, 12 deselected in 0.43s</code></pre>
+<p>With 107 web unit tests, 19 end-to-end tests and 32 demo smoke tests, that is 570. I ran all four suites on a fresh clone, and <code>.venv/bin/python tests/coverage_simulation.py</code> printed the coverage figures above. CI runs three jobs: the Python suite (x86-64 on Python 3.12 and 3.14, arm64 on 3.14), the web suites, and a Docker job that starts the Compose stack and checks from inside the containers that <code>socket()</code> fails, that there is no route out, and that the app refuses the sandbox. I did not start Docker: that part rests on the <a href="https://github.com/gallowforge/evalbench/actions/workflows/ci.yml">public CI run</a>, which passed on the commit I tested.</p>
 <h2 id="limits">Limits</h2>
 <ul>
   <li>The bar is a rule on the measured rate, not a significance test, and 24 examples is a small sample.</li>
@@ -164,7 +164,7 @@ rating_i = 1000 + 400 * log10(s_i / g)     g: geometric mean of all s</code></pr
 <span class="p">$</span> <span class="c">python3 -m venv .venv &amp;&amp; .venv/bin/pip install -q -e ".[dev]"</span>
 <span class="p">$</span> <span class="c">.venv/bin/pytest</span>
 <span class="x">[...]</span>
-170 passed in 74.65s (0:01:14)
+412 passed in 52.14s
 <span class="p">$</span> <span class="c">.venv/bin/python - &lt;&lt;'EOF'</span>
 import asyncio
 from evalbench.db import Database

@@ -59,20 +59,21 @@ An agent reaches the memory through the Model Context Protocol. Its client start
 
 ```console
 $ go test ./... -v | grep -c '^=== RUN'
-1620
+1698
 $ make page-test | grep -e 'Test Files' -e 'Tests'
  Test Files  4 passed (4)
       Tests  37 passed (37)
 $ HOLDFAST_BIN=$PWD/bin/holdfast go test -count=1 -v ./e2e | grep -e '^---' -e '^ok'
---- PASS: TestAPersonAtTheCommandLine (0.04s)
---- PASS: TestAnAgentOverThePipe (0.01s)
+--- PASS: TestAClientInstallsTheBundle (0.60s)
+--- PASS: TestAPersonAtTheCommandLine (0.03s)
+--- PASS: TestAnAgentOverThePipe (0.02s)
 --- PASS: TestAnAgentWithoutAHandshake (0.01s)
 --- PASS: TestFactsTravelAndProofStaysHome (0.01s)
 --- PASS: TestTheLedgerAnswersOnlyItsOwnPage (0.06s)
-ok  	github.com/gallowforge/holdfast/e2e	0.140s
+ok  	github.com/gallowforge/holdfast/e2e	0.746s
 ```
 
-The Go figure is 494 test functions, 582 named sub-cases, and 5 fuzz targets whose 539 seed inputs run as cases. The five scenarios at the end drive the built binary from outside. `TestAPersonAtTheCommandLine` stores a fact, changes the file under it, and fails unless the very next recall says BROKEN and `holdfast check` exits 1. `TestAnAgentOverThePipe` is a client of the suite's own. It starts `holdfast mcp`, does the handshake, requires the tool list to be exactly those four, and proposes three checks outside the policy. It fails if one of them comes back as anything but BLOCKED, or if the file the blocked command would have created exists.
+The Go figure is 541 test functions, 613 named sub-cases, and 5 fuzz targets whose 539 seed inputs run as cases. The six scenarios at the end drive the built binary from outside. `TestAPersonAtTheCommandLine` stores a fact, changes the file under it, and fails unless the very next recall says BROKEN and `holdfast check` exits 1. `TestAnAgentOverThePipe` is a client of the suite's own. It starts `holdfast mcp`, does the handshake, requires the tool list to be exactly those four, and proposes three checks outside the policy. It fails if one of them comes back as anything but BLOCKED, or if the file the blocked command would have created exists.
 
 The protocol can be driven by hand as well. This is a whole session in bash, one request and one reply at a time, with the file changed in the middle.
 

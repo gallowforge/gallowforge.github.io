@@ -81,14 +81,14 @@ Each claim above has a test that fails if it stops being true.
 ```console
 $ .venv/bin/pytest
 [...]
-170 passed in 74.65s (0:01:14)
+412 passed in 52.14s
 $ .venv/bin/pytest tests/test_sandbox.py \
     -k "socket or listening or kernel or urllib"
 .......                                                                  [100%]
-7 passed, 12 deselected in 0.48s
+7 passed, 12 deselected in 0.43s
 ```
 
-With 105 web unit tests, 19 end-to-end tests and 32 demo smoke tests, that is 326. I ran all four suites on a fresh clone, and `.venv/bin/python tests/coverage_simulation.py` printed the coverage figures above. CI runs three jobs: the Python suite (x86-64 on Python 3.12 and 3.14, arm64 on 3.14), the web suites, and a Docker job that starts the Compose stack and checks from inside the containers that `socket()` fails, that there is no route out, and that the app refuses the sandbox. I did not start Docker: that part rests on the [public CI run](https://github.com/gallowforge/evalbench/actions/workflows/ci.yml), which passed on the commit I tested.
+With 107 web unit tests, 19 end-to-end tests and 32 demo smoke tests, that is 570. I ran all four suites on a fresh clone, and `.venv/bin/python tests/coverage_simulation.py` printed the coverage figures above. CI runs three jobs: the Python suite (x86-64 on Python 3.12 and 3.14, arm64 on 3.14), the web suites, and a Docker job that starts the Compose stack and checks from inside the containers that `socket()` fails, that there is no route out, and that the app refuses the sandbox. I did not start Docker: that part rests on the [public CI run](https://github.com/gallowforge/evalbench/actions/workflows/ci.yml), which passed on the commit I tested.
 
 ## Limits
 
@@ -105,7 +105,7 @@ $ git clone https://github.com/gallowforge/evalbench && cd evalbench
 $ python3 -m venv .venv && .venv/bin/pip install -q -e ".[dev]"
 $ .venv/bin/pytest
 [...]
-170 passed in 74.65s (0:01:14)
+412 passed in 52.14s
 $ .venv/bin/python - <<'EOF'
 import asyncio
 from evalbench.db import Database

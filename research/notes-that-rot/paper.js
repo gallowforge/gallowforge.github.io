@@ -123,6 +123,15 @@
     q('.shut').addEventListener('click', function () { fig.classList.remove('live'); });
     filter();
   });
+  // Commands are copied as they stand, without the name of the block.
+  if (navigator.clipboard) document.querySelectorAll('.shell').forEach(function (s) {
+    var b = s.querySelector('button'), name = s.querySelector('span').textContent, wait;
+    b.hidden = false; b.setAttribute('aria-label', 'Copy: ' + (name || 'commands'));
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(s.querySelector('code').textContent).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Not copied'; })
+        .then(function () { clearTimeout(wait); wait = setTimeout(function () { b.textContent = 'Copy'; }, 1800); });
+    });
+  });
   // The contents mark the section on screen.
   var links = [].slice.call(document.querySelectorAll('.toc a'));
   if (links.length && 'IntersectionObserver' in window) {

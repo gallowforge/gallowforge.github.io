@@ -99,7 +99,7 @@
       "language": "TypeScript",
       "line": "Turns your savings into a monthly salary that lasts. Offline web app, no account, no server, exact in 40 currencies.",
       "demo": "https://gallowforge.dev/ballast/",
-      "proof": "685 unit tests and 74 scenarios run in a real browser."
+      "proof": "1,082 unit tests and 74 scenarios run in a real browser."
     },
     {
       "name": "Evalbench",
@@ -165,7 +165,7 @@
     "4 Apple platforms from one native codebase, live on the App Store: iPhone, iPad, Mac and Apple TV.",
     "320,000+ lines of native Swift across the two apps, and 3,700+ commits.",
     "12 fuzz targets across the Go tools.",
-    "18 self-hosted services in production, backed up and restore-tested every week, with zero ports forwarded from the internet.",
+    "18 self-hosted services in production, with 12 backup sets restored in a weekly drill and zero ports forwarded from the internet.",
     "700+ commits of infrastructure as code."
   ],
   "pages": [

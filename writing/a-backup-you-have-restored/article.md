@@ -119,7 +119,7 @@ The [README](https://github.com/gallowforge/homelab#limits) lists four more. Two
 
 ## Try it
 
-`make demo` runs the homelab sessions shown above on synthetic data, without root and without Docker. It needs bash, git, sqlite3, jq, tar, openssl and python3.
+`make demo` runs the homelab sessions shown above on synthetic data, without root and without Docker. It needs bash, git, sqlite3, jq, tar, gzip, openssl and python3.
 
 ```console
 $ git clone https://github.com/gallowforge/homelab

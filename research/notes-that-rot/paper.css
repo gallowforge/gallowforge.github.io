@@ -112,6 +112,15 @@ h1 { margin-top: 22px; max-width: 20em; color: var(--ink); font-size: clamp(32px
 .prose code { padding: .14em .38em; border: 1px solid var(--line); border-radius: 6px; background: var(--tint); color: var(--ink); font: 450 .84em/1.3 var(--mono); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .prose code.cmd { display: block; width: fit-content; max-width: 100%; margin: .55em 0; padding: .5em .8em; text-indent: 0; text-align: left; line-height: 1.55; }
 .prose code.cmd span { white-space: nowrap; }
+/* commands to be copied: a line ends where the author ended it, and the name of the block is no part of a copy */
+.prose code, svg text { font-variant-ligatures: none; font-feature-settings: "calt" 0; }
+.shell { border: 1px solid var(--line); border-radius: 10px; background: var(--tint); overflow: hidden; }
+.prose > .shell + .shell { margin-top: .6em; }
+.shell .p-bar { display: flex; align-items: center; justify-content: space-between; min-height: 38px; padding: 0 6px 0 14px; color: var(--muted); font-size: 14px; line-height: 1.4; -webkit-user-select: none; user-select: none; }
+.shell button { padding: 5px 9px; border: 0; border-radius: 6px; background: none; color: var(--body); font: 500 13.5px/1.4 inherit; font-family: inherit; cursor: pointer; }
+.shell button:hover { background: var(--tint); color: var(--ink); }
+.prose .shell pre { margin: 0; padding: 0 14px 13px; overflow-x: auto; color: var(--ink); font: 400 clamp(11.5px, 3.1vw, 14px)/1.6 var(--mono); white-space: pre; }
+.prose .shell code { padding: 0; border: 0; border-radius: 0; background: none; font: inherit; font-variant-ligatures: none; font-feature-settings: "calt" 0; }
 .prose ul, .prose ol { display: grid; gap: .6em; }
 .prose li { position: relative; padding-left: 26px; }
 .prose ul li::before { content: ""; position: absolute; left: 2px; top: .85em; width: 10px; height: 1px; background: var(--line-3); }
