@@ -144,6 +144,15 @@
       "line": "A second look before Claude Code runs a risky shell command, plus reviewer and verifier subagents. Plain files, tested."
     }
   ],
+  "contributions": [
+    {
+      "project": "Kubescape",
+      "about": "CNCF security scanner for Kubernetes",
+      "language": "Go",
+      "url": "https://github.com/kubescape/kubescape/pull/7326",
+      "line": "The Helm charts of a cloned repository can no longer lead a scan to files outside that repository. Merged pull request."
+    }
+  ],
   "numbers": [
     "8,000+ automated tests across 12 projects (the two apps and the ten open-source tools), run on every change; more than 5,700 of them are in the open-source tools, where one command runs them.",
     "4 Apple platforms from one native codebase, live on the App Store: iPhone, iPad, Mac and Apple TV.",

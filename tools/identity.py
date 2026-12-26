@@ -251,6 +251,9 @@ def llms(ident, live, full=False):
         out.append(line)
     out += ['', '## Open source', '', 'All MIT licensed, each with its tests, documentation and releases.', '']
     out += [tool_line(ident, live, t, full) for t in ident['tools']]
+    if ident.get('contributions'):
+        out += ['', '## Merged in other projects', '']
+        out += [f"- [{c['project']}]({c['url']}) ({c['about']}, {c['language']}): {c['line']}" for c in ident['contributions']]
     arts = articles()
     if arts:
         out += ['', '## Writing', '']
