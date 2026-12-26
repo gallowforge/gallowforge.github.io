@@ -146,6 +146,13 @@
   ],
   "contributions": [
     {
+      "project": "ArchiveBox",
+      "about": "self-hosted web archive",
+      "language": "Shell",
+      "url": "https://github.com/ArchiveBox/ArchiveBox/pull/2081",
+      "line": "The installer runs nothing when its download is cut short, instead of a part of the setup. Merged pull request."
+    },
+    {
       "project": "Kubescape",
       "about": "CNCF security scanner for Kubernetes",
       "language": "Go",

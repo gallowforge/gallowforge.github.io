@@ -116,7 +116,7 @@ Specified before it is built, tested before it ships, documented so it runs with
 ## Engagements
 
 - Open to. A product from a blank page; a native app for iPhone, iPad, Mac and Apple TV; AI evaluation and training work; infrastructure, hardening and audits of systems you already run.
-- Open source. Ten MIT-licensed tools: Holdfast, Seaward, Vesper, Ballast, Evalbench, homelab, filmforge, Verbatim, bwtidy and agent-guardrails. Two fixes merged into Kubescape, the CNCF security scanner for Kubernetes: the Helm charts of a cloned repository can no longer lead a scan to files outside it (pull request #7326), and its list of control inputs shows what a scan really uses (#7489). Found the cause of a crash in Yamtrack, a self-hosted media tracker, and posted the patch; the same fix shipped in its next release (issue #670).
+- Open source. Ten MIT-licensed tools: Holdfast, Seaward, Vesper, Ballast, Evalbench, homelab, filmforge, Verbatim, bwtidy and agent-guardrails. Three fixes merged in other projects: in Kubescape, the CNCF security scanner for Kubernetes, a chart can no longer lead a scan to files outside its repository (#7326) and the list of inputs shows what a scan really uses (#7489); in ArchiveBox, a web archive with 29,000 stars, a cut download installs nothing (#2081). Found the cause of a crash in Yamtrack and posted the patch; the same fix shipped in its next release (#670).
 
 ## Education
 
