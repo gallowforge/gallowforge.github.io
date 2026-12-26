@@ -1,0 +1,34 @@
+<style>
+.lead { margin-bottom: clamp(44px, 5vw, 76px); }
+.lead-a { position: relative; display: block; overflow: hidden; border: 1px solid var(--line-2); border-radius: 18px; background: #0b0c0e; color: #f1f3f4; text-decoration: none; }
+.lead-a img { width: 100%; height: auto; }
+.lead-say { position: absolute; left: 64.5%; right: 9%; bottom: 7.5%; }
+.lead-t { display: block; font-size: clamp(17px, 1.75vw, 25px); font-weight: 560; line-height: 1.22; letter-spacing: -.022em; text-wrap: balance; }
+.lead-go { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; color: #ff8a5c; font-size: 15px; font-weight: 560; }
+.lead-go .i { transition: transform .2s; }
+.lead-a:hover .lead-go .i { transform: translateX(3px); }
+.lead figcaption { margin-top: 14px; max-width: 62em; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+.lead figcaption a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.lead figcaption a:hover { text-decoration-color: currentColor; }
+:root[data-theme="light"] .lead-a { background: #eef1f5; color: #14202a; }
+:root[data-theme="light"] .lead-go { color: #b32a08; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .lead-a { background: #eef1f5; color: #14202a; }
+  :root:not([data-theme="dark"]) .lead-go { color: #b32a08; }
+}
+@media (max-width: 820px) {
+  .lead-say { position: static; display: block; padding: 4px 20px 20px; }
+  .lead-t { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .lead-go .i { transition: none; } }
+@media print { .lead { display: none; } }
+</style>
+<figure class="wrap lead">
+    <a class="lead-a" href="/last-day/">
+      <picture data-dk><source media="(max-width: 820px)" srcset="/last-day/threads-tall-dark.webp" width="800" height="800"><img src="/last-day/threads-wide-dark.webp" width="2568" height="1040" alt="Thousands of pale, taut threads meet a red line, their last day. Past it, hundreds turn red and hang down." fetchpriority="high"></picture>
+      <picture data-lt><source media="(max-width: 820px)" srcset="/last-day/threads-tall-light.webp" width="800" height="800"><img src="/last-day/threads-wide-light.webp" width="2568" height="1040" alt="Thousands of dark, taut threads meet a red line, their last day. Past it, hundreds turn red and hang down." loading="lazy"></picture>
+      <span class="lead-say"><span class="lead-t">Every thread is a certificate. On its last day it goes slack.</span>
+      <span class="lead-go">Move through the years <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+    </a>
+    <figcaption>Certificates in 322 open-source projects, as they stood on 24 December 2026. Red threads had passed their last day and were still there; grey ones came in already past it. The same data <a href="/last-day/the-last-day.mp4">as a film, 55 seconds</a>.</figcaption>
+  </figure>

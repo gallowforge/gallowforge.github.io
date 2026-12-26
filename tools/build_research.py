@@ -350,6 +350,25 @@ def paper_main(p, key, built):
     return main
 
 
+PICTURE = re.compile(r"\n  <!-- picture:start -->.*?<!-- picture:end -->", re.S)
+
+
+def with_picture(p, key, main):
+    """A large picture between the head and the first figure, when tools/research/pictures/SLUG.html is there.
+
+    It belongs to the site, not to the paper: the paper, its PDF and its figures stay as they were built.
+    Returns the text and the style of the picture, which goes into the head of the page."""
+    main = PICTURE.sub("", main)
+    source = PARTS / "pictures" / f"{p['slug']}.html"
+    if key != "short" or not source.is_file():
+        return main, ""
+    style, figure = re.fullmatch(r"(<style>.*?</style>)\n(.*?)\n?", source.read_text(encoding="utf-8"), re.S).groups()
+    main, n = re.subn(r'(<header class="wrap post-head">.*?</header>)', lambda m: f"{m[1]}\n  <!-- picture:start -->\n  {figure}\n  <!-- picture:end -->", main, count=1, flags=re.S)
+    if n != 1:
+        raise Stop("the head of the paper, under which the picture stands, was not found")
+    return main, style + "\n"
+
+
 def paper_page(p, key, main, site, css, js):
     """One version inside the site's own head, header and footer. Everything but `main` comes from papers.json and index.html."""
     v = p[key]
@@ -365,7 +384,8 @@ def paper_page(p, key, main, site, css, js):
             ("title", p["title"]), ("author", p["author"]), ("publication_date", p["date"].replace("-", "/")), ("pdf_url", v["pdf"]), ("abstract_html_url", v["url"]))]
     extra += [social(site.author, "article", title, p["answer"], v["url"], v["url"] + "social.png", 1200, 630, f"{v['title']}. {p['answer']}"), ld(data)]
     page = head(site, title if key == "short" else f"{title} (full version)", p["answer"], v["url"], "\n".join(extra))
-    page = page.replace("\n</head>", f'\n<link rel="stylesheet" href="{css}">\n</head>', 1)
+    main, style = with_picture(p, key, main)
+    page = page.replace("\n</head>", f'\n<link rel="stylesheet" href="{css}">\n{style}</head>', 1)
     bar = site.top("article")
     state = (f'  <div class="status"><p class="wrap" role="note"><i aria-hidden="true"></i><b>{esc(p["state"])}</b></p></div>\n'
              f'  <div class="read" aria-hidden="true"><i></i></div>\n</header>')

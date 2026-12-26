@@ -301,6 +301,24 @@ class Site(unittest.TestCase):
         for f in ("research/index.html", "research/heron-count/index.html", "research/heron-count/full/index.html"):
             self.assertIn(">Tool kit</a>", (self.site / f).read_text())
 
+    def test_a_picture_of_the_site_stands_under_the_head_of_the_short_version(self):
+        entry = self.paper()
+        pictures = self.site / "tools/research/pictures"
+        pictures.mkdir(exist_ok=True)
+        (pictures / "heron-count.html").write_text("<style>\n.lead { margin: 0; }\n</style>\n<figure class=\"wrap lead\">a kingfisher</figure>\n")
+        self.assertEqual(self.build([entry]).returncode, 0)
+        short, full = (self.site / f"research/heron-count/{f}index.html" for f in ("", "full/"))
+        text = short.read_text()
+        self.assertEqual((text.count("a kingfisher"), text.count(".lead { margin: 0; }")), (1, 1))
+        self.assertLess(text.index(".lead { margin: 0; }"), text.index("</head>"))
+        self.assertLess(text.index("</header>", text.index("post-head")), text.index("a kingfisher"))
+        self.assertNotIn("a kingfisher", full.read_text())
+        self.assertEqual(self.run_tool("tools/build_research.py", "--frame").returncode, 0)
+        self.assertEqual(short.read_text(), text)                 # a second run does not hang a second picture
+        (pictures / "heron-count.html").unlink()
+        self.run_tool("tools/build_research.py", "--frame")
+        self.assertNotIn("kingfisher", short.read_text())
+
 
 if __name__ == "__main__":
     unittest.main()
