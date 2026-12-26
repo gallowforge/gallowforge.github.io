@@ -39,6 +39,7 @@ All MIT licensed, each with its tests, documentation and releases.
 ## Merged in other projects
 
 - [Kubescape](https://github.com/kubescape/kubescape/pull/7326) (CNCF security scanner for Kubernetes, Go): The Helm charts of a cloned repository can no longer lead a scan to files outside that repository. Merged pull request.
+- [Kubescape](https://github.com/kubescape/kubescape/pull/7489) (CNCF security scanner for Kubernetes, Go): The list of control inputs shows what a scan really uses when the configuration file is empty. Merged pull request.
 
 ## Writing
 

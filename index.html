@@ -633,13 +633,21 @@ REUSED PASSWORDS (3 passwords shared across 6 entries)
       </article>
     </div>
 
-    <h3 class="minis-h" data-rise>And a fix in someone else's project.</h3>
+    <h3 class="minis-h" data-rise>And fixes in someone else's project.</h3>
     <ul class="notes" style="margin-top: 24px">
       <li class="note" id="kubescape" data-rise>
         <a class="note-a" href="https://github.com/kubescape/kubescape/pull/7326">
           <h3 class="note-t" aria-level="4">Kubescape: a chart stays in its own repository</h3>
           <p class="tool-kind">Go · CNCF project · merged</p>
           <p class="note-line">Kubescape scans Kubernetes configuration for security problems. When it scanned a cloned repository, a link inside a Helm chart could lead it to files outside that repository. My change holds every chart to the clone, and a table of 15 file layouts tests the rule.</p>
+          <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
+        </a>
+      </li>
+      <li class="note" id="kubescape-list" data-rise>
+        <a class="note-a" href="https://github.com/kubescape/kubescape/pull/7489">
+          <h3 class="note-t" aria-level="4">Kubescape: the list shows what a scan uses</h3>
+          <p class="tool-kind">Go · CNCF project · merged</p>
+          <p class="note-line">With an empty configuration file, Kubescape's list of control inputs reported every input as unset, while a scan with the same file used the built-in defaults. Now the list shows those defaults and says so, and a test compares the list with a scan, input by input.</p>
           <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
         </a>
       </li>
