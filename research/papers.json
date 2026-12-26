@@ -1,5 +1,24 @@
 [
   {
+    "slug": "how-long-will-it-wait",
+    "kind": "chart",
+    "title": "How long will it wait?",
+    "answer": "Of 36 HTTP clients with no timeout set, 17 were still waiting after 5.5 hours when the server said nothing.",
+    "abstract": "Of 36 HTTP clients with no timeout set, 17 were still waiting after 5.5 hours when the server said nothing.",
+    "state": "Reference chart, not peer reviewed",
+    "author": "Ali Husain",
+    "date": "2026-12-26",
+    "date_long": "26 December 2026",
+    "url": "https://gallowforge.dev/research/how-long-will-it-wait/",
+    "data": "https://github.com/gallowforge/how-long-will-it-wait",
+    "short": {
+      "title": "How long will it wait?",
+      "url": "https://gallowforge.dev/research/how-long-will-it-wait/",
+      "pdf": "https://gallowforge.dev/research/how-long-will-it-wait/how-long-will-it-wait.pdf",
+      "pages": 1
+    }
+  },
+  {
     "slug": "half-an-installer",
     "title": "Half an Installer",
     "answer": "If the download stops early, 298 of 494 scripts that popular READMEs hand to a shell can be left unfinished with no error; by a narrow rule, 182.",

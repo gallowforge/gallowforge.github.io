@@ -45,6 +45,7 @@ All MIT licensed, each with its tests, documentation and releases.
 
 ## Research
 
+- [How long will it wait?](https://gallowforge.dev/research/how-long-will-it-wait/): Of 36 HTTP clients with no timeout set, 17 were still waiting after 5.5 hours when the server said nothing. Reference chart, not peer reviewed. Data and code: https://github.com/gallowforge/how-long-will-it-wait.
 - [Half an Installer](https://gallowforge.dev/research/half-an-installer/): If the download stops early, 298 of 494 scripts that popular READMEs hand to a shell can be left unfinished with no error; by a narrow rule, 182. Preprint, not peer reviewed. Data and code: https://github.com/gallowforge/half-an-installer.
 - [The waiting room](https://gallowforge.dev/research/the-waiting-room/): Of 1,096 pull requests by newcomers whose checks were held for a maintainer, 38% had them started within 30 days, half of those within 23 hours. 32% stayed open and unstarted for all 30 days, and 30% were closed or merged first. Preprint, not peer reviewed. Data and code: https://github.com/gallowforge/the-waiting-room.
 - [The day the tests expire](https://gallowforge.dev/research/the-day-the-tests-expire/): Of the test certificates still in place 90 days before their last day, hardly any were dealt with in time (11 of 257 cases). Preprint, not peer reviewed. Data and code: https://github.com/gallowforge/the-day-the-tests-expire.
