@@ -165,6 +165,13 @@
       "language": "Go",
       "url": "https://github.com/kubescape/kubescape/pull/7489",
       "line": "The list of control inputs shows what a scan really uses when the configuration file is empty. Merged pull request."
+    },
+    {
+      "project": "Kubescape",
+      "about": "CNCF security scanner for Kubernetes",
+      "language": "Go",
+      "url": "https://github.com/kubescape/kubescape/pull/7534",
+      "line": "Its own tests no longer replace the policies cached in the user's home folder with mocks. Merged pull request."
     }
   ],
   "numbers": [
