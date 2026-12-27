@@ -181,6 +181,20 @@
       "line": "A container the agent has finished profiling stays finished when its namespace is excluded and included again, and a lost rule notification is recovered. Merged pull request."
     },
     {
+      "project": "Kubescape",
+      "about": "CNCF security scanner for Kubernetes",
+      "language": "Shell",
+      "url": "https://github.com/kubescape/kubescape/pull/7510",
+      "line": "The installer runs nothing when its download is cut short, instead of a part of the setup. Merged pull request."
+    },
+    {
+      "project": "Kubescape",
+      "about": "CNCF security scanner for Kubernetes",
+      "language": "Go",
+      "url": "https://github.com/kubescape/kubescape/pull/7512",
+      "line": "Its server for AI agents (MCP) lists the inputs a scan really uses when the configuration is empty. Merged pull request."
+    },
+    {
       "project": "Easegress",
       "about": "CNCF traffic orchestration system",
       "language": "Shell",

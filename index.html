@@ -395,6 +395,22 @@
           <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
         </a>
       </li>
+      <li class="note" id="kubescape-install" data-rise>
+        <a class="note-a" href="https://github.com/kubescape/kubescape/pull/7510">
+          <h3 class="note-t">Kubescape: a cut download installs nothing</h3>
+          <p class="tool-kind">Shell · CNCF project · merged</p>
+          <p class="note-line">When the download of Kubescape's installer stopped early, bash ran the part that had arrived. It could fetch the program, never verify or install it, and still report success. Now an incomplete script runs nothing, and a test cuts it after every line.</p>
+          <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
+        </a>
+      </li>
+      <li class="note" id="kubescape-mcp" data-rise>
+        <a class="note-a" href="https://github.com/kubescape/kubescape/pull/7512">
+          <h3 class="note-t">Kubescape: AI tools see the real settings</h3>
+          <p class="tool-kind">Go · CNCF project · merged</p>
+          <p class="note-line">Kubescape can also answer AI agents. When its settings were empty, it told them that nothing was set, while a scan of the same settings used the built-in defaults. Now an agent is shown those defaults, and a test compares the two, input by input.</p>
+          <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
+        </a>
+      </li>
       <li class="note" id="easegress" data-rise>
         <a class="note-a" href="https://github.com/easegress-io/easegress/pull/1540">
           <h3 class="note-t">Easegress: a cut download installs nothing</h3>
