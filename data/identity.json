@@ -184,8 +184,8 @@
       "project": "Moon and Proto",
       "about": "build tool and version manager for developers",
       "language": "Shell",
-      "url": "https://github.com/moonrepo/website/pull/53",
-      "line": "Both installers run nothing when their download is cut short, instead of a part of the setup. Merged pull request."
+      "url": "https://github.com/moonrepo/moon/pull/2897",
+      "line": "Both installers run nothing when their download is cut short, instead of a part of the setup. Merged in both repositories that hold them (the other: https://github.com/moonrepo/website/pull/53)."
     },
     {
       "project": "Porter",
