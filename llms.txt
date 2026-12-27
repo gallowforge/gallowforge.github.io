@@ -39,7 +39,7 @@ All MIT licensed, each with its tests, documentation and releases.
 ## Merged in other projects
 
 - [ArchiveBox](https://github.com/ArchiveBox/ArchiveBox/pull/2081) (self-hosted web archive, Shell): The installer runs nothing when its download is cut short, instead of a part of the setup. Merged pull request.
-- [Kubescape](https://github.com/kubescape/kubescape/pull/7326) (CNCF security scanner for Kubernetes, Go): The Helm charts of a cloned repository can no longer lead a scan to files outside that repository. Merged pull request.
+- [Kubescape](https://github.com/kubescape/kubescape/pull/7326) (CNCF security scanner for Kubernetes, Go): A scan of a cloned repository now refuses a Helm chart that links to files outside it. Merged pull request.
 - [Kubescape](https://github.com/kubescape/kubescape/pull/7489) (CNCF security scanner for Kubernetes, Go): The list of control inputs shows what a scan really uses when the configuration file is empty. Merged pull request.
 - [Kubescape](https://github.com/kubescape/kubescape/pull/7534) (CNCF security scanner for Kubernetes, Go): Its own tests no longer replace the policies cached in the user's home folder with mocks. Merged pull request.
 
