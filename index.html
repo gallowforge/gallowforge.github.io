@@ -85,7 +85,7 @@
         <a class="btn" href="https://github.com/gallowforge" rel="me">GitHub <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
         <a class="btn" href="https://www.linkedin.com/in/gallowforge/" rel="me">LinkedIn <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
       </div>
-      <p class="hero-fixes"><a href="#fixes">Fixes merged into <b>Kubescape</b>, <b>ArchiveBox</b>, <b>Easegress</b> and <b>Moon</b> <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a></p>
+      <p class="hero-fixes"><a href="#fixes">Fixes merged into <b>Kubescape</b>, <b>ArchiveBox</b>, <b>Easegress</b>, <b>Moon</b> and <b>Porter</b> <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a></p>
     </div>
 
     <!-- The stack: the four layers of a complete system, drawn as plates. No product is pictured. -->
@@ -400,6 +400,14 @@
           <h3 class="note-t">Moon and Proto: no half installs</h3>
           <p class="tool-kind">Shell · developer tools · merged</p>
           <p class="note-line">Moon builds large web projects, and Proto keeps the versions of their tools. Both installers run while they are still downloading, so a cut download could end in success with nothing installed. Now an incomplete script runs nothing. I tried every possible cut of both, byte by byte: more than 7,000.</p>
+          <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
+        </a>
+      </li>
+      <li class="note" id="porter" data-rise>
+        <a class="note-a" href="https://github.com/getporter/porter/pull/3758">
+          <h3 class="note-t">Porter: installed whole or not at all</h3>
+          <p class="tool-kind">Shell · CNCF project · merged</p>
+          <p class="note-line">Porter packs an application and everything needed to install it into one bundle. When the download of its own installer stopped early, it could leave half of Porter behind, or new parts next to old ones, and still report success. Now an incomplete script changes nothing. I tried every possible cut on Linux and on a Mac, byte by byte: more than 4,600.</p>
           <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
         </a>
       </li>

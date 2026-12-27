@@ -186,6 +186,13 @@
       "language": "Shell",
       "url": "https://github.com/moonrepo/website/pull/53",
       "line": "Both installers run nothing when their download is cut short, instead of a part of the setup. Merged pull request."
+    },
+    {
+      "project": "Porter",
+      "about": "CNCF installer and bundle tool for applications",
+      "language": "Shell",
+      "url": "https://github.com/getporter/porter/pull/3758",
+      "line": "Both installers run nothing when their download is cut short, instead of a part of the setup. Merged pull request."
     }
   ],
   "numbers": [
