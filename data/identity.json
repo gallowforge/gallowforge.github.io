@@ -179,6 +179,13 @@
       "language": "Shell",
       "url": "https://github.com/easegress-io/easegress/pull/1540",
       "line": "The installer runs nothing when its download is cut short, instead of a part of the setup. Merged pull request."
+    },
+    {
+      "project": "Moon and Proto",
+      "about": "build tool and version manager for developers",
+      "language": "Shell",
+      "url": "https://github.com/moonrepo/website/pull/53",
+      "line": "Both installers run nothing when their download is cut short, instead of a part of the setup. Merged pull request."
     }
   ],
   "numbers": [
