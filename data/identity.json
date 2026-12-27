@@ -172,6 +172,13 @@
       "language": "Go",
       "url": "https://github.com/kubescape/kubescape/pull/7534",
       "line": "Its own tests no longer replace the policies cached in the user's home folder with mocks. Merged pull request."
+    },
+    {
+      "project": "Easegress",
+      "about": "CNCF traffic orchestration system",
+      "language": "Shell",
+      "url": "https://github.com/easegress-io/easegress/pull/1540",
+      "line": "The installer runs nothing when its download is cut short, instead of a part of the setup. Merged pull request."
     }
   ],
   "numbers": [

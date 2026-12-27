@@ -42,6 +42,7 @@ All MIT licensed, each with its tests, documentation and releases.
 - [Kubescape](https://github.com/kubescape/kubescape/pull/7326) (CNCF security scanner for Kubernetes, Go): A scan of a cloned repository now refuses a Helm chart that links to files outside it. Merged pull request.
 - [Kubescape](https://github.com/kubescape/kubescape/pull/7489) (CNCF security scanner for Kubernetes, Go): The list of control inputs shows what a scan really uses when the configuration file is empty. Merged pull request.
 - [Kubescape](https://github.com/kubescape/kubescape/pull/7534) (CNCF security scanner for Kubernetes, Go): Its own tests no longer replace the policies cached in the user's home folder with mocks. Merged pull request.
+- [Easegress](https://github.com/easegress-io/easegress/pull/1540) (CNCF traffic orchestration system, Shell): The installer runs nothing when its download is cut short, instead of a part of the setup. Merged pull request.
 
 ## Writing
 
@@ -191,7 +192,7 @@ Specified before it is built, tested before it ships, documented so it runs with
 #### Engagements
 
 - Open to. A product from a blank page; a native app for iPhone, iPad, Mac and Apple TV; AI evaluation and training work; infrastructure, hardening and audits of systems you already run.
-- Open source. Ten MIT-licensed tools: Holdfast, Seaward, Vesper, Ballast, Evalbench, homelab, filmforge, Verbatim, bwtidy and agent-guardrails. Four fixes merged in other projects: in Kubescape, the CNCF security scanner for Kubernetes, a chart that links out of its repository is refused (#7326), the list of inputs shows what a scan uses (#7489) and its tests leave your files alone (#7534); in ArchiveBox (29,000 stars), a cut download installs nothing (#2081). Found the cause of a crash in Yamtrack and posted the patch; the same fix shipped in its next release (#670).
+- Open source. Ten MIT-licensed tools: Holdfast, Seaward, Vesper, Ballast, Evalbench, homelab, filmforge, Verbatim, bwtidy and agent-guardrails. Five fixes merged in other projects: in Kubescape, the CNCF security scanner for Kubernetes, a chart that links out of its repository is refused (#7326), the list of inputs shows what a scan uses (#7489) and its tests leave your files alone (#7534); in ArchiveBox (29,000 stars) and Easegress (CNCF), a cut download installs nothing (#2081, #1540). Traced a Yamtrack crash and posted the patch; the same fix shipped next (#670).
 
 #### Education
 
