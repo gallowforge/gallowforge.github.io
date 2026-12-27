@@ -226,12 +226,6 @@ h1 span, h2 span { color: var(--h-2); }
 .ptag { position: absolute; right: 4cqw; bottom: 3.2cqw; display: flex; align-items: baseline; gap: 1.4cqw; font: 500 2.5cqw/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
 .ptag b { font-weight: 500; color: var(--muted); }
 
-.proof-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(32px, 5vw, 64px); border-top: 1px solid var(--line-2); }
-.proof-row > div { padding: 22px 24px 0 0; }
-.proof-row > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
-.proof-row dt { color: var(--ink); font-size: clamp(30px, 3.4vw, 44px); font-weight: 600; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
-.proof-row dd { margin-top: 10px; font-size: 14.5px; line-height: 1.45; color: var(--muted); max-width: 17em; }
-
 /* ---------- sections ---------- */
 .sect { padding: clamp(64px, 9vw, 128px) 0; border-top: 1px solid var(--line); }
 .sect--alt { background: var(--bg-1); }
@@ -241,32 +235,6 @@ h1 span, h2 span { color: var(--h-2); }
 .sect-no::before { content: ""; width: 22px; height: 1px; background: var(--line-3); }
 h2 { color: var(--ink); font-size: clamp(30px, 4vw, 52px); line-height: 1.04; letter-spacing: -.04em; font-weight: 610; text-wrap: balance; }
 .sect-head p { font-size: clamp(16px, 1.3vw, 18px); max-width: 40em; text-wrap: pretty; }
-
-/* What I build: six rows, ruled like a page, no cards. */
-.caps { border-top: 1px solid var(--line-2); counter-reset: cap; }
-.cap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(24px, 4vw, 72px); padding: clamp(28px, 3.4vw, 44px) 0; border-bottom: 1px solid var(--line); }
-.cap-id { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; gap: 14px 18px; align-content: start; }
-.cap-no { grid-column: 1 / -1; font: 500 13px/1 var(--mono); color: var(--faint); letter-spacing: .06em; }
-.cap-ic { width: 44px; height: 44px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; padding: 9px; border: 1px solid var(--line-2); border-radius: 12px; box-sizing: content-box; width: 26px; height: 26px; background: var(--tint); transition: border-color .3s, background .3s; }
-.cap:hover .cap-ic { border-color: rgba(var(--glow), .5); background: rgba(var(--glow), .08); }
-.cap h3 { align-self: center; color: var(--ink); font-size: clamp(21px, 2vw, 27px); line-height: 1.12; letter-spacing: -.03em; font-weight: 600; text-wrap: balance; }
-.cap-id .cap-line { grid-column: 1 / -1; margin-top: 6px; max-width: 26em; }
-.cap-line { color: var(--body); font-size: clamp(16.5px, 1.35vw, 19px); line-height: 1.5; letter-spacing: -.01em; text-wrap: pretty; }
-.cap-list { margin-top: 0; display: grid; gap: 8px; padding-top: 4px; }
-.cap-list li { position: relative; padding-left: 20px; font-size: 15.5px; color: var(--ink); line-height: 1.55; }
-.cap-list li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 8px; height: 1px; background: var(--line-3); }
-.cap-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; padding-top: 18px; border-top: 1px dashed var(--line-2); }
-.cap-figs dt { color: var(--ink); font-size: 24px; font-weight: 600; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
-.cap-figs dd { margin-top: 7px; font-size: 13px; line-height: 1.4; color: var(--muted); }
-
-/* Hero: the shipped apps, one line under the buttons. */
-.shipped { display: inline-flex; align-items: center; gap: 12px; margin-top: 26px; padding: 6px 14px 6px 6px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: var(--muted); transition: border-color .2s, background .2s, color .2s; }
-.shipped:hover { border-color: var(--line-2); background: var(--tint); color: var(--body); }
-.shipped b { color: var(--ink); font-weight: 560; }
-.shipped-icons { display: flex; flex: none; }
-.shipped-icons img { width: 28px; height: 28px; border-radius: 23%; box-shadow: 0 0 0 1px var(--line-2), 0 0 0 3px var(--bg); }
-.shipped-icons img[src*="ethereal"] { margin-left: -6px; }
-.shipped .i { color: var(--muted); }
 
 /* Apps: one panel per app, each with its own light. The words on top, then the app on all four of its screens,
    at their real relative sizes: Apple TV at the back, the Mac in front of it, the iPad and the iPhone closest. */
@@ -339,13 +307,12 @@ h2 { color: var(--ink); font-size: clamp(30px, 4vw, 52px); line-height: 1.04; le
 .tool-figs dt { color: var(--ink); font-size: 26px; font-weight: 600; letter-spacing: -.035em; line-height: 1; font-variant-numeric: tabular-nums; }
 .tool-figs dd { margin-top: 8px; font-size: 13px; line-height: 1.4; color: var(--muted); }
 .tool-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-.tool-shot { position: relative; container-type: inline-size; padding-bottom: 6cqw; }
+.tool-shot { position: relative; container-type: inline-size; }
 .win, .ph { overflow: hidden; background: var(--bg-2); border: 1px solid var(--shot-edge); box-shadow: var(--shot-shadow); }
 .win { border-radius: 1.5cqw; }
-.ph { position: absolute; right: 3.5cqw; bottom: 0; width: 18.5cqw; border-radius: 2.8cqw; transition: transform 1.1s var(--ease); }
+.ph { display: none; }
 .win img, .ph img { display: block; width: 100%; height: auto; }
-.tool:hover .ph { transform: translateY(-1cqw); }
-.tool-shot figcaption { position: absolute; left: 0; bottom: 0; max-width: 68cqw; font-size: 13.5px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+.tool-shot figcaption { margin-top: 16px; font-size: 13.5px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
 
 /* The four command-line tools: a few words and a real session each. */
 .minis-h { margin-top: clamp(48px, 6vw, 80px); color: var(--ink); font-size: clamp(21px, 2vw, 27px); line-height: 1.15; letter-spacing: -.03em; font-weight: 600; }
@@ -439,10 +406,6 @@ h2 { color: var(--ink); font-size: clamp(30px, 4vw, 52px); line-height: 1.04; le
 @media (max-width: 960px) {
   .hero-in { grid-template-columns: 1fr; }
   .scene { max-width: 620px; width: 100%; justify-self: center; margin-top: 4vw; }
-  .proof-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .proof-row > div:nth-child(3) { padding-left: 0; border-left: 0; }
-  .proof-row > div:nth-child(n+3) { margin-top: 18px; border-top: 1px solid var(--line); }
-  .cap { grid-template-columns: 1fr; }
   .flow { grid-template-columns: 1fr; gap: 0; }
   .flow::before { display: none; }
   .flow li:not(:last-child)::after { content: ""; position: absolute; left: 20px; top: 41px; bottom: 0; width: 1px; background: var(--line-2); }
@@ -475,13 +438,6 @@ h2 { color: var(--ink); font-size: clamp(30px, 4vw, 52px); line-height: 1.04; le
   .scene { margin: 48px -8px -10px; width: calc(100% + 16px); }
   .stage { aspect-ratio: 1 / .9; }
   .stack { transform: translateY(9cqw) rotateX(57deg) rotateZ(-38deg); }
-  .proof-row > div { padding-right: 12px; }
-  .proof-row > div + div { padding-left: 14px; }
-  .proof-row > div:nth-child(3) { padding-left: 0; }
-  .proof-row dd { font-size: 13.5px; }
-  .cap-figs { gap: 12px; }
-  .cap-figs dt { font-size: 21px; }
-  .cap-figs dd { font-size: 12.5px; }
   .measures > div { padding: 20px 16px 22px; }
   .measures dd { font-size: 13.5px; }
   .kit { grid-template-columns: 1fr; }
@@ -496,13 +452,11 @@ h2 { color: var(--ink); font-size: clamp(30px, 4vw, 52px); line-height: 1.04; le
   .tool-shot figcaption { position: static; max-width: none; margin-top: 14px; }
   /* On a phone the phone capture is the readable one: show it alone, at a native size. */
   .tool-shot .win { display: none; }
-  .tool-shot .ph { position: static; width: min(72cqw, 300px); margin: 0 auto; border-radius: 26px; transition: none; }
+  .tool-shot .ph { display: block; width: min(72cqw, 300px); margin: 0 auto; border-radius: 26px; transition: none; }
   .tool:hover .ph { transform: none; }
   /* A terminal capture is unreadable at phone width: the same session is shown as text instead. */
   .tool-term { display: block; margin-top: 0; }
   .term { font-size: 11.5px; padding: 14px; }
-  .shipped { font-size: 13px; padding-right: 12px; border-radius: 18px; }
-  .shipped > .i { display: none; }
   .app-id { gap: 14px; }
   .app-icon { width: 56px; height: 56px; }
   .app-status { font-size: 13px; }
@@ -651,4 +605,107 @@ h2 { color: var(--ink); font-size: clamp(30px, 4vw, 52px); line-height: 1.04; le
 }
 @media print {
   .post-side { position: static; }
+}
+
+/* ============ FRONT PAGE ============ */
+/* The bar: on narrow screens the links and the theme fold into one menu. Pages without the menu keep the old bar. */
+.menu { display: flex; align-items: center; gap: 24px; margin-left: auto; }
+.menu .theme-seg { margin-left: 0; }
+.menu-btn { display: none; }
+@media (max-width: 1120px) {
+  .js .menu-btn { display: inline-flex; align-items: center; gap: 9px; flex: none; min-height: 40px; margin-left: auto; padding: 0 12px 0 14px; border: 1px solid var(--line-2); border-radius: 10px; color: var(--ink); font-size: 14px; font-weight: 540; }
+  .js .menu-btn .i { width: 16px; height: 16px; }
+  .js .menu-btn[aria-expanded="true"] { background: var(--tint); border-color: var(--line-3); }
+  .js .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100dvh - 60px); overflow-y: auto; margin: 0; padding: 8px var(--gutter) 24px; background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line-2); box-shadow: 0 30px 40px -24px rgba(0, 0, 0, .5); }
+  .js .menu.is-open { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 18px; }
+  .js .top .menu nav ul { display: grid; gap: 0; }
+  .js .top .menu nav li { display: block; }
+  .js .top .menu nav a, .js .top .menu nav a.nav-cta { display: flex; align-items: center; min-height: 46px; padding: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; color: var(--ink); font-size: 18px; font-weight: 520; letter-spacing: -.015em; }
+  .js .menu .theme-seg { align-self: flex-start; }
+  .js .menu .theme-seg button { width: 48px; height: 40px; }
+}
+@media (max-width: 640px) { .top:has(.menu) .brand-role { overflow: visible; } }
+
+/* The first view: the whole range in one row, each entry leading to its example. */
+.range { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: clamp(4px, 1vw, 16px); border-top: 1px solid var(--line-2); }
+.range li + li { border-left: 1px solid var(--line); }
+.range a { display: block; height: 100%; padding: 18px 14px 6px 18px; }
+.range li:first-child a { padding-left: 0; }
+.range b { display: block; color: var(--ink); font-size: 15.5px; line-height: 1.25; letter-spacing: -.015em; font-weight: 600; }
+.range span { display: block; margin-top: 6px; color: var(--muted); font-size: 13.5px; line-height: 1.4; text-wrap: pretty; transition: color .2s; }
+.range a:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--line-3); }
+.range a:hover span { color: var(--body); }
+@media (min-width: 961px) { .hero { padding-top: clamp(24px, 2.6vw, 40px); padding-bottom: clamp(28px, 3vw, 44px); } .hero .stage { aspect-ratio: 1 / .92; } }
+
+/* Work that other people accepted, in one line under the buttons. */
+.hero-fixes { margin-top: 22px; font-size: 14.5px; color: var(--muted); }
+.hero-fixes a:hover { color: var(--body); }
+.hero-fixes b { color: var(--ink); font-weight: 560; }
+.hero-fixes .i { width: 14px; height: 14px; margin-left: 2px; vertical-align: -2px; }
+
+/* What I build: the kind of work, its example, and the one thing to check. */
+.caps { border-top: 1px solid var(--line-2); }
+.cap { display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 13fr) minmax(0, 12fr); gap: 24px clamp(24px, 3.4vw, 52px); align-items: start; padding: clamp(28px, 3vw, 40px) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 60px; }
+.cap-id { display: grid; justify-items: start; gap: 16px; }
+.cap-ic { box-sizing: content-box; width: 26px; height: 26px; padding: 9px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--tint); fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.cap h3 { color: var(--ink); font-size: clamp(21px, 1.9vw, 26px); line-height: 1.12; letter-spacing: -.03em; font-weight: 600; text-wrap: balance; }
+.cap-line { max-width: 24em; font-size: 15px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.cap-shot { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--shot-edge); border-radius: 12px; background: var(--bg-2); box-shadow: var(--shot-shadow); }
+.cap-shot img { position: absolute; left: 0; top: 0; width: var(--z, 100%); max-width: none; height: auto; transform: translate(var(--x, 0), var(--y, 0)); }
+.cap-shot.tv16 { aspect-ratio: 16 / 9; }
+.tv16 img { height: 100%; width: 100%; object-fit: cover; }
+/* Each picture is the tool's own screen, moved so that its answer can be read at this size. */
+.z-ballast { --z: 230%; --x: -20.6%; --y: -23.5%; }
+.z-evalbench { --z: 230%; --x: -2%; --y: -22%; }
+.z-seaward { --z: 158%; --x: 0; --y: -5%; }
+.z-vesper { --z: 180%; --x: -19%; --y: 0; }
+.cap-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film-btn { display: none; }
+.js .film-btn { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(10, 11, 14, .62); color: #fff; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .2s; }
+.film-btn:hover { background: rgba(10, 11, 14, .82); }
+.film-btn svg { width: 18px; height: 18px; fill: currentColor; }
+.film-btn .f-pause, .is-playing .film-btn .f-play { display: none; }
+.is-playing .film-btn .f-pause { display: block; }
+.cap-ex h4 { margin: 0; color: var(--ink); font-size: 21px; line-height: 1.15; letter-spacing: -.025em; font-weight: 620; }
+.cap-ex h4 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.cap-ex p { margin-top: 8px; font-size: 15.5px; line-height: 1.5; text-wrap: pretty; }
+.cap-ex .cap-fact { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line-2); color: var(--ink); }
+.cap-fact b { display: block; margin-bottom: 4px; font: 500 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ok); }
+.cap-ex .btn { margin-top: 14px; padding: 8px 13px; font-size: 14.5px; }
+.cap-ex .cap-see { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
+.measures dd a { display: flex; align-items: center; gap: 6px; margin-top: 12px; color: var(--ink); font-weight: 520; }
+.measures dd a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-3); }
+.found a { color: var(--ink); border-bottom: 1px solid var(--line-3); }
+
+/* The interactive page, shown by its own drawing. */
+.thread { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); margin-top: clamp(36px, 4vw, 56px); border: 1px solid var(--line-2); border-radius: 16px; overflow: hidden; background: var(--bg-1); transition: border-color .2s; }
+.thread:hover { border-color: var(--line-3); }
+.thread-pic img { display: block; width: 100%; height: 100%; min-height: 240px; object-fit: cover; object-position: 70% 50%; }
+.thread-text { display: grid; align-content: center; gap: 12px; padding: clamp(24px, 3vw, 44px); }
+.thread-text > * { grid-column: 1; grid-row: auto; }
+.thread-t { color: var(--ink); font-size: clamp(22px, 2.2vw, 30px); line-height: 1.12; letter-spacing: -.03em; font-weight: 600; text-wrap: balance; }
+.thread-line { line-height: 1.55; text-wrap: pretty; }
+.thread-more { margin-top: 16px; font-size: 15px; }
+.thread-more a { color: var(--ink); border-bottom: 1px solid var(--line-3); }
+
+@media (max-width: 960px) {
+  .hero-in { gap: 32px; }
+  .hero .scene { order: 3; margin-top: 0; }
+  .range { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
+  .range li { border-bottom: 1px solid var(--line); }
+  .range li:nth-child(odd) { border-left: 0; }
+  .range a { padding: 14px 12px 14px 14px; }
+  .range li:nth-child(odd) a { padding-left: 0; }
+  .cap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cap-id { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px 16px; }
+  .cap-line { grid-column: 1 / -1; max-width: 40em; }
+  .thread { grid-template-columns: minmax(0, 1fr); }
+  .thread-pic img { min-height: 0; height: auto; aspect-ratio: 2 / 1; }
+}
+@media (max-width: 640px) {
+  .cap { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  /* The top of each phone screen says enough here; the demo shows the rest. */
+  .tool-shot .ph { max-height: 400px; border-radius: 26px 26px 0 0; border-bottom: 0; box-shadow: none; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+  .cap-ex .btn, .menu-btn { min-height: 44px; }
 }

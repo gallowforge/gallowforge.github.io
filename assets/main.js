@@ -86,6 +86,16 @@
     });
   });
 
+  // On a narrow screen the links and the theme sit behind one button.
+  var menu = document.getElementById('menu'), menuBtn = document.querySelector('.menu-btn');
+  if (menu && menuBtn) {
+    var open = function (on) { menu.classList.toggle('is-open', on); menuBtn.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+    menuBtn.addEventListener('click', function () { open(menuBtn.getAttribute('aria-expanded') !== 'true'); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) open(false); });
+    document.addEventListener('click', function (e) { if (!menu.contains(e.target) && !menuBtn.contains(e.target)) open(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('is-open')) { open(false); menuBtn.focus(); } });
+  }
+
   // The stack assembles once, then leans gently toward the pointer.
   var stack = document.getElementById('stack');
   if (stack) {
@@ -124,4 +134,17 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     links.forEach(function (a) { var s = document.getElementById(a.dataset.spy); if (s) spy.observe(s); });
   }
+
+  // The clip plays, without sound, only while it is on screen. Its button always wins; with reduced motion it waits for it.
+  document.querySelectorAll('video[data-loop]').forEach(function (v) {
+    var btn = v.parentNode.querySelector('.film-btn'), held = calm;
+    var show = function () { v.parentNode.classList.toggle('is-playing', !v.paused); if (btn) btn.setAttribute('aria-label', v.paused ? 'Play the clip' : 'Pause the clip'); };
+    var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    v.muted = true;
+    v.addEventListener('play', show); v.addEventListener('pause', show);
+    if (btn) btn.addEventListener('click', function () { held = !v.paused; if (held) v.pause(); else play(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) v.pause(); else if (!held) play();
+    }, { threshold: .35 }).observe(v);
+  });
 })();
