@@ -434,6 +434,22 @@
           <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
         </a>
       </li>
+      <li class="note" id="kubescape-agent-scan" data-rise>
+        <a class="note-a" href="https://github.com/kubescape/kubescape/pull/7626">
+          <h3 class="note-t">Kubescape: an agent's scan uses your settings</h3>
+          <p class="tool-kind">Go · CNCF project · merged</p>
+          <p class="note-line">Settings for Kubescape can live in the cluster itself. Its list for AI agents read them there, but the scans an agent started did not, so a check could pass or fail for a reason the list never showed. Now both read the same place, and a scan says so when it could not.</p>
+          <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
+        </a>
+      </li>
+      <li class="note" id="kubescape-docs" data-rise>
+        <a class="note-a" href="https://github.com/kubescape/kubescape/pull/7625">
+          <h3 class="note-t">Kubescape: an empty answer is not an install</h3>
+          <p class="tool-kind">Shell and Go · CNCF project · merged</p>
+          <p class="note-line">The install command in Kubescape's documentation handed whatever arrived straight to bash. When nothing arrived it could still end in success, and a build went on without its scanner. Now all 27 places stop with an error, and a test runs every one of them against a local server.</p>
+          <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
+        </a>
+      </li>
       <li class="note" id="backrest" data-rise>
         <a class="note-a" href="https://github.com/garethgeorge/backrest/pull/1558">
           <h3 class="note-t">Backrest: an upgrade never leaves you with nothing</h3>

@@ -199,6 +199,20 @@
       "line": "Its server for AI agents (MCP) lists the inputs a scan really uses when the configuration is empty. Merged pull request."
     },
     {
+      "project": "Kubescape",
+      "about": "CNCF security scanner for Kubernetes",
+      "language": "Go",
+      "url": "https://github.com/kubescape/kubescape/pull/7626",
+      "line": "Scans started by an AI agent (MCP) use the control inputs stored in the cluster, the same ones its list shows, and report when they could not be read. Merged pull request."
+    },
+    {
+      "project": "Kubescape",
+      "about": "CNCF security scanner for Kubernetes",
+      "language": "Shell",
+      "url": "https://github.com/kubescape/kubescape/pull/7625",
+      "line": "The documented install command fails when the download is empty or answers with an error, in all 27 places, instead of ending in success. Merged pull request."
+    },
+    {
       "project": "Backrest",
       "about": "web interface for restic backups",
       "language": "Shell",
