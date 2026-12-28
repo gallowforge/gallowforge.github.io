@@ -85,7 +85,7 @@
         <a class="btn" href="https://github.com/gallowforge" rel="me">GitHub <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
         <a class="btn" href="https://www.linkedin.com/in/gallowforge/" rel="me">LinkedIn <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
       </div>
-      <p class="hero-fixes"><a href="#fixes">Fixes merged into <b>Kubescape</b>, <b>ArchiveBox</b>, <b>Easegress</b>, <b>Moon</b> and <b>Porter</b> <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a></p>
+      <p class="hero-fixes"><a href="#fixes">Fixes merged into <b>Kubescape</b>, <b>ArchiveBox</b>, <b>Backrest</b>, <b>Easegress</b>, <b>Moon</b> and <b>Porter</b> <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a></p>
     </div>
 
     <!-- The stack: the four layers of a complete system, drawn as plates. No product is pictured. -->
@@ -408,6 +408,14 @@
           <h3 class="note-t">Kubescape: AI tools see the real settings</h3>
           <p class="tool-kind">Go · CNCF project · merged</p>
           <p class="note-line">Kubescape can also answer AI agents. When its settings were empty, it told them that nothing was set, while a scan of the same settings used the built-in defaults. Now an agent is shown those defaults, and a test compares the two, input by input.</p>
+          <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
+        </a>
+      </li>
+      <li class="note" id="backrest" data-rise>
+        <a class="note-a" href="https://github.com/garethgeorge/backrest/pull/1558">
+          <h3 class="note-t">Backrest: an upgrade never leaves you with nothing</h3>
+          <p class="tool-kind">Shell · 8,000 stars · merged</p>
+          <p class="note-line">Backrest runs backups from a web page. Its installer removes the old version before it adds the new one. When the download stopped between the two, the backup program was gone, and it could still report success. Now an incomplete script changes nothing. I tried every possible cut, byte by byte: more than 31,000.</p>
           <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
         </a>
       </li>

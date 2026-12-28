@@ -195,6 +195,13 @@
       "line": "Its server for AI agents (MCP) lists the inputs a scan really uses when the configuration is empty. Merged pull request."
     },
     {
+      "project": "Backrest",
+      "about": "web interface for restic backups",
+      "language": "Shell",
+      "url": "https://github.com/garethgeorge/backrest/pull/1558",
+      "line": "An upgrade whose download is cut short no longer removes the old version without installing the new one: the installer runs nothing. Merged pull request."
+    },
+    {
       "project": "Easegress",
       "about": "CNCF traffic orchestration system",
       "language": "Shell",
