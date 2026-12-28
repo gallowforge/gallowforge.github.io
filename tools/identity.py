@@ -7,7 +7,7 @@
                                    the app's version) and save the answers in data/live.json
     tools/identity.py --cv FILE    rewrite data/cv.md from the plain CV's HTML source
 
-It writes the JSON-LD block and the elements marked data-live in index.html, llms.txt,
+It writes the JSON-LD block and the elements marked data-live or data-when in index.html, llms.txt,
 llms-full.txt and sitemap.xml. A run that finds nothing new changes no file, so it can run
 on a schedule. Changed addresses are printed one per line after "changed:", for the search
 engine ping. Python standard library only.
@@ -89,7 +89,10 @@ def fetch(ident, live):
         try:
             got, _ = get(f"https://itunes.apple.com/lookup?id={app['app_store_id']}&country=us")
             if got.get('results'):
-                live.setdefault('apps', {})[app['slug']] = {'version': got['results'][0]['version']}
+                entry = {'version': got['results'][0]['version']}
+                if not app.get('app_store_url'):  # its first day in the store: the address comes from Apple
+                    entry['url'] = got['results'][0]['trackViewUrl'].split('?')[0]
+                live.setdefault('apps', {})[app['slug']] = entry
         except Exception as e:  # noqa: BLE001
             print(f"kept the last known values for {app['slug']}: {e}", file=sys.stderr)
     return live
@@ -144,6 +147,11 @@ def cv_markdown(path):
 
 # ---- the outputs --------------------------------------------------------------------------
 
+def store_url(live, app):
+    """The app's address in the App Store, or None while it is not there yet."""
+    return app.get('app_store_url') or (live.get('apps', {}).get(app['slug']) or {}).get('url')
+
+
 def tool_version(live, slug):
     return (live.get('tools', {}).get(slug) or {}).get('version')
 
@@ -163,10 +171,10 @@ def json_ld(ident, live, modified):
          'sameAs': p['same_as'], 'knowsAbout': p['knows_about']},
     ]
     for a in ident['apps']:
-        if not a.get('app_store_url'):
+        if not store_url(live, a):
             continue
         node = {'@type': 'SoftwareApplication', '@id': f"{SITE}/{a['slug']}/#app", 'name': a['name'],
-                'alternateName': a['store_name'], 'url': f"{SITE}/{a['slug']}/", 'installUrl': a['app_store_url'],
+                'alternateName': a['store_name'], 'url': f"{SITE}/{a['slug']}/", 'installUrl': store_url(live, a),
                 'applicationCategory': a['category'], 'operatingSystem': a['platforms'],
                 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}, 'author': {'@id': ME}}
         version = (live.get('apps', {}).get(a['slug']) or {}).get('version')
@@ -243,8 +251,10 @@ def llms(ident, live, full=False):
     for a in ident['apps']:
         version = (live.get('apps', {}).get(a['slug']) or {}).get('version')
         line = f"- [{a['name']}]({SITE}/{a['slug']}/): {a['line']}"
-        if a.get('app_store_url'):
-            line += f" Free on the App Store{', version ' + version if version else ''}: {a['app_store_url']}."
+        if store_url(live, a):
+            line += f" Free on the App Store{', version ' + version if version else ''}: {store_url(live, a)}."
+        elif a.get('waiting'):
+            line += ' ' + a['waiting']
         line += ' Closed source.'
         if full and a.get('proof'):
             line += ' ' + a['proof']
@@ -293,6 +303,24 @@ def live_elements(page, values):
     return page
 
 
+def app_state(page, ident, live):
+    """Show what is true today. Elements marked data-when="slug-live" are for an app that is in the
+    App Store, data-when="slug-waiting" for one that is not there yet; the other one gets `hidden`."""
+    for a in ident['apps']:
+        url = store_url(live, a)
+
+        def mark(m):
+            tag = re.sub(r' hidden(?=[ >])', '', m.group(0))
+            wanted = m.group(1) == ('live' if url else 'waiting')
+            if not wanted:
+                tag = re.sub(r'( data-when="[^"]*")', r'\1 hidden', tag, count=1)
+            elif url and tag.startswith('<a '):
+                tag = re.sub(r'href="[^"]*"', f'href="{url}"', tag, count=1)
+            return tag
+        page = re.sub(r'<[a-z0-9]+\b[^>]*\bdata-when="%s-(live|waiting)"[^>]*>' % re.escape(a['slug']), mark, page)
+    return page
+
+
 def sitemap(changed, today):
     old = read('sitemap.xml', '')
     known = dict(re.findall(r'<loc>([^<]+)</loc>(?:<lastmod>([^<]+)</lastmod>)?', old))
@@ -326,7 +354,7 @@ def main(argv):
         values = {'tagged-versions': tags or None}
         for a in ident['apps']:
             values[a['slug'] + '-version'] = (live.get('apps', {}).get(a['slug']) or {}).get('version')
-        return live_elements(page, values)
+        return app_state(live_elements(page, values), ident, live)
 
     # The page's "modified" date moves only when something else on the page did.
     home_changed = build(modified) != read('index.html')

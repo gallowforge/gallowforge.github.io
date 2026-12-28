@@ -64,7 +64,11 @@
       "slug": "ethereal",
       "name": "Ethereal",
       "store_name": "Ethereal",
-      "line": "a daily coach for meals, movement and the day, for iPhone, iPad, Mac and Apple TV, with HealthKit and widgets. Version 1.0 is on its way to the App Store.",
+      "line": "a daily coach for meals, movement and the day, with HealthKit, widgets and private iCloud sync: 473 recipes and 162 animated home exercises. One SwiftUI codebase; it opens on iPhone and iPad, and the Mac and Apple TV versions come next.",
+      "waiting": "Version 1.0 is submitted to the App Store.",
+      "app_store_id": "6837915655",
+      "category": "HealthApplication",
+      "platforms": "iOS, iPadOS",
       "proof": "1,400+ automated tests."
     }
   ],

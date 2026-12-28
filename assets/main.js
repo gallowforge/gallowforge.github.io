@@ -148,3 +148,24 @@
     }, { threshold: .35 }).observe(v);
   });
 })();
+
+/* Ethereal's row of pictures: two buttons that move it by what fits on screen. Without this script the row still scrolls. */
+(function () {
+  var row = document.querySelector("[data-posters] ul"), nav = document.querySelector(".posters-nav");
+  if (!row || !nav) return;
+  var buttons = nav.querySelectorAll("button"), calm = matchMedia("(prefers-reduced-motion: reduce)");
+  function mark() {
+    var room = row.scrollWidth - row.clientWidth;
+    nav.hidden = room < 8;
+    buttons[0].disabled = row.scrollLeft < 8;
+    buttons[1].disabled = row.scrollLeft > room - 8;
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      row.scrollBy({ left: b.dataset.step * row.clientWidth * 0.75, behavior: calm.matches ? "auto" : "smooth" });
+    });
+  });
+  row.addEventListener("scroll", mark, { passive: true });
+  addEventListener("resize", mark);
+  mark();
+})();

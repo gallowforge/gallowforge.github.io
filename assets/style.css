@@ -709,3 +709,33 @@ h2 { color: var(--ink); font-size: clamp(30px, 4vw, 52px); line-height: 1.04; le
   .tool-shot .ph { max-height: 400px; border-radius: 26px 26px 0 0; border-bottom: 0; box-shadow: none; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
   .cap-ex .btn, .menu-btn { min-height: 44px; }
 }
+
+/* Ethereal's pictures: its own App Store posters in a row that runs to the panel's edge and can be moved by hand,
+   by arrow keys or with the two buttons. Under them, the two versions that come next, on their own screens. */
+[hidden] { display: none !important; }
+.posters { position: relative; margin-top: clamp(28px, 3.6vw, 52px); }
+.posters ul { display: flex; gap: clamp(12px, 1.25vw, 18px); margin: 0; padding: 6px clamp(24px, 3.8vw, 56px) 34px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity; scroll-padding-inline: clamp(24px, 3.8vw, 56px); scrollbar-width: none; }
+.posters ul::-webkit-scrollbar { display: none; }
+.posters ul:focus-visible { outline: 2px solid var(--hue-ink); outline-offset: -4px; border-radius: 20px; }
+.posters li { flex: none; width: clamp(208px, 19.4vw, 262px); scroll-snap-align: start; }
+.posters img { display: block; width: 100%; height: auto; border-radius: clamp(18px, 1.7vw, 24px); box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 18px 30px -18px rgba(10, 40, 26, .5); }
+.posters-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 clamp(24px, 3.8vw, 56px) clamp(24px, 2.8vw, 36px); color: var(--muted); font-size: 14px; }
+.posters-foot p { max-width: 52em; text-wrap: pretty; }
+.posters-nav { display: flex; gap: 8px; flex: none; }
+.posters-nav button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-3); background: transparent; color: var(--ink); cursor: pointer; transition: background-color .2s, opacity .2s; }
+.posters-nav button:hover { background: var(--tint); }
+.posters-nav button:disabled { opacity: .35; cursor: default; }
+.posters-nav .i { width: 16px; height: 16px; margin: 0; }
+.next-up { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: center; margin: 0 clamp(24px, 3.8vw, 56px); padding: clamp(26px, 3vw, 40px) 0 clamp(20px, 2.4vw, 32px); border-top: 1px solid var(--line-2); }
+.next-up h4 { margin: 0; color: var(--ink); font-size: clamp(20px, 1.8vw, 25px); line-height: 1.2; letter-spacing: -.025em; font-weight: 600; }
+.next-up p { margin-top: 10px; color: var(--body); font-size: 16px; line-height: 1.55; text-wrap: pretty; }
+.screens--two { margin: 0; aspect-ratio: 2.1; }
+.screens--two .tv { width: 66%; left: 34%; }
+.screens--two .mac { width: 52%; left: 3%; bottom: 1.6cqw; }
+@media (max-width: 860px) {
+  .next-up { grid-template-columns: 1fr; }
+  .screens--two { aspect-ratio: 1.9; }
+  .posters li { width: min(62vw, 250px); }
+}
+@media (hover: none) { .posters-nav { display: none; } }
