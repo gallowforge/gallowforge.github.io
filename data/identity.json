@@ -213,6 +213,13 @@
       "line": "The documented install command fails when the download is empty or answers with an error, in all 27 places, instead of ending in success. Merged pull request."
     },
     {
+      "project": "Kubescape",
+      "about": "CNCF security scanner for Kubernetes",
+      "language": "Go",
+      "url": "https://github.com/kubescape/kubescape/pull/7686",
+      "line": "Every scan of a live cluster started by an AI agent (MCP) reports the control inputs it used, which source they came from, and why another source was not used. Merged pull request."
+    },
+    {
       "project": "nginx-proxy",
       "about": "automatic reverse proxy for Docker",
       "language": "Shell",
