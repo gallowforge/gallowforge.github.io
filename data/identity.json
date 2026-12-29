@@ -213,6 +213,13 @@
       "line": "The documented install command fails when the download is empty or answers with an error, in all 27 places, instead of ending in success. Merged pull request."
     },
     {
+      "project": "nginx-proxy",
+      "about": "automatic reverse proxy for Docker",
+      "language": "Shell",
+      "url": "https://github.com/nginx-proxy/nginx-proxy/pull/2817",
+      "line": "The certificate its tests trust was about to expire, which would have failed 118 of the 478 tests. It is renewed with the same key, so the 23 certificates that depend on it stay as they are. Merged pull request."
+    },
+    {
       "project": "Backrest",
       "about": "web interface for restic backups",
       "language": "Shell",
