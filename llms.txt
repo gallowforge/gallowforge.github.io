@@ -63,6 +63,7 @@ All MIT licensed, each with its tests, documentation and releases.
 
 ## Research
 
+- [Is it really saved?](https://gallowforge.dev/research/is-it-really-saved/): Of 68 “safe save” functions picked by hand, 14 reported success and left a damaged file in place of the good one when space ran short. Reference chart, not peer reviewed. Data and code: https://github.com/gallowforge/is-it-really-saved.
 - [Which model does it ask for?](https://gallowforge.dev/research/which-model-does-it-ask-for/): Of 32 popular Python packages whose own example asks for a model, 13 ask for one that is gone or stops by 14 January 2027. Reference chart, not peer reviewed. Data and code: https://github.com/gallowforge/which-model-does-it-ask-for.
 - [How long will it wait?](https://gallowforge.dev/research/how-long-will-it-wait/): Of 36 HTTP clients with no timeout set, 17 were still waiting after 5.5 hours when the server said nothing. Reference chart, not peer reviewed. Data and code: https://github.com/gallowforge/how-long-will-it-wait.
 - [Half an Installer](https://gallowforge.dev/research/half-an-installer/): If the download stops early, 298 of 494 scripts that popular READMEs hand to a shell can be left unfinished with no error; by a narrow rule, 182. Preprint, not peer reviewed. Data and code: https://github.com/gallowforge/half-an-installer.

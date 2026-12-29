@@ -407,11 +407,16 @@ def chart_figure(p, svg):
     return (f'<figure class="study-fig">\n          <div role="img" aria-label="{attr(p["answer"])}">{svg}</div>\n        </figure>')
 
 
+def in_words(label):
+    """A label inside a sentence, with one article: some labels begin with it."""
+    return "the " + label.lower().removeprefix("the ")
+
+
 def study(p, figure):
     at = f"/research/{p['slug']}/"
     long = lambda n: "one page" if n == 1 else f"{n} pages"
-    way = lambda key, label, to: (f'          <div><dt>{label}</dt><dd><a href="{at}{to}" aria-label="Read the {label.lower()}">Read {ARROW_ON}</a>'
-                                  f'<a href="{at}{to}{p[key]["pdf"].rsplit("/", 1)[1]}" aria-label="The {label.lower()} as PDF, {long(p[key]["pages"])}">PDF, {long(p[key]["pages"])} {DOWN}</a></dd></div>')
+    way = lambda key, label, to: (f'          <div><dt>{label}</dt><dd><a href="{at}{to}" aria-label="Read {in_words(label)}">Read {ARROW_ON}</a>'
+                                  f'<a href="{at}{to}{p[key]["pdf"].rsplit("/", 1)[1]}" aria-label="{in_words(label).capitalize()} as PDF, {long(p[key]["pages"])}">PDF, {long(p[key]["pages"])} {DOWN}</a></dd></div>')
     ways = "\n".join(way(key, label, to) for key, label, to in versions(p))
     return f"""      <li class="study">
         <div class="study-say">

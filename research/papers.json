@@ -1,5 +1,24 @@
 [
   {
+    "slug": "is-it-really-saved",
+    "kind": "chart",
+    "title": "Is it really saved?",
+    "answer": "Of 68 “safe save” functions picked by hand, 14 reported success and left a damaged file in place of the good one when space ran short.",
+    "abstract": "Of 68 “safe save” functions picked by hand, 14 reported success and left a damaged file in place of the good one when space ran short. Another 10 reported the error, but the good old file was already gone. 43 kept the old file and said so.",
+    "state": "Reference chart, not peer reviewed",
+    "author": "Ali Husain",
+    "date": "2026-12-29",
+    "date_long": "29 December 2026",
+    "url": "https://gallowforge.dev/research/is-it-really-saved/",
+    "data": "https://github.com/gallowforge/is-it-really-saved",
+    "short": {
+      "title": "Is it really saved?",
+      "url": "https://gallowforge.dev/research/is-it-really-saved/",
+      "pdf": "https://gallowforge.dev/research/is-it-really-saved/is-it-really-saved.pdf",
+      "pages": 1
+    }
+  },
+  {
     "slug": "which-model-does-it-ask-for",
     "kind": "chart",
     "title": "Which model does it ask for?",
