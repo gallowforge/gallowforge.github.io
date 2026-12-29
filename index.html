@@ -31,7 +31,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=1228e">
+<link rel="stylesheet" href="assets/style.css?v=1230d">
+<link rel="stylesheet" href="assets/home.css?v=1230d">
 <noscript><style>.theme-seg { display: none; } @media (prefers-color-scheme: dark) { .lt, [data-lt] { display: none !important; } } @media (prefers-color-scheme: light) { .dk, [data-dk] { display: none !important; } } [data-rise] { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 <body>
@@ -54,7 +55,6 @@
     <nav aria-label="Sections">
       <ul>
         <li><a href="#build" data-spy="build">What I build</a></li>
-        <li><a href="#apps" data-spy="apps">Apps</a></li>
         <li><a href="#fixes" data-spy="fixes">Fixes</a></li>
         <li><a href="#open" data-spy="open">Open source</a></li>
         <li><a href="#writing" data-spy="writing">Writing</a></li>
@@ -157,7 +157,7 @@
       <li><a href="#kind-apple"><b>Native Apple apps</b><span>Repertory, on the App Store</span></a></li>
       <li><a href="#kind-web"><b>Web apps and tools</b><span>Ballast, open it and use it</span></a></li>
       <li><a href="#kind-ai"><b>AI and LLM systems</b><span>Evalbench, picks a model and shows why</span></a></li>
-      <li><a href="#kind-infra"><b>Infrastructure and security</b><span>Seaward, checked against a real kernel</span></a></li>
+      <li><a href="#kind-infra"><b>Infrastructure, security</b><span>Seaward, checked against a real kernel</span></a></li>
       <li><a href="#kind-design"><b>Product design</b><span>Vesper, the answer before the detail</span></a></li>
       <li><a href="#kind-video"><b>Video and audio</b><span>A picture book that turns its own pages</span></a></li>
     </ul>
@@ -165,132 +165,37 @@
 </section>
 
 <!-- ============ WHAT I BUILD ============ -->
-<section class="sect" id="build" aria-labelledby="build-h">
+<section class="build" id="build" aria-labelledby="build-h">
   <div class="wrap">
-    <header class="sect-head">
-      <span class="sect-no">What I build</span>
-      <h2 id="build-h">Six kinds of work, <span>one standard.</span></h2>
-      <p>I work across all of them, so the interface, the logic and the machine it runs on are designed together. Here is one example of each, and one thing about it you can check yourself.</p>
+    <header class="build-h">
+      <h2 class="build-t" id="build-h">Six kinds of work, one standard.</h2>
+      <p>I work across all of them, so the interface, the logic and the machine it runs on are designed together. The parts that move are the real thing in small: try them.</p>
     </header>
-
-    <ol class="caps">
-      <li class="cap" id="kind-apple" data-rise>
-        <div class="cap-id">
-          <svg class="cap-ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="5" width="18" height="34" rx="4"/><path d="M21 10h6"/><path d="M6 43h36"/></svg>
-          <h3>Native Apple apps</h3>
-          <p class="cap-line">SwiftUI and SwiftData, HealthKit, StoreKit, widgets, Live Activities, App Intents and private iCloud sync.</p>
-        </div>
-        <a class="cap-shot tv16" href="#rep-h" tabindex="-1" aria-hidden="true"><img class="lt" src="assets/img/rep-tv-light.webp" alt="" width="1600" height="900" loading="lazy"><img class="dk" src="assets/img/rep-tv-dark.webp" alt="" width="1600" height="900" loading="lazy"></a>
-        <div class="cap-ex">
-          <h4><a href="#rep-h">Repertory</a></h4>
-          <p>A film and TV tracker for iPhone, iPad, Mac and Apple TV, from one SwiftUI codebase.</p>
-          <p class="cap-fact"><b>Check it</b>Its App Store page lists all four devices, and says the app collects no data.</p>
-          <a class="btn" href="https://apps.apple.com/us/app/repertory-movie-tv-tracker/id6838458690">App Store page <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-          <p class="cap-see">Also: <a href="#eth-h">Ethereal</a>, a daily coach<span data-when="ethereal-waiting">, on its way</span></p>
-        </div>
-      </li>
-      <li class="cap" id="kind-web" data-rise>
-        <div class="cap-id">
-          <svg class="cap-ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="30" rx="3"/><path d="M4 16h40"/><path d="M10 24h14M10 30h22"/></svg>
-          <h3>Web apps, services and tools</h3>
-          <p class="cap-line">Offline-first apps, services and command-line tools in Go, Python and TypeScript, engines compiled to WebAssembly.</p>
-        </div>
-        <a class="cap-shot z-ballast" href="#ballast" tabindex="-1" aria-hidden="true"><img class="lt" src="assets/img/tools/ballast-desktop-light.webp" alt="" width="1920" height="1200" loading="lazy"><img class="dk" src="assets/img/tools/ballast-desktop-dark.webp" alt="" width="1920" height="1200" loading="lazy"></a>
-        <div class="cap-ex">
-          <h4><a href="#ballast">Ballast</a></h4>
-          <p>Turns savings into a monthly salary and shows what is safe to spend today.</p>
-          <p class="cap-fact"><b>Check it</b>Choose “Look around with made-up money”, turn your connection off and reload: it still works, with no account.</p>
-          <a class="btn" href="https://gallowforge.dev/ballast/">Open the app <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-          <p class="cap-see">Also: <a href="#verbatim">Verbatim</a>, search across every AI conversation you have had</p>
-        </div>
-      </li>
-      <li class="cap" id="kind-ai" data-rise>
-        <div class="cap-id">
-          <svg class="cap-ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="10" r="4"/><circle cx="10" cy="34" r="4"/><circle cx="38" cy="34" r="4"/><circle cx="24" cy="26" r="3"/><path d="M24 14v9M21.5 28 13 32M26.5 28 35 32"/></svg>
-          <h3>AI and LLM systems</h3>
-          <p class="cap-line">Model evaluation, agent memory, tool servers (MCP), guardrails, and reviewers that judge work they did not write.</p>
-        </div>
-        <a class="cap-shot z-evalbench" href="#evalbench" tabindex="-1" aria-hidden="true"><img class="lt" src="assets/img/tools/evalbench-desktop-light.webp" alt="" width="1920" height="1200" loading="lazy"><img class="dk" src="assets/img/tools/evalbench-desktop-dark.webp" alt="" width="1920" height="1200" loading="lazy"></a>
-        <div class="cap-ex">
-          <h4><a href="#evalbench">Evalbench</a></h4>
-          <p>Names the cheapest AI model that is good enough for a job, with the evidence.</p>
-          <p class="cap-fact"><b>Check it</b>The demo compares five invented models. Drag the bar from 90% to 100%, and its answer changes in front of you.</p>
-          <a class="btn" href="https://gallowforge.dev/evalbench/">Live demo <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-          <p class="cap-see">Also: <a href="#holdfast">Holdfast</a> and <a href="#agent-guardrails">agent-guardrails</a></p>
-        </div>
-      </li>
-      <li class="cap" id="kind-infra" data-rise>
-        <div class="cap-id">
-          <svg class="cap-ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="10" rx="2"/><rect x="6" y="19" width="36" height="10" rx="2"/><rect x="6" y="32" width="36" height="10" rx="2"/><path d="M12 11h2M12 24h2M12 37h2"/></svg>
-          <h3>Infrastructure, security and reliability</h3>
-          <p class="cap-line">Linux, containers, systemd, CI/CD, DNS, TLS, private networks, threat models, monitoring and restore drills.</p>
-        </div>
-        <a class="cap-shot z-seaward" href="#seaward" tabindex="-1" aria-hidden="true"><img class="lt" src="assets/img/tools/seaward-desktop-light.webp" alt="" width="1920" height="1200" loading="lazy"><img class="dk" src="assets/img/tools/seaward-desktop-dark.webp" alt="" width="1920" height="1200" loading="lazy"></a>
-        <div class="cap-ex">
-          <h4><a href="#seaward">Seaward</a></h4>
-          <p>Shows which ports on a Linux server can really be reached from outside, and the rule that decides.</p>
-          <p class="cap-fact"><b>Check it</b>Its answers were compared with a real Linux kernel on 2,136 packets: no disagreement, and 12 it calls undecided.</p>
-          <a class="btn" href="https://github.com/gallowforge/seaward#how-it-is-tested">Test table <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-          <p class="cap-see">Also: <a href="#homelab">homelab</a> and <a href="#kubescape">a security fix in Kubescape</a></p>
-        </div>
-      </li>
-      <li class="cap" id="kind-design" data-rise>
-        <div class="cap-id">
-          <svg class="cap-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40 30 18l6 6-22 22H8z" transform="translate(0 -4)"/><path d="M28 16l6-6 6 6-6 6"/></svg>
-          <h3>Product design and UX</h3>
-          <p class="cap-line">A design system for each product, in light and dark, for phone and desktop together, checked against WCAG 2.1 AA.</p>
-        </div>
-        <a class="cap-shot z-vesper" href="#vesper" tabindex="-1" aria-hidden="true"><img class="lt" src="assets/img/tools/vesper-desktop-light.webp" alt="" width="1920" height="1200" loading="lazy"><img class="dk" src="assets/img/tools/vesper-desktop-dark.webp" alt="" width="1920" height="1200" loading="lazy"></a>
-        <div class="cap-ex">
-          <h4><a href="#vesper">Vesper</a></h4>
-          <p>One page for a whole server, in plain words, with the answer before any detail.</p>
-          <p class="cap-fact"><b>Check it</b>Choose “Incident” in the demo: the page opens with what is down, for how long and what was done.</p>
-          <a class="btn" href="https://gallowforge.dev/vesper/">Live demo <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-          <p class="cap-see">Also: <a href="https://github.com/gallowforge/ballast#how-it-is-tested">44 accessibility audits of Ballast</a>, no violations</p>
-        </div>
-      </li>
-      <li class="cap" id="kind-video" data-rise>
-        <div class="cap-id">
-          <svg class="cap-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24h4l3-10 5 22 5-28 5 24 4-12 3 8h11"/></svg>
-          <h3>Video, audio and creative production</h3>
-          <p class="cap-line">Films made with image models and finished in code, motion design, a beat tracker, EBU R128 loudness and 4K mastering.</p>
-        </div>
-        <div class="cap-shot cap-film"><video data-loop muted loop playsinline preload="none" width="960" height="600" poster="assets/img/picture-book.webp" src="assets/img/picture-book.mp4" aria-label="The pages of a painted picture book turn: a village by the sea, two girls in the snow, an owl of snow, blossom, and the village at sunset"></video><button class="film-btn" type="button" aria-label="Play the clip"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="f-play" d="M5 3.2v9.6L12.6 8z"/><path class="f-pause" d="M4.5 3.5h2.4v9H4.5zM9.1 3.5h2.4v9H9.1z"/></svg></button></div>
-        <div class="cap-ex">
-          <h4>Buried Soul</h4>
-          <p>A painted picture book, made into a film whose pages turn in time with its music.</p>
-          <p class="cap-fact"><b>Check it</b>The clip plays pages from the film. For one with sound, watch Repertory’s launch film: 52 seconds, animated in code.</p>
-          <a class="btn" href="https://gallowforge.dev/repertory/">Launch film <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-          <p class="cap-see">Also: <a href="#filmforge">filmforge</a>, the method behind the painted films</p>
-        </div>
-      </li>
-    </ol>
   </div>
-</section>
+  <div class="wrap wide">
 
-<!-- ============ APPS ============ -->
-<section class="sect sect--alt sect--apps" id="apps" aria-labelledby="apps-h">
-  <div class="wrap">
-    <header class="sect-head">
-      <span class="sect-no">Apps</span>
-      <h2 id="apps-h">Two of my products: <span><span data-when="ethereal-waiting">one in people's hands, one on its way.</span><span data-when="ethereal-live" hidden>both on the App Store.</span></span></h2>
-      <p>Two native apps, each designed, engineered and tested by me, each one SwiftUI codebase for iPhone, iPad, Mac and Apple TV. Repertory is live on all four. Ethereal opens on iPhone and iPad.</p>
-    </header>
+    <section class="kind" id="kind-apple" aria-labelledby="kind-apple-h">
+      <header class="kind-h" data-rise>
+        <span class="kind-n" aria-hidden="true">1</span>
+        <h2 id="kind-apple-h">Native Apple apps</h2>
+        <p>SwiftUI and SwiftData, HealthKit, StoreKit, widgets, Live Activities, App Intents and private iCloud sync.</p>
+      </header>
 
-    <div class="apps">
+      <div class="apps" id="apps">
       <article class="app app--rep" data-rise aria-labelledby="rep-h">
+        <div class="rep-art" aria-hidden="true"></div>
         <div class="app-head">
-        <div class="app-text">
+          <div class="app-text">
           <div class="app-id">
             <img class="app-icon" src="assets/img/repertory-icon.webp" alt="" width="64" height="64" data-lt><img class="app-icon" src="assets/img/repertory-icon-dark.webp" alt="" width="64" height="64" data-dk>
             <div>
               <h3 id="rep-h">Repertory</h3>
-              <p class="app-status"><i aria-hidden="true"></i>Live on the App Store · version <span data-live="repertory-version">1.1.1</span></p>
+              <p class="app-status"><i aria-hidden="true"></i><span>Live on the App Store · version <span data-live="repertory-version">1.1.1</span></span></p>
             </div>
           </div>
           <p class="app-line">A film and TV tracker that remembers every night you loved: your watchlist, your history and what to watch tonight, synced privately through your own iCloud.</p>
           </div>
-        <div class="app-side">
+          <div class="app-side">
           <dl class="app-figs">
             <div><dt>4</dt><dd>platforms, one codebase</dd></div>
             <div><dt>None</dt><dd>data collected, says its App Store page</dd></div>
@@ -300,15 +205,31 @@
             <a class="btn btn--ink" href="https://apps.apple.com/us/app/repertory-movie-tv-tracker/id6838458690"><svg class="i i-apple" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.2 8.4c0-1.5 1.2-2.2 1.3-2.3-.7-1-1.8-1.2-2.2-1.2-.9-.1-1.8.6-2.3.6s-1.2-.5-2-.5c-1 0-2 .6-2.5 1.5-1.1 1.9-.3 4.6.8 6.1.5.7 1.1 1.6 1.9 1.5.8 0 1.1-.5 2-.5s1.2.5 2 .5c.8 0 1.4-.8 1.9-1.5.6-.9.8-1.7.8-1.7s-1.7-.6-1.7-2.5zM9.7 3.9c.4-.5.7-1.2.6-1.9-.6 0-1.3.4-1.8.9-.4.4-.7 1.1-.6 1.8.7.1 1.4-.3 1.8-.8z"/></svg>App Store</a>
             <a class="btn" href="https://gallowforge.dev/repertory/">Website <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
           </div>
-        </div>
+          </div>
         </div>
         <figure class="screens" aria-hidden="true">
-          <div class="dev tv"><div class="scr"><img class="lt" src="assets/img/rep-tv-light.webp" alt="" width="1600" height="900" loading="lazy"><img class="dk" src="assets/img/rep-tv-dark.webp" alt="" width="1600" height="900" loading="lazy"></div><i class="stand"></i></div>
-          <div class="dev mac"><div class="scr"><img class="lt" src="assets/img/rep-mac-light.webp" alt="" width="1400" height="875" loading="lazy"><img class="dk" src="assets/img/rep-mac-dark.webp" alt="" width="1400" height="875" loading="lazy"></div><i class="base"></i></div>
-          <div class="dev ipad"><div class="scr"><img class="lt" src="assets/img/rep-ipad-light.webp" alt="" width="800" height="1066" loading="lazy"><img class="dk" src="assets/img/rep-ipad-dark.webp" alt="" width="800" height="1066" loading="lazy"></div></div>
-          <div class="dev phone"><div class="scr"><img class="lt" src="assets/img/rep-phone-light.webp" alt="" width="560" height="1216" loading="lazy"><img class="dk" src="assets/img/rep-phone-dark.webp" alt="" width="560" height="1216" loading="lazy"></div></div>
+          <div class="dev tv"><div class="scr"><img class="lt" src="assets/img/repertory/tv-light.webp" alt="" width="1600" height="900" loading="lazy"><img class="dk" src="assets/img/repertory/tv.webp" alt="" width="1600" height="900" loading="lazy"></div><i class="stand"></i></div>
+          <div class="dev mac"><div class="scr"><img class="lt" src="assets/img/repertory/mac-light.webp" alt="" width="1400" height="875" loading="lazy"><img class="dk" src="assets/img/repertory/mac.webp" alt="" width="1400" height="875" loading="lazy"></div><i class="base"></i></div>
+          <div class="dev ipad"><div class="scr"><img class="lt" src="assets/img/repertory/ipad-light.webp" alt="" width="800" height="1067" loading="lazy"><img class="dk" src="assets/img/repertory/ipad.webp" alt="" width="800" height="1067" loading="lazy"></div></div>
+          <div class="dev phone"><div class="scr"><img class="lt" src="assets/img/repertory/phone-light.webp" alt="" width="560" height="1217" loading="lazy"><img class="dk" src="assets/img/repertory/phone.webp" alt="" width="560" height="1217" loading="lazy"></div></div>
         </figure>
-        <p class="stage-cap"><span>Apple TV · Mac · iPad · iPhone</span>One library on every screen: a film on the TV, your year in numbers on the Mac, your films on the iPad, a film&apos;s page on the iPhone.</p>
+        <div class="posters" data-posters>
+          <ul tabindex="0" aria-label="Nine pictures of Repertory">
+            <li><img src="assets/img/repertory/1.webp" alt="Every film. Every series. Shōgun’s page, with the words: You have seen 4 of 10 episodes." width="640" height="1290" loading="lazy" decoding="async"></li>
+            <li><img src="assets/img/repertory/2.webp" alt="Every title, in full glory. Dune: Part Two’s page." width="640" height="1290" loading="lazy" decoding="async"></li>
+            <li><img src="assets/img/repertory/3.webp" alt="All you’ve seen, kept. The library, a poster for every film." width="640" height="1290" loading="lazy" decoding="async"></li>
+            <li><img src="assets/img/repertory/4.webp" alt="So, what fits tonight? Films that end before you have to." width="640" height="1290" loading="lazy" decoding="async"></li>
+            <li><img src="assets/img/repertory/5.webp" alt="Right where you left off. Arcane’s page, 4 of 18 episodes seen." width="640" height="1290" loading="lazy" decoding="async"></li>
+            <li><img src="assets/img/repertory/6.webp" alt="A film for every mood. Ten moods to choose from." width="640" height="1290" loading="lazy" decoding="async"></li>
+            <li><img src="assets/img/repertory/7.webp" alt="Your year, added up. Year in Review." width="640" height="1290" loading="lazy" decoding="async"></li>
+            <li><img src="assets/img/repertory/8.webp" alt="The people behind it all. A director’s page, and how much of it you have seen." width="640" height="1290" loading="lazy" decoding="async"></li>
+            <li><img src="assets/img/repertory/9.webp" alt="The next one, waiting. The watchlist." width="640" height="1290" loading="lazy" decoding="async"></li>
+          </ul>
+        </div>
+        <div class="posters-foot">
+          <p>The app on Apple TV, Mac, iPad and iPhone, and in nine pictures. Film and series art from TMDB.</p>
+          <div class="posters-nav" hidden><button type="button" aria-label="Earlier pictures" data-step="-1"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" aria-label="More pictures" data-step="1"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div>
+        </div>
       </article>
 
       <article class="app app--eth" data-rise aria-labelledby="eth-h">
@@ -365,7 +286,187 @@
           </figure>
         </div>
       </article>
-    </div>
+      </div>
+    </section>
+
+    <section class="kind" id="kind-web" aria-labelledby="kind-web-h">
+      <header class="kind-h" data-rise>
+        <span class="kind-n" aria-hidden="true">2</span>
+        <h2 id="kind-web-h">Web apps, services and tools</h2>
+        <p>Offline-first apps, services and command-line tools in Go, Python and TypeScript, engines compiled to WebAssembly.</p>
+      </header>
+
+      <article class="room r-ballast" id="ballast" data-rise aria-labelledby="ballast-h">
+        <div class="bal-top">
+          <div class="room-text">
+            <h3 id="ballast-h">Ballast</h3>
+            <p class="say">Savings turned into a monthly salary.</p>
+            <p>For anyone living on savings. Ballast shows what is safe to spend today and how long the money will last, and the date moves as you change your monthly figure. It works offline, with no account and no server, so the numbers stay on your device.</p>
+            <div class="links"><a class="btn btn--ink" href="https://gallowforge.dev/ballast/">Open the app <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a class="btn" href="https://github.com/gallowforge/ballast">Source <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div>
+            <p class="check"><b>Check it.</b> Choose “Look around with made-up money”, turn your connection off and reload: it still works, with no account.</p>
+          </div>
+          <div class="road" id="road">
+            <svg viewBox="0 22 520 228" aria-hidden="true">
+              <linearGradient id="tar" x1="0" y1="60" x2="0" y2="250" gradientUnits="userSpaceOnUse"><stop style="stop-color:var(--tar1)"/><stop offset="1" style="stop-color:var(--tar2)"/></linearGradient>
+              <path class="far" d="M0 60H520"/>
+              <g class="fields"><path d="M0 92H520M0 128H520M0 168H520M0 212H520"/></g>
+              <path class="tar" style="fill:url(#tar)" id="road-tar" d="M214 60H306L470 250H50Z"/>
+              <path class="lane" id="road-lane" d="M260 60V250"/>
+              <g class="end" id="road-end"><path d="M208 60H312"/><path class="flag" d="M318 60V30l22 7-22 7"/></g>
+              <circle class="sun" cx="260" cy="34" r="6"/>
+            </svg>
+            <p class="road-say" aria-live="polite"><span id="road-n">22 salaries</span> left, to <em id="road-to">September 2028</em>.</p>
+            <label class="slide"><span>A monthly salary of <b id="road-pay">3,100</b> USD, from 68,200 saved</span>
+              <input type="range" id="road-in" min="1800" max="6200" step="100" value="3100" aria-valuetext="3,100 USD a month, 22 salaries left"></label>
+          </div>
+        </div>
+        <dl class="nums"><div><dt>1,082</dt><dd>unit tests, plus 74 scenarios in a real browser. <a href="https://github.com/gallowforge/ballast#how-it-is-tested">How it is tested</a></dd></div><div><dt>40</dt><dd>currencies in exact arithmetic</dd></div><div><dt>0</dt><dd>accounts, servers or trackers</dd></div></dl>
+        <figure class="peek">
+          <img class="lt" src="assets/img/tools/ballast-desktop-light.webp" alt="Ballast’s Home screen with invented demo data: 73.99 USD is safe to spend today, this month’s salary, spending and bills, and a road that reaches September 2028." width="1920" height="1200" loading="lazy"><img class="dk" src="assets/img/tools/ballast-desktop-dark.webp" alt="Ballast’s Home screen with invented demo data: 73.99 USD is safe to spend today, this month’s salary, spending and bills, and a road that reaches September 2028." width="1920" height="1200" loading="lazy">
+        </figure>
+      </article>
+    </section>
+
+    <section class="kind" id="kind-ai" aria-labelledby="kind-ai-h">
+      <header class="kind-h" data-rise>
+        <span class="kind-n" aria-hidden="true">3</span>
+        <h2 id="kind-ai-h">AI and LLM systems</h2>
+        <p>Model evaluation, agent memory, tool servers (MCP), guardrails, and reviewers that judge work they did not write.</p>
+      </header>
+
+      <article class="room r-eval" id="evalbench" data-rise aria-labelledby="evalbench-h">
+        <div class="ev-bar"><h3 id="evalbench-h">Evalbench</h3><p class="say">Evidence for choosing the right AI model.</p><div class="links"><a class="btn btn--ink" href="https://gallowforge.dev/evalbench/">Live demo <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a class="btn" href="https://github.com/gallowforge/evalbench">Source <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div></div>
+        <div class="ev-main">
+          <div class="ev-verdict">
+            <p class="ev-use" aria-live="polite">Use <span id="ev-name">Orion Mini.</span></p>
+            <p class="ev-why" id="ev-why">It gets <b>22 of 24</b> right for <b>$0.12</b> per 1,000 answers. <b>Nimbus Pro</b> gets all 24, at <b>26×</b> the price.</p>
+            <label class="slide"><span>Good enough is <b id="ev-pct">90%</b> <i id="ev-need">22 of 24 right</i></span>
+              <input type="range" id="ev-in" min="70" max="100" value="90" aria-valuetext="90%, 22 of 24 right"></label>
+            <p class="fine">Five invented models, 24 example support tickets. Drag it to 100% and the answer changes.</p>
+          </div>
+          <div class="ev-plot" id="ev-plot" style="--bar:16.7%" role="img" aria-label="Five models by cost and by answers right. Orion Mini is the cheapest one over the bar.">
+            <span class="ax" style="--y:0%">100%</span><span class="ax" style="--y:33.3%">80%</span><span class="ax" style="--y:66.7%">60%</span><span class="ax" style="--y:100%">40%</span>
+            <div class="nope"><em>Not good enough</em></div><div class="line"><b id="ev-tag">90%</b></div><i class="dot" data-r="24" style="--x:88.5%;--y:0.0%;--c:#2f7be0"><b>Nimbus Pro</b></i><i class="dot pick" data-r="22" style="--x:24.5%;--y:13.9%;--c:#17a673"><b>Orion Mini</b></i><i class="dot under" data-r="21" style="--x:6%;--y:20.8%;--c:#e2603a"><b>Atlas 70B</b></i><i class="dot under" data-r="20" style="--x:58%;--y:27.8%;--c:#7a5ae0"><b>Lyra Flash</b></i><i class="dot under" data-r="15" style="--x:6%;--y:62.5%;--c:#d99a12"><b>Vega 8B</b></i>
+            <span class="cost" style="--x:6%">$0</span><span class="cost" style="--x:22%">$0.10</span><span class="cost" style="--x:66%">$1.00</span><span class="cost last" style="--x:100%">a thousand answers</span>
+          </div>
+        </div>
+        <div class="ev-foot"><p>Which is the cheapest model that is good enough for this task? You set the bar, run the candidates on your own examples, and Evalbench names the winner and shows the evidence: automatic checks, generated code run in a sandbox with no network, and answers judged side by side without knowing which model wrote them.</p>
+        <dl class="nums"><div><dt>570</dt><dd>automated tests. <a href="https://github.com/gallowforge/evalbench#how-it-is-tested">How it is tested</a></dd></div><div><dt>7</dt><dd>kinds of automatic check</dd></div><div><dt>1,000</dt><dd>resamples behind every rating’s range</dd></div></dl></div>
+      </article>
+      <article class="room r-hold" id="holdfast" data-rise aria-labelledby="holdfast-h">
+        <div class="room-text">
+          <h3 id="holdfast-h">Holdfast</h3>
+          <p class="say">A memory coding agents can trust.</p>
+          <p>Coding agents keep notes from one session to the next, and those notes go out of date. Holdfast stores every fact with a check that proves it. When a fact stops being true, it is flagged before an agent relies on it.</p>
+          <div class="links"><a class="btn btn--ink" href="https://gallowforge.dev/holdfast/">Live demo <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a class="btn" href="https://github.com/gallowforge/holdfast">Source <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div>
+          <dl class="nums"><div><dt>1,698</dt><dd>test cases, saved fuzz inputs included</dd></div><div><dt>10</dt><dd>kinds of check</dd></div><div><dt>4</dt><dd>tools for agents, over MCP</dd></div></dl>
+          <div class="led-two">
+            <div><b>What a notes file tells an agent</b><code>- The API listens on port 8080.</code><p id="led-note">No longer true. Nothing in the file says so.</p></div>
+            <div><b>What Holdfast tells it</b><code id="led-ans">BROKEN  The API listens on port 8080</code><p id="led-proof">localhost:8080 does not accept connections.</p></div>
+          </div>
+        </div>
+        <div class="ledger" id="ledger">
+          <p class="led-h" id="led-h" aria-live="polite">2 facts are no longer true.</p>
+          <div class="led-do" role="group" aria-label="Change the machine"><button type="button" data-t="api" aria-pressed="true" data-a="Stop the API" data-b="Start the API again">Start the API again</button><button type="button" data-t="go" aria-pressed="false" data-a="Upgrade Go to 1.25" data-b="Go back to Go 1.24">Upgrade Go to 1.25</button><button type="button" data-t="make" aria-pressed="false" data-a="Rename the release target" data-b="Name it release again">Rename the release target</button><button type="button" data-t="stg" aria-pressed="false" data-a="Take staging down" data-b="Bring staging back">Take staging down</button><button type="button" data-t="pg" aria-pressed="false" data-a="Move the database" data-b="Move the database back">Move the database</button></div>
+          <ul class="led"><li data-f="api" class=broken data-ok="localhost:8080 accepts connections" data-no="proof failed: localhost:8080 does not accept connections: connection refused"><b>The API listens on port 8080</b><span>proof failed: localhost:8080 does not accept connections: connection refused</span></li><li data-f="api" class=broken data-ok="localhost:8080/healthz answered 200" data-no="proof failed: http://localhost:8080/healthz did not answer: connection refused"><b>The health endpoint answers 200 with ok</b><span>proof failed: http://localhost:8080/healthz did not answer: connection refused</span></li><li data-f="go" data-ok="go.mod contains &quot;go 1.24&quot; (line 3)" data-no="proof failed: go.mod does not contain &quot;go 1.24&quot;"><b>Go is pinned to 1.24</b><span>go.mod contains &quot;go 1.24&quot; (line 3)</span></li><li data-f="make" data-ok="Makefile matches &quot;^release:&quot; (line 9)" data-no="proof failed: Makefile does not match &quot;^release:&quot;"><b>Releases are cut with make release</b><span>Makefile matches &quot;^release:&quot; (line 9)</span></li><li data-f="stg" data-ok="https://staging.example.com/healthz answered 200" data-no="proof failed: https://staging.example.com/healthz answered 503, not 200"><b>Staging is up at staging.example.com</b><span>https://staging.example.com/healthz answered 200</span></li><li data-f="pg" data-ok="192.168.1.20:5432 accepts connections" data-no="proof failed: 192.168.1.20:5432 does not accept connections: connection refused"><b>Postgres runs on 192.168.1.20, port 5432</b><span>192.168.1.20:5432 accepts connections</span></li></ul>
+        </div>
+      </article>
+      <p class="also" data-rise>Also in this kind: <a href="#agent-guardrails">agent-guardrails</a>, the checks I put around coding agents, and <a href="#verbatim">Verbatim</a>, search across every AI conversation you have had.</p>
+    </section>
+
+    <section class="kind" id="kind-infra" aria-labelledby="kind-infra-h">
+      <header class="kind-h" data-rise>
+        <span class="kind-n" aria-hidden="true">4</span>
+        <h2 id="kind-infra-h">Infrastructure, security and reliability</h2>
+        <p>Linux, containers, systemd, CI/CD, DNS, TLS, private networks, threat models, monitoring and restore drills.</p>
+      </header>
+
+      <article class="room r-sea" id="seaward" data-rise aria-labelledby="seaward-h">
+        <div class="sea-top">
+          <div class="room-text">
+            <h3 id="seaward-h">Seaward</h3>
+            <p class="say">What a Linux server really exposes.</p>
+            <p>A firewall can say a port is closed while Docker quietly opens it to the internet. Seaward reads the rules the kernel has actually loaded, follows a packet through them, and shows who can reach each port and which rule decides it.</p>
+            <div class="links"><a class="btn btn--ink" href="https://gallowforge.dev/seaward/">Live demo <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a class="btn" href="https://github.com/gallowforge/seaward">Source <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div>
+          </div>
+          <dl class="nums"><div><dt>2,136</dt><dd>packets compared with a real Linux kernel, and 12 it calls undecided. <a href="https://github.com/gallowforge/seaward#how-it-is-tested">Test table</a></dd></div><div><dt>0</dt><dd>disagreements</dd></div><div><dt>0</dt><dd>third-party dependencies</dd></div></dl>
+        </div>
+        <div class="chart" id="chart">
+          <div class="chart-h">
+            <p class="chart-say" id="chart-say" aria-live="polite">7 ports can be reached from outside. <em>ufw allows only 4 of them.</em></p>
+            <div class="seg" role="group" aria-label="The sample server"><button type="button" data-v="a" aria-pressed="true">shop-1</button><button type="button" data-v="b" aria-pressed="false">shop-1, fixed</button></div>
+          </div>
+          <div class="cols-h" aria-hidden="true"><span>Port</span><span class="w">The internet</span><span class="svc">Service</span><span class="ufw">ufw says</span><span class="fact">In fact reached by</span></div>
+          <ul class="lanes"><li class="x" data-a="x" data-b="quiet" data-ta="the internet" data-tb="this machine only"><b>5432</b><i class="water"></i><span class="svc">postgres <small>container db</small></span><span class="ufw">not allowed</span><span class="fact">the internet</span></li><li class="x" data-a="x" data-b="quiet" data-ta="the internet" data-tb="this machine only"><b>6379</b><i class="water"></i><span class="svc">redis <small>container cache</small></span><span class="ufw">not allowed</span><span class="fact">the internet</span></li><li class="x" data-a="x" data-b="quiet" data-ta="the internet" data-tb="this machine only"><b>8081</b><i class="water"></i><span class="svc">php <small>container adminer</small></span><span class="ufw">not allowed</span><span class="fact">the internet</span></li><li class="in" data-a="in" data-b="in" data-ta="the internet" data-tb="the internet"><b>22</b><i class="water"></i><span class="svc">sshd</span><span class="ufw">allowed, rate limit</span><span class="fact">the internet</span></li><li class="in" data-a="in" data-b="in" data-ta="the internet" data-tb="the internet"><b>80</b><i class="water"></i><span class="svc">nginx</span><span class="ufw">allowed</span><span class="fact">the internet</span></li><li class="in" data-a="in" data-b="in" data-ta="the internet" data-tb="the internet"><b>443</b><i class="water"></i><span class="svc">nginx</span><span class="ufw">allowed</span><span class="fact">the internet</span></li><li class="some" data-a="some" data-b="some" data-ta="198.51.100.0/24" data-tb="198.51.100.0/24"><b>9100</b><i class="water"></i><span class="svc">node_exporter</span><span class="ufw">198.51.100.0/24</span><span class="fact">198.51.100.0/24</span></li><li class="hollow" data-a="hollow" data-b="gone" data-ta="nobody" data-tb=""><b>8443</b><i class="water"></i><span class="svc">nothing</span><span class="ufw">allowed</span><span class="fact">nobody</span></li><li class="stop" data-a="stop" data-b="gone" data-ta="nobody" data-tb=""><b>111</b><i class="water"></i><span class="svc">rpcbind <small>tcp and udp</small></span><span class="ufw">not allowed</span><span class="fact">nobody</span></li><li class="quiet" data-a="quiet" data-b="quiet" data-ta="this machine only" data-tb="this machine only"><b>53</b><i class="water"></i><span class="svc">systemd-resolve <small>tcp and udp</small></span><span class="ufw">not allowed</span><span class="fact">this machine only</span></li><li class="quiet" data-a="quiet" data-b="quiet" data-ta="this machine only" data-tb="this machine only"><b>8125</b><i class="water"></i><span class="svc">statsd</span><span class="ufw">not allowed</span><span class="fact">this machine only</span></li></ul>
+          <p class="fine">A sample server from the demo. The shoreline is the firewall; a magenta lane is a port Docker opened past it.</p>
+        </div>
+      </article>
+      <article class="room r-home" id="homelab" data-rise aria-labelledby="homelab-h">
+        <div class="room-text">
+          <h3 id="homelab-h">homelab</h3>
+          <p class="say">A home server kept as code.</p>
+          <p>The core of what my own server runs on, seven of its stacks, made installable on any Linux machine with systemd and Docker. Backups are verified as they are written and restored in a weekly drill, the installed files are checked against the repository, and a problem sends one alert, then one all-clear.</p>
+          <dl class="nums"><div><dt>1,150</dt><dd>automated checks, run on invented data. <a href="https://github.com/gallowforge/homelab#how-it-is-tested">How it is tested</a></dd></div><div><dt>7</dt><dd>backup sets, each one restored in the drill</dd></div><div><dt>54</dt><dd>conditions watched, one alert per problem</dd></div></dl>
+          <div class="links"><a class="btn btn--ink" href="https://github.com/gallowforge/homelab">Source <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div>
+        </div>
+        <pre class="session" tabindex="0" aria-label="A homelab session on invented data"><code><span class="p">$</span> <span class="c">homelab-restore-drill</span>
+<span class="k">PASS</span> adguard: 1 file restored, required members present
+<span class="k">PASS</span> couchdb: 3 files restored, required members present
+<span class="k">PASS</span> kuma: integrity_check ok, monitor=4 (live now 4)
+<span class="k">PASS</span> vaultwarden: integrity_check ok, users=2 (live now 2)
+<span class="k">PASS</span> homeassistant: Automatic_backup_two.tar opens
+<span class="k">PASS</span> platform: 40 files identical to live
+<span class="k">PASS</span> secrets: 6 files identical to live
+restore drill: <span class="k">7 passed, 0 failed</span>
+
+<span class="p">$</span> <span class="c">homelab-health</span>
+<span class="k">all healthy</span> (17 categories checked)</code></pre>
+      </article>
+      <p class="also" data-rise>Also in this kind: <a href="#kubescape">nine fixes in Kubescape</a>, a security scanner of the CNCF.</p>
+    </section>
+
+    <section class="kind" id="kind-design" aria-labelledby="kind-design-h">
+      <header class="kind-h" data-rise>
+        <span class="kind-n" aria-hidden="true">5</span>
+        <h2 id="kind-design-h">Product design and UX</h2>
+        <p>A design system for each product, in light and dark, for phone and desktop together, checked against WCAG 2.1 AA.</p>
+      </header>
+
+      <article class="room r-ves" id="vesper" data-rise aria-labelledby="vesper-h">
+        <div class="ves-top">
+          <div class="room-text">
+            <h3 id="vesper-h">Vesper</h3>
+            <p class="say">One clear view of a self-hosted server.</p>
+            <div class="links"><a class="btn btn--ink" href="https://gallowforge.dev/vesper/">Live demo <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a class="btn" href="https://github.com/gallowforge/vesper">Source <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div>
+          </div>
+          <div class="room-text"><p>Services, backups and alerts on one read-only page that says in plain words what needs attention and why, and says so when nothing does. It comes from daily use: it is the page I run my own platform with.</p></div>
+          <dl class="nums"><div><dt>309</dt><dd>automated tests, and 35 checks under real systemd</dd></div><div><dt>0</dt><dd>things it can change on the server</dd></div><div><dt>1</dt><dd>static binary, the interface inside</dd></div></dl>
+        </div>
+        <div class="ves-view" id="ves-view">
+          <div class="seg" role="group" aria-label="The state of the demo server"><button type="button" data-v="calm" aria-pressed="false">A quiet day</button><button type="button" data-v="incident" aria-pressed="true">An incident</button></div>
+          <p class="ves-say" id="ves-say" aria-live="polite">Something is down: the page opens with its name, for how long, and what was done.</p>
+          <figure>
+            <div data-s="incident"><img class="lt" src="assets/img/tools/vesper-incident-light.webp" alt="Vesper’s overview says: Immich is down. Down for 4 minutes, its check timed out, an alert was sent, the other 17 services are up." width="1600" height="1000" loading="lazy"><img class="dk" src="assets/img/tools/vesper-incident-dark.webp" alt="Vesper’s overview says: Immich is down. Down for 4 minutes, its check timed out, an alert was sent, the other 17 services are up." width="1600" height="1000" loading="lazy"></div>
+            <div data-s="calm" hidden><img class="lt" src="assets/img/tools/vesper-calm-light.webp" alt="Vesper’s overview says: Nothing needs you. 18 of 18 services up, 10 backups verified, the restore drill passed." width="1600" height="1000" loading="lazy"><img class="dk" src="assets/img/tools/vesper-calm-dark.webp" alt="Vesper’s overview says: Nothing needs you. 18 of 18 services up, 10 backups verified, the restore drill passed." width="1600" height="1000" loading="lazy"></div>
+          </figure>
+        </div>
+      </article>
+      <p class="also" data-rise>Every product on this page has a design system of its own, in light and dark. Also: <a href="https://github.com/gallowforge/ballast#how-it-is-tested">44 accessibility audits of Ballast</a>, no violations.</p>
+    </section>
+
+    <section class="kind" id="kind-video" aria-labelledby="kind-video-h">
+      <header class="kind-h" data-rise>
+        <span class="kind-n" aria-hidden="true">6</span>
+        <h2 id="kind-video-h">Video, audio and creative production</h2>
+        <p>Films made with image models and finished in code, motion design, a beat tracker, EBU R128 loudness and 4K mastering.</p>
+      </header>
+
+      <div class="reels" data-rise>
+        <article class="reel-a"><div class="reel-pic cap-film"><video data-loop muted loop playsinline preload="none" width="960" height="600" poster="assets/img/picture-book.webp" src="assets/img/picture-book.mp4" aria-label="The pages of a painted picture book turn: a village by the sea, two girls in the snow, an owl of snow, blossom, and the village at sunset"></video><button class="film-btn" type="button" aria-label="Play the clip"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="f-play" d="M5 3.2v9.6L12.6 8z"/><path class="f-pause" d="M4.5 3.5h2.4v9H4.5zM9.1 3.5h2.4v9H9.1z"/></svg></button></div><h3>Buried Soul</h3><p>A painted picture book, made into a film whose pages turn in time with its music. The clip plays pages from the film.</p></article>
+        <article class="reel-b"><a class="reel-pic" href="https://gallowforge.dev/repertory/#film-title"><img src="assets/img/repertory/film.webp" alt="From Repertory’s launch film: two rows of film posters, and the words: Every film you’ve loved." width="1280" height="720" loading="lazy"><span class="reel-play">Watch it, 0:52 <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span></a><h3>Repertory’s launch film</h3><p>52 seconds with sound, animated in code and cut to its own music.</p></article>
+      </div>
+      <p class="also" data-rise>Also in this kind: <a href="#filmforge">filmforge</a>, the method behind the painted films.</p>
+    </section>
   </div>
 </section>
 
@@ -373,132 +474,42 @@
 <section class="sect" id="fixes" aria-labelledby="fixes-h">
   <div class="wrap">
     <header class="sect-head">
-      <span class="sect-no">Fixes</span>
-      <h2 id="fixes-h">Work in other people's projects, <span>merged by their maintainers.</span></h2>
-      <p>Each link opens the pull request: the problem, the change, the tests and the review.</p>
+      <h2 id="fixes-h">Merged into other people’s projects.</h2>
+      <p>Sixteen fixes, accepted by the maintainers of seven projects. Open any line for the problem, the change and the pull request, with its tests and its review.</p>
     </header>
-    <ul class="notes">
-      <li class="note" id="archivebox" data-rise>
-        <a class="note-a" href="https://github.com/ArchiveBox/ArchiveBox/pull/2081">
-          <h3 class="note-t">ArchiveBox: a cut download installs nothing</h3>
-          <p class="tool-kind">Shell · 29,000 stars · merged</p>
-          <p class="note-line">ArchiveBox keeps copies of web pages on your own server. Its installer runs straight from the download, and when that stopped early, bash ran the part that had arrived and could still report success. Now an incomplete script runs nothing. I tried every possible cut, byte by byte: more than 21,000.</p>
-          <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-        </a>
-      </li>
-      <li class="note" id="kubescape" data-rise>
-        <a class="note-a" href="https://github.com/kubescape/kubescape/pull/7326">
-          <h3 class="note-t">Kubescape: a chart stays in its own repository</h3>
-          <p class="tool-kind">Go · CNCF project · merged</p>
-          <p class="note-line">Kubescape scans Kubernetes configuration for security problems. When it scanned a cloned repository, a link inside a Helm chart could lead it to files outside that repository. Now a chart that links out of the clone is refused, and a table of 15 file layouts tests the rule. Charts pulled in through Kustomize are not covered yet.</p>
-          <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-        </a>
-      </li>
-      <li class="note" id="kubescape-list" data-rise>
-        <a class="note-a" href="https://github.com/kubescape/kubescape/pull/7489">
-          <h3 class="note-t">Kubescape: the list shows what a scan uses</h3>
-          <p class="tool-kind">Go · CNCF project · merged</p>
-          <p class="note-line">With an empty configuration file, Kubescape's list of control inputs reported every input as unset, while a scan with the same file used the built-in defaults. Now the list shows those defaults and says so, and a test compares the list with a scan, input by input.</p>
-          <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-        </a>
-      </li>
-      <li class="note" id="kubescape-tests" data-rise>
-        <a class="note-a" href="https://github.com/kubescape/kubescape/pull/7534">
-          <h3 class="note-t">Kubescape: its tests leave your files alone</h3>
-          <p class="tool-kind">Go · CNCF project · merged</p>
-          <p class="note-line">Running Kubescape's own tests replaced the security policy it keeps in your home folder with a mock: one control and no rules. That is the copy it scans with when it is offline. Now the tests write to a temporary folder, and one of them fails if that ever changes.</p>
-          <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-        </a>
-      </li>
-      <li class="note" id="kubescape-agent" data-rise>
-        <a class="note-a" href="https://github.com/kubescape/node-agent/pull/1445">
-          <h3 class="note-t">Kubescape's agent: finished means finished</h3>
-          <p class="tool-kind">Go · CNCF project · merged</p>
-          <p class="note-line">The agent watches each new container until it knows what is normal for it. When a namespace was left out and then brought back, a container it had finished with could be watched again, and stay watched until it stopped. Now the agent remembers what is finished, and also finds a rule whose notice got lost on the way.</p>
-          <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-        </a>
-      </li>
-      <li class="note" id="kubescape-install" data-rise>
-        <a class="note-a" href="https://github.com/kubescape/kubescape/pull/7510">
-          <h3 class="note-t">Kubescape: a cut download installs nothing</h3>
-          <p class="tool-kind">Shell · CNCF project · merged</p>
-          <p class="note-line">When the download of Kubescape's installer stopped early, bash ran the part that had arrived. It could fetch the program, never verify or install it, and still report success. Now an incomplete script runs nothing, and a test cuts it after every line.</p>
-          <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-        </a>
-      </li>
-      <li class="note" id="kubescape-mcp" data-rise>
-        <a class="note-a" href="https://github.com/kubescape/kubescape/pull/7512">
-          <h3 class="note-t">Kubescape: AI tools see the real settings</h3>
-          <p class="tool-kind">Go · CNCF project · merged</p>
-          <p class="note-line">Kubescape can also answer AI agents. When its settings were empty, it told them that nothing was set, while a scan of the same settings used the built-in defaults. Now an agent is shown those defaults, and a test compares the two, input by input.</p>
-          <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-        </a>
-      </li>
-      <li class="note" id="kubescape-agent-scan" data-rise>
-        <a class="note-a" href="https://github.com/kubescape/kubescape/pull/7626">
-          <h3 class="note-t">Kubescape: an agent's scan uses your settings</h3>
-          <p class="tool-kind">Go · CNCF project · merged</p>
-          <p class="note-line">Settings for Kubescape can live in the cluster itself. Its list for AI agents read them there, but the scans an agent started did not, so a check could pass or fail for a reason the list never showed. Now both read the same place, and a scan says so when it could not.</p>
-          <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-        </a>
-      </li>
-      <li class="note" id="kubescape-docs" data-rise>
-        <a class="note-a" href="https://github.com/kubescape/kubescape/pull/7625">
-          <h3 class="note-t">Kubescape: an empty answer is not an install</h3>
-          <p class="tool-kind">Shell and Go · CNCF project · merged</p>
-          <p class="note-line">The install command in Kubescape's documentation handed whatever arrived straight to bash. When nothing arrived it could still end in success, and a build went on without its scanner. Now all 27 places stop with an error, and a test runs every one of them against a local server.</p>
-          <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-        </a>
-      </li>
-      <li class="note" id="kubescape-report" data-rise>
-        <a class="note-a" href="https://github.com/kubescape/kubescape/pull/7686">
-          <h3 class="note-t">Kubescape: a scan says what it used</h3>
-          <p class="tool-kind">Go · CNCF project · merged</p>
-          <p class="note-line">Settings can change after a scan has run, and then nobody could tell which ones had decided its result. Now every scan of a cluster that an AI agent starts brings its own record: the settings it used, where they came from, and why another source was passed over. The settings are taken from the finished scan, not read a second time.</p>
-          <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-        </a>
-      </li>
-      <li class="note" id="nginx-proxy" data-rise>
-        <a class="note-a" href="https://github.com/nginx-proxy/nginx-proxy/pull/2817">
-          <h3 class="note-t">nginx-proxy: tests that outlive their certificate</h3>
-          <p class="tool-kind">TLS and shell · nearly 20,000 stars · merged</p>
-          <p class="note-line">nginx-proxy puts the web services of a Docker server behind one address. The certificate its tests trust was about to expire, and from that day 118 of the 478 tests would have failed on every change. I renewed it with the same key, so the 23 certificates that depend on it stay as they are, and ran the tests with the clock moved past that day to prove it.</p>
-          <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-        </a>
-      </li>
-      <li class="note" id="backrest" data-rise>
-        <a class="note-a" href="https://github.com/garethgeorge/backrest/pull/1558">
-          <h3 class="note-t">Backrest: an upgrade never leaves you with nothing</h3>
-          <p class="tool-kind">Shell · 8,000 stars · merged</p>
-          <p class="note-line">Backrest runs backups from a web page. Its installer removes the old version before it adds the new one. When the download stopped between the two, the backup program was gone, and it could still report success. Now an incomplete script changes nothing. I tried every possible cut, byte by byte: more than 31,000.</p>
-          <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-        </a>
-      </li>
-      <li class="note" id="easegress" data-rise>
-        <a class="note-a" href="https://github.com/easegress-io/easegress/pull/1540">
-          <h3 class="note-t">Easegress: a cut download installs nothing</h3>
-          <p class="tool-kind">Shell · CNCF project · merged</p>
-          <p class="note-line">Easegress routes traffic between web services. When the download of its installer stopped early, bash ran the part that had arrived: it could unpack the program, never set up its service, and still report success. Now an incomplete script runs nothing. I tried every possible cut, byte by byte: more than 3,000.</p>
-          <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-        </a>
-      </li>
-      <li class="note" id="moon" data-rise>
-        <a class="note-a" href="https://github.com/moonrepo/moon/pull/2897">
-          <h3 class="note-t">Moon and Proto: no half installs</h3>
-          <p class="tool-kind">Shell · developer tools · merged</p>
-          <p class="note-line">Moon builds large web projects, and Proto keeps the versions of their tools. Both installers run while they are still downloading, so a cut download could end in success with nothing installed. Now an incomplete script runs nothing, in both repositories that hold them. I tried every possible cut of both, byte by byte: more than 7,000.</p>
-          <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-        </a>
-      </li>
-      <li class="note" id="porter" data-rise>
-        <a class="note-a" href="https://github.com/getporter/porter/pull/3758">
-          <h3 class="note-t">Porter: installed whole or not at all</h3>
-          <p class="tool-kind">Shell · CNCF project · merged</p>
-          <p class="note-line">Porter packs an application and everything needed to install it into one bundle. When the download of its own installer stopped early, it could leave half of Porter behind, or new parts next to old ones, and still report success. Now an incomplete script changes nothing. I tried every possible cut on Linux and on a Mac, byte by byte: more than 4,600.</p>
-          <span class="note-go">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-        </a>
-      </li>
-    </ul>
+    <div class="fx">
+      <section class="fx-a" aria-labelledby="fx-a-h">
+        <header><h3 id="fx-a-h">Kubescape</h3><p>A security scanner for Kubernetes and a CNCF project. Nine fixes, in its scanner, its installer, its agent and its answers to AI tools.</p></header>
+        <details class="fix" id="kubescape" open><summary><b>A chart stays in its own repository</b><span>Go · CNCF project</span></summary><div><p>Kubescape scans Kubernetes configuration for security problems. When it scanned a cloned repository, a link inside a Helm chart could lead it to files outside that repository. Now a chart that links out of the clone is refused, and a table of 15 file layouts tests the rule. Charts pulled in through Kustomize are not covered yet.</p><a class="more" href="https://github.com/kubescape/kubescape/pull/7326">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div></details>
+        <details class="fix" id="kubescape-list"><summary><b>The list shows what a scan uses</b><span>Go · CNCF project</span></summary><div><p>With an empty configuration file, Kubescape’s list of control inputs reported every input as unset, while a scan with the same file used the built-in defaults. Now the list shows those defaults and says so, and a test compares the list with a scan, input by input.</p><a class="more" href="https://github.com/kubescape/kubescape/pull/7489">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div></details>
+        <details class="fix" id="kubescape-tests"><summary><b>Its tests leave your files alone</b><span>Go · CNCF project</span></summary><div><p>Running Kubescape’s own tests replaced the security policy it keeps in your home folder with a mock: one control and no rules. That is the copy it scans with when it is offline. Now the tests write to a temporary folder, and one of them fails if that ever changes.</p><a class="more" href="https://github.com/kubescape/kubescape/pull/7534">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div></details>
+        <details class="fix" id="kubescape-agent"><summary><b>The agent: finished means finished</b><span>Go · CNCF project</span></summary><div><p>The agent watches each new container until it knows what is normal for it. When a namespace was left out and then brought back, a container it had finished with could be watched again, and stay watched until it stopped. Now the agent remembers what is finished, and also finds a rule whose notice got lost on the way.</p><a class="more" href="https://github.com/kubescape/node-agent/pull/1445">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div></details>
+        <details class="fix" id="kubescape-install"><summary><b>A cut download installs nothing</b><span>Shell · CNCF project</span></summary><div><p>When the download of Kubescape’s installer stopped early, bash ran the part that had arrived. It could fetch the program, never verify or install it, and still report success. Now an incomplete script runs nothing, and a test cuts it after every line.</p><a class="more" href="https://github.com/kubescape/kubescape/pull/7510">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div></details>
+        <details class="fix" id="kubescape-mcp"><summary><b>AI tools see the real settings</b><span>Go · CNCF project</span></summary><div><p>Kubescape can also answer AI agents. When its settings were empty, it told them that nothing was set, while a scan of the same settings used the built-in defaults. Now an agent is shown those defaults, and a test compares the two, input by input.</p><a class="more" href="https://github.com/kubescape/kubescape/pull/7512">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div></details>
+        <details class="fix" id="kubescape-agent-scan"><summary><b>An agent’s scan uses your settings</b><span>Go · CNCF project</span></summary><div><p>Settings for Kubescape can live in the cluster itself. Its list for AI agents read them there, but the scans an agent started did not, so a check could pass or fail for a reason the list never showed. Now both read the same place, and a scan says so when it could not.</p><a class="more" href="https://github.com/kubescape/kubescape/pull/7626">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div></details>
+        <details class="fix" id="kubescape-docs"><summary><b>An empty answer is not an install</b><span>Shell and Go · CNCF project</span></summary><div><p>The install command in Kubescape’s documentation handed whatever arrived straight to bash. When nothing arrived it could still end in success, and a build went on without its scanner. Now all 27 places stop with an error, and a test runs every one of them against a local server.</p><a class="more" href="https://github.com/kubescape/kubescape/pull/7625">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div></details>
+        <details class="fix" id="kubescape-report"><summary><b>A scan says what it used</b><span>Go · CNCF project</span></summary><div><p>Settings can change after a scan has run, and then nobody could tell which ones had decided its result. Now every scan of a cluster that an AI agent starts brings its own record: the settings it used, where they came from, and why another source was passed over. The settings are taken from the finished scan, not read a second time.</p><a class="more" href="https://github.com/kubescape/kubescape/pull/7686">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div></details>
+      </section>
+      <section class="fx-b" aria-labelledby="fx-b-h">
+        <header><h3 id="fx-b-h">One fault, five projects</h3><p>An installer that runs while it downloads will run whatever arrived, and can still report success. I cut each script at every possible byte. Now an incomplete one changes nothing.</p></header>
+        <pre class="snip" aria-hidden="true"><code><span class="p">$</span> <span class="c">curl … | bash</span>
+rm -rf /opt/old
+tar -xf new.tar<span class="cutm"></span><s>.gz -C /opt</s>
+<s>systemctl restart app</s></code></pre>
+        <p class="cuts-h"><span>Project</span><span>cuts tried, more than</span></p>
+        <details class="fix cutrow" id="backrest"><summary><b>Backrest</b><span>8,000 stars</span><i style="--n:100%"></i><em>31,000</em></summary><div><p>Backrest runs backups from a web page. Its installer removes the old version before it adds the new one. When the download stopped between the two, the backup program was gone, and it could still report success. Now an incomplete script changes nothing. I tried every possible cut, byte by byte: more than 31,000.</p><a class="more" href="https://github.com/garethgeorge/backrest/pull/1558">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div></details>
+        <details class="fix cutrow" id="archivebox"><summary><b>ArchiveBox</b><span>29,000 stars</span><i style="--n:68%"></i><em>21,000</em></summary><div><p>ArchiveBox keeps copies of web pages on your own server. Its installer runs straight from the download, and when that stopped early, bash ran the part that had arrived and could still report success. Now an incomplete script runs nothing. I tried every possible cut, byte by byte: more than 21,000.</p><a class="more" href="https://github.com/ArchiveBox/ArchiveBox/pull/2081">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div></details>
+        <details class="fix cutrow" id="moon"><summary><b>Moon and Proto</b><span>developer tools</span><i style="--n:23%"></i><em>7,000</em></summary><div><p>Moon builds large web projects, and Proto keeps the versions of their tools. Both installers run while they are still downloading, so a cut download could end in success with nothing installed. Now an incomplete script runs nothing, in both repositories that hold them. I tried every possible cut of both, byte by byte: more than 7,000.</p><a class="more" href="https://github.com/moonrepo/moon/pull/2897">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div></details>
+        <details class="fix cutrow" id="porter"><summary><b>Porter</b><span>CNCF project</span><i style="--n:15%"></i><em>4,600</em></summary><div><p>Porter packs an application and everything needed to install it into one bundle. When the download of its own installer stopped early, it could leave half of Porter behind, or new parts next to old ones, and still report success. Now an incomplete script changes nothing. I tried every possible cut on Linux and on a Mac, byte by byte: more than 4,600.</p><a class="more" href="https://github.com/getporter/porter/pull/3758">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div></details>
+        <details class="fix cutrow" id="easegress"><summary><b>Easegress</b><span>CNCF project</span><i style="--n:10%"></i><em>3,000</em></summary><div><p>Easegress routes traffic between web services. When the download of its installer stopped early, bash ran the part that had arrived: it could unpack the program, never set up its service, and still report success. Now an incomplete script runs nothing. I tried every possible cut, byte by byte: more than 3,000.</p><a class="more" href="https://github.com/easegress-io/easegress/pull/1540">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div></details>
+      </section>
+      <section class="fx-c" aria-labelledby="fx-c-h">
+        <div><header><h3 id="fx-c-h">nginx-proxy</h3></header>
+        <p class="big"><b>118</b> of 478 tests were about to fail on the same day.</p></div><div>
+        <details class="fix" id="nginx-proxy" open><summary><b>Tests that outlive their certificate</b><span>TLS and shell · nearly 20,000 stars</span></summary><div><p>nginx-proxy puts the web services of a Docker server behind one address. The certificate its tests trust was about to expire, and from that day 118 of the 478 tests would have failed on every change. I renewed it with the same key, so the 23 certificates that depend on it stay as they are, and ran the tests with the clock moved past that day to prove it.</p><a class="more" href="https://github.com/nginx-proxy/nginx-proxy/pull/2817">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div></details>
+        </div>
+      </section>
+    </div>
   </div>
 </section>
 
@@ -506,165 +517,13 @@
 <section class="sect" id="open" aria-labelledby="open-h">
   <div class="wrap">
     <header class="sect-head">
-      <span class="sect-no">Open source</span>
-      <h2 id="open-h">The tools are public. <span>Read the source, run the tests.</span></h2>
+      <h2 id="open-h">The tools are public.</h2>
       <p>Ten tools I built for my own work, each on GitHub with its tests and its documentation, <span data-live="tagged-versions">57</span> tagged versions between them. The first five open as a live demo in your browser.</p>
     </header>
-
-    <div class="tools">
-      <article class="tool" id="holdfast" data-rise aria-labelledby="holdfast-h">
-        <div class="tool-text">
-          <p class="tool-kind">Go · MCP server · one binary</p>
-          <h3 id="holdfast-h">Holdfast</h3>
-          <p class="tool-say">A memory coding agents can trust.</p>
-          <p class="tool-line">Coding agents keep notes from one session to the next, and those notes go out of date. Holdfast stores every fact with a check that proves it. When a fact stops being true, it is flagged before an agent relies on it.</p>
-          <dl class="tool-figs">
-            <div><dt>1,698</dt><dd>test cases, saved fuzz inputs included</dd></div>
-            <div><dt>10</dt><dd>kinds of check</dd></div>
-            <div><dt>4</dt><dd>tools for agents, over MCP</dd></div>
-          </dl>
-          <div class="tool-links">
-            <a class="btn btn--ink" href="https://github.com/gallowforge/holdfast">Source <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-            <a class="btn" href="https://gallowforge.dev/holdfast/">Live demo <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-          </div>
-        </div>
-        <figure class="tool-shot">
-          <div class="win"><img class="lt" src="assets/img/tools/holdfast-desktop-light.webp" alt="The Holdfast ledger in its live demo: two facts are no longer true, each struck through with what its check found, beside the answer an agent is given." width="1920" height="1200" loading="lazy"><img class="dk" src="assets/img/tools/holdfast-desktop-dark.webp" alt="The Holdfast ledger in its live demo: two facts are no longer true, each struck through with what its check found, beside the answer an agent is given." width="1920" height="1200" loading="lazy"></div>
-          <div class="ph"><img class="lt" src="assets/img/tools/holdfast-phone-light.webp" alt="" width="780" height="1688" loading="lazy"><img class="dk" src="assets/img/tools/holdfast-phone-dark.webp" alt="" width="780" height="1688" loading="lazy"></div>
-          <figcaption>The ledger after the project changed: two facts no longer hold, each with what its check found.</figcaption>
-        </figure>
-      </article>
-
-      <article class="tool" id="seaward" data-rise aria-labelledby="seaward-h">
-        <div class="tool-text">
-          <p class="tool-kind">Go · no dependencies · read-only</p>
-          <h3 id="seaward-h">Seaward</h3>
-          <p class="tool-say">What a Linux server really exposes.</p>
-          <p class="tool-line">A firewall can say a port is closed while Docker quietly opens it to the internet. Seaward reads the rules the kernel has actually loaded, follows a packet through them, and shows who can reach each port and which rule decides it.</p>
-          <dl class="tool-figs">
-            <div><dt>2,136</dt><dd>packets compared with a real Linux kernel</dd></div>
-            <div><dt>0</dt><dd>disagreements</dd></div>
-            <div><dt>0</dt><dd>third-party dependencies</dd></div>
-          </dl>
-          <div class="tool-links">
-            <a class="btn btn--ink" href="https://github.com/gallowforge/seaward">Source <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-            <a class="btn" href="https://gallowforge.dev/seaward/">Live demo <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-          </div>
-        </div>
-        <figure class="tool-shot">
-          <div class="win"><img class="lt" src="assets/img/tools/seaward-desktop-light.webp" alt="The Seaward demo reading a sample server: seven ports can be reached from outside and ufw allows only four of them." width="1920" height="1200" loading="lazy"><img class="dk" src="assets/img/tools/seaward-desktop-dark.webp" alt="The Seaward demo reading a sample server: seven ports can be reached from outside and ufw allows only four of them." width="1920" height="1200" loading="lazy"></div>
-          <div class="ph"><img class="lt" src="assets/img/tools/seaward-phone-light.webp" alt="" width="780" height="1688" loading="lazy"><img class="dk" src="assets/img/tools/seaward-phone-dark.webp" alt="" width="780" height="1688" loading="lazy"></div>
-          <figcaption>Seven ports can be reached from outside; the firewall's own list allows four of them.</figcaption>
-        </figure>
-      </article>
-
-      <article class="tool" id="vesper" data-rise aria-labelledby="vesper-h">
-        <div class="tool-text">
-          <p class="tool-kind">Go · Preact · one binary</p>
-          <h3 id="vesper-h">Vesper</h3>
-          <p class="tool-say">One clear view of a self-hosted server.</p>
-          <p class="tool-line">Services, backups and alerts on one read-only page that says in plain words what needs attention and why, and says so when nothing does. It comes from daily use: it is the page I run my own platform with.</p>
-          <dl class="tool-figs">
-            <div><dt>309</dt><dd>automated tests, and 35 checks under real systemd</dd></div>
-            <div><dt>0</dt><dd>things it can change on the server</dd></div>
-            <div><dt>1</dt><dd>static binary, the interface inside</dd></div>
-          </dl>
-          <div class="tool-links">
-            <a class="btn btn--ink" href="https://github.com/gallowforge/vesper">Source <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-            <a class="btn" href="https://gallowforge.dev/vesper/">Live demo <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-          </div>
-        </div>
-        <figure class="tool-shot">
-          <div class="win"><img class="lt" src="assets/img/tools/vesper-desktop-light.webp" alt="The Vesper overview in its demo: one service is down, with how long, which check failed and that an alert was sent, above every service's last 24 hours." width="1920" height="1200" loading="lazy"><img class="dk" src="assets/img/tools/vesper-desktop-dark.webp" alt="The Vesper overview in its demo: one service is down, with how long, which check failed and that an alert was sent, above every service's last 24 hours." width="1920" height="1200" loading="lazy"></div>
-          <div class="ph"><img class="lt" src="assets/img/tools/vesper-phone-light.webp" alt="" width="780" height="1688" loading="lazy"><img class="dk" src="assets/img/tools/vesper-phone-dark.webp" alt="" width="780" height="1688" loading="lazy"></div>
-          <figcaption>One service is down: the page names it, says for how long and what was done, then shows the evidence.</figcaption>
-        </figure>
-      </article>
-
-      <article class="tool" id="ballast" data-rise aria-labelledby="ballast-h">
-        <div class="tool-text">
-          <p class="tool-kind">TypeScript · Astro · Preact · offline-first</p>
-          <h3 id="ballast-h">Ballast</h3>
-          <p class="tool-say">Savings turned into a monthly salary.</p>
-          <p class="tool-line">For anyone living on savings. Ballast shows what is safe to spend today and how long the money will last, and the date moves as you change your monthly figure. It works offline, with no account and no server, so the numbers stay on your device.</p>
-          <dl class="tool-figs">
-            <div><dt>1,082</dt><dd>unit tests, plus 74 scenarios run in a real browser</dd></div>
-            <div><dt>40</dt><dd>currencies in exact arithmetic</dd></div>
-            <div><dt>0</dt><dd>accounts, servers or trackers</dd></div>
-          </dl>
-          <div class="tool-links">
-            <a class="btn btn--ink" href="https://github.com/gallowforge/ballast">Source <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-            <a class="btn" href="https://gallowforge.dev/ballast/">Open the app <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-          </div>
-        </div>
-        <figure class="tool-shot">
-          <div class="win"><img class="lt" src="assets/img/tools/ballast-desktop-light.webp" alt="Ballast's Home screen with invented demo data: 73.99 USD is safe to spend today, this month's salary, spending and bills, and a road that reaches September 2028." width="1920" height="1200" loading="lazy"><img class="dk" src="assets/img/tools/ballast-desktop-dark.webp" alt="Ballast's Home screen with invented demo data: 73.99 USD is safe to spend today, this month's salary, spending and bills, and a road that reaches September 2028." width="1920" height="1200" loading="lazy"></div>
-          <div class="ph"><img class="lt" src="assets/img/tools/ballast-phone-light.webp" alt="" width="780" height="1688" loading="lazy"><img class="dk" src="assets/img/tools/ballast-phone-dark.webp" alt="" width="780" height="1688" loading="lazy"></div>
-          <figcaption>Home, with invented books: what is safe to spend today, and how far the savings reach.</figcaption>
-        </figure>
-      </article>
-
-      <article class="tool" id="evalbench" data-rise aria-labelledby="evalbench-h">
-        <div class="tool-text">
-          <p class="tool-kind">Python · FastAPI · web interface</p>
-          <h3 id="evalbench-h">Evalbench</h3>
-          <p class="tool-say">Evidence for choosing the right AI model.</p>
-          <p class="tool-line">Which is the cheapest model that is good enough for this task? You set the bar, run the candidates on your own examples, and Evalbench names the winner and shows the evidence: automatic checks, generated code run in a sandbox with no network, and answers judged side by side without knowing which model wrote them.</p>
-          <dl class="tool-figs">
-            <div><dt>570</dt><dd>automated tests</dd></div>
-            <div><dt>7</dt><dd>kinds of automatic check</dd></div>
-            <div><dt>1,000</dt><dd>resamples behind every rating's range</dd></div>
-          </dl>
-          <div class="tool-links">
-            <a class="btn btn--ink" href="https://github.com/gallowforge/evalbench">Source <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-            <a class="btn" href="https://gallowforge.dev/evalbench/">Live demo <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-          </div>
-        </div>
-        <figure class="tool-shot">
-          <div class="win"><img class="lt" src="assets/img/tools/evalbench-desktop-light.webp" alt="The Evalbench verdict page in its demo: use Orion Mini, which gets 22 of 24 right for 12 cents per thousand answers, with every model plotted by cost and score." width="1920" height="1200" loading="lazy"><img class="dk" src="assets/img/tools/evalbench-desktop-dark.webp" alt="The Evalbench verdict page in its demo: use Orion Mini, which gets 22 of 24 right for 12 cents per thousand answers, with every model plotted by cost and score." width="1920" height="1200" loading="lazy"></div>
-          <div class="ph"><img class="lt" src="assets/img/tools/evalbench-phone-light.webp" alt="" width="780" height="1688" loading="lazy"><img class="dk" src="assets/img/tools/evalbench-phone-dark.webp" alt="" width="780" height="1688" loading="lazy"></div>
-          <figcaption>The verdict: one model named, with the price of the answer and the proof under it.</figcaption>
-        </figure>
-      </article>
-      <article class="tool" id="homelab" data-rise aria-labelledby="homelab-h">
-        <div class="tool-text">
-          <p class="tool-kind">Bash · systemd · Docker Compose</p>
-          <h3 id="homelab-h">homelab</h3>
-          <p class="tool-say">A home server kept as code.</p>
-          <p class="tool-line">The core of what my own server runs on, seven of its stacks, made installable on any Linux machine with systemd and Docker. Backups are verified as they are written and restored in a weekly drill, the installed files are checked against the repository, and a problem sends one alert, then one all-clear.</p>
-          <dl class="tool-figs">
-            <div><dt>1,150</dt><dd>automated checks, run on invented data</dd></div>
-            <div><dt>7</dt><dd>backup sets, each one restored in the drill</dd></div>
-            <div><dt>54</dt><dd>conditions watched, one alert per problem</dd></div>
-          </dl>
-          <div class="tool-links">
-            <a class="btn btn--ink" href="https://github.com/gallowforge/homelab">Source <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-          </div>
-        </div>
-        <figure class="tool-shot tool-shot--term">
-          <div class="win"><img class="lt" src="assets/img/tools/homelab-term-light.webp" alt="A terminal running homelab on invented data: the installer reports no drift, seven backup sets are written and verified, the restore drill passes all seven and says what each restore proved, and the health check reports all healthy." width="1920" height="1200" loading="lazy"><img class="dk" src="assets/img/tools/homelab-term-dark.webp" alt="A terminal running homelab on invented data: the installer reports no drift, seven backup sets are written and verified, the restore drill passes all seven and says what each restore proved, and the health check reports all healthy." width="1920" height="1200" loading="lazy"></div>
-          <pre class="term tool-term"><code><span class="p">$</span> <span class="c">./_host/install.sh | tail -n 1</span>
-<span class="k">RESULT: no drift</span>
-<span class="p">$</span> <span class="c">homelab-backup | tail -n 1</span>
-backup run <span class="k">OK</span>: 7 sets in 1s
-<span class="p">$</span> <span class="c">homelab-restore-drill | grep -E 'couchdb|kuma|drill'</span>
-<span class="k">PASS</span> couchdb (0h old): 3 files restored, required members present
-<span class="k">PASS</span> kuma (0h old): integrity_check ok, monitor=4 (live now 4)
-restore drill: 7 passed, 0 failed in 0s (restored copies deleted)
-<span class="p">$</span> <span class="c">homelab-health | tail -n 1</span>
-<span class="k">all healthy</span> (17 categories checked)</code></pre>
-          <figcaption>Real output, on invented data: no drift, seven sets backed up, seven restored, all healthy.</figcaption>
-        </figure>
-      </article>
-    </div>
-
-    <h3 class="minis-h" data-rise>And four smaller ones, from the command line.</h3>
-    <div class="minis">
-      <article class="mini" id="filmforge" data-rise>
-        <p class="tool-kind">Python · Claude Code skills</p>
-        <h4>filmforge</h4>
-        <p class="mini-line">The method I make painted films with, as nine skills and the tested tools that hold them in place: the plan is priced first, the look is locked, the score is measured and every deliverable is verified.</p>
-        <pre class="term" tabindex="0" aria-label="A filmforge session"><code><span class="p">$</span> <span class="c">cd examples/the-lantern-moth &amp;&amp; T=../../tools</span>
+    <ol class="index" data-rise><li><a class="ix-n" href="#holdfast">Holdfast</a><span>A memory coding agents can trust</span><span class="ix-l">Go</span><span class="ix-go"><a href="https://github.com/gallowforge/holdfast" aria-label="Holdfast, source">Source</a><a href="https://gallowforge.dev/holdfast/" aria-label="Holdfast, live demo">Demo</a></span></li><li><a class="ix-n" href="#seaward">Seaward</a><span>What a Linux server really exposes</span><span class="ix-l">Go</span><span class="ix-go"><a href="https://github.com/gallowforge/seaward" aria-label="Seaward, source">Source</a><a href="https://gallowforge.dev/seaward/" aria-label="Seaward, live demo">Demo</a></span></li><li><a class="ix-n" href="#vesper">Vesper</a><span>One clear view of a self-hosted server</span><span class="ix-l">Go, Preact</span><span class="ix-go"><a href="https://github.com/gallowforge/vesper" aria-label="Vesper, source">Source</a><a href="https://gallowforge.dev/vesper/" aria-label="Vesper, live demo">Demo</a></span></li><li><a class="ix-n" href="#ballast">Ballast</a><span>Savings turned into a monthly salary</span><span class="ix-l">TypeScript, Astro</span><span class="ix-go"><a href="https://github.com/gallowforge/ballast" aria-label="Ballast, source">Source</a><a href="https://gallowforge.dev/ballast/" aria-label="Ballast, live demo">App</a></span></li><li><a class="ix-n" href="#evalbench">Evalbench</a><span>Evidence for choosing the right AI model</span><span class="ix-l">Python, FastAPI</span><span class="ix-go"><a href="https://github.com/gallowforge/evalbench" aria-label="Evalbench, source">Source</a><a href="https://gallowforge.dev/evalbench/" aria-label="Evalbench, live demo">Demo</a></span></li><li><a class="ix-n" href="#homelab">homelab</a><span>A home server kept as code</span><span class="ix-l">Bash, systemd, Docker</span><span class="ix-go"><a href="https://github.com/gallowforge/homelab" aria-label="homelab, source">Source</a></span></li><li><a class="ix-n" href="#filmforge">filmforge</a><span>The method behind the painted films</span><span class="ix-l">Python</span><span class="ix-go"><a href="https://github.com/gallowforge/filmforge" aria-label="filmforge, source">Source</a></span></li><li><a class="ix-n" href="#verbatim">Verbatim</a><span>Every AI conversation, searchable</span><span class="ix-l">Python, SQLite</span><span class="ix-go"><a href="https://github.com/gallowforge/verbatim" aria-label="Verbatim, source">Source</a></span></li><li><a class="ix-n" href="#bwtidy">bwtidy</a><span>An audit and a tidy for a Bitwarden vault</span><span class="ix-l">Python</span><span class="ix-go"><a href="https://github.com/gallowforge/bwtidy" aria-label="bwtidy, source">Source</a></span></li><li><a class="ix-n" href="#agent-guardrails">agent-guardrails</a><span>The checks around coding agents</span><span class="ix-l">Python</span><span class="ix-go"><a href="https://github.com/gallowforge/agent-guardrails" aria-label="agent-guardrails, source">Source</a></span></li></ol>
+    <div class="terms" id="terms" data-rise>
+      <div class="terms-tabs" role="tablist" aria-label="Four tools for the command line"><button type="button" role="tab" id="tab-filmforge" aria-controls="filmforge" aria-selected="true">filmforge</button><button type="button" role="tab" id="tab-verbatim" aria-controls="verbatim" aria-selected="false" tabindex=-1>Verbatim</button><button type="button" role="tab" id="tab-bwtidy" aria-controls="bwtidy" aria-selected="false" tabindex=-1>bwtidy</button><button type="button" role="tab" id="tab-agent-guardrails" aria-controls="agent-guardrails" aria-selected="false" tabindex=-1>agent-guardrails</button></div>
+        <div class="tp" role="tabpanel" id="filmforge" aria-labelledby="tab-filmforge"><p>The method I make painted films with, as nine skills and the tested tools that hold them in place: the plan is priced first, the look is locked, the score is measured and every deliverable is verified. <a class="more" href="https://github.com/gallowforge/filmforge">Source on GitHub <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p><pre class="session" tabindex="0" aria-label="A filmforge session"><code><span class="p">$</span> <span class="c">cd examples/the-lantern-moth &amp;&amp; T=../../tools</span>
 <span class="p">$</span> <span class="c">python3 $T/shotlist.py validate shotlist.yaml --ledger continuity.yaml</span>
 <span class="k">ok:</span> 6 shots, no problems
 <span class="p">$</span> <span class="c">python3 $T/budget.py shotlist.yaml --production production.yaml | tail -2</span>
@@ -676,14 +535,8 @@ credits 70.00, reserve 5% -&gt; spendable 66.50; spent so far 33.30, left 36.70
 <span class="p">$</span> <span class="c">python3 $T/archive.py build . --require archive-required.txt</span>
 18 files, 40.1 KB hashed into ./MANIFEST.sha256
   required deliverables: 10/10 present
-manifest digest ed69e4eb99a17662...  <span class="k">COMPLETE</span></code></pre>
-        <a class="mini-link" href="https://github.com/gallowforge/filmforge">Source on GitHub <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-      </article>
-      <article class="mini" id="verbatim" data-rise>
-        <p class="tool-kind">Python · SQLite full-text search</p>
-        <h4>Verbatim</h4>
-        <p class="mini-line">Every AI conversation you have had, word for word, in one SQLite database on your own disk, collected on a schedule from every machine and searchable in an instant.</p>
-        <pre class="term" tabindex="0" aria-label="A Verbatim session"><code><span class="p">$</span> <span class="c">verbatim collect</span>
+manifest digest ed69e4eb99a17662...  <span class="k">COMPLETE</span></code></pre></div>
+        <div class="tp" role="tabpanel" id="verbatim" aria-labelledby="tab-verbatim"><p>Every AI conversation you have had, word for word, in one SQLite database on your own disk, collected on a schedule from every machine and searchable in an instant. <a class="more" href="https://github.com/gallowforge/verbatim">Source on GitHub <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p><pre class="session" tabindex="0" aria-label="A Verbatim session"><code><span class="p">$</span> <span class="c">verbatim collect</span>
 claude-code desktop: pulled from desktop-lan
 claude-code laptop: pulled from laptop
 claude-code server: pulled from local
@@ -698,14 +551,8 @@ claude-code server: pulled from local
    chats/claude-web/2026/2026-01-18 Finding José when searching for jose [2577d174].md
 2026-02-11 claude-code-laptop · Notes CLI: full-text search [assistant/text]
    …An FTS5 index over `notes(title, body)` with the `unicode61 remove_diacritics 2` t…
-   chats/claude-code-laptop/2026/2026-02-11 Notes CLI full-text search [990035b6].md</code></pre>
-        <a class="mini-link" href="https://github.com/gallowforge/verbatim">Source on GitHub <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-      </article>
-      <article class="mini" id="bwtidy" data-rise>
-        <p class="tool-kind">Python · runs on your own machine</p>
-        <h4>bwtidy</h4>
-        <p class="mini-line">An audit and a tidy for a Bitwarden or Vaultwarden vault: reused passwords, logins with no second factor, duplicates and dead services, each fix shown before it is made and backed up first.</p>
-        <pre class="term" tabindex="0" aria-label="A bwtidy session"><code><span class="p">$</span> <span class="c">python3 bwtidy.py --demo audit</span>
+   chats/claude-code-laptop/2026/2026-02-11 Notes CLI full-text search [990035b6].md</code></pre></div>
+        <div class="tp" role="tabpanel" id="bwtidy" aria-labelledby="tab-bwtidy"><p>An audit and a tidy for a Bitwarden or Vaultwarden vault: reused passwords, logins with no second factor, duplicates and dead services, each fix shown before it is made and backed up first. <a class="more" href="https://github.com/gallowforge/bwtidy">Source on GitHub <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p><pre class="session" tabindex="0" aria-label="A bwtidy session"><code><span class="p">$</span> <span class="c">python3 bwtidy.py --demo audit</span>
 demo: invented vault in ./demo-vault.json, fake bw. No real vault is touched.
 REUSED PASSWORDS (3 passwords shared across 6 entries)
   group 1  github.com
@@ -718,14 +565,8 @@ REUSED PASSWORDS (3 passwords shared across 6 entries)
 […]
 
 16 items scanned, 15 with a password, in 3 folders.
-13 flagged. Nothing was changed, and no password was printed.</code></pre>
-        <a class="mini-link" href="https://github.com/gallowforge/bwtidy">Source on GitHub <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-      </article>
-      <article class="mini" id="agent-guardrails" data-rise>
-        <p class="tool-kind">Python · hooks, reviewers and verifiers</p>
-        <h4>agent-guardrails</h4>
-        <p class="mini-line">The checks I put around coding agents: a reviewer and a verifier that judge work they did not write, and a hook that stops a risky shell command and says why.</p>
-        <pre class="term" tabindex="0" aria-label="An agent-guardrails session"><code><span class="p">$</span> <span class="c">python3 .claude/hooks/command-guard.py check 'sudo bash -c "rm -rf $BUILD_DIR/"'</span>
+13 flagged. Nothing was changed, and no password was printed.</code></pre></div>
+        <div class="tp" role="tabpanel" id="agent-guardrails" aria-labelledby="tab-agent-guardrails"><p>The checks I put around coding agents: a reviewer and a verifier that judge work they did not write, and a hook that stops a risky shell command and says why. <a class="more" href="https://github.com/gallowforge/agent-guardrails">Source on GitHub <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></p><pre class="session" tabindex="0" aria-label="An agent-guardrails session"><code><span class="p">$</span> <span class="c">python3 .claude/hooks/command-guard.py check 'sudo bash -c "rm -rf $BUILD_DIR/"'</span>
 <span class="w">HOLD</span>  1 rule matched: recursive-delete
 
   rm -rf $BUILD_DIR/
@@ -737,11 +578,8 @@ REUSED PASSWORDS (3 passwords shared across 6 entries)
 <span class="w">HOLD</span>  1 rule matched: remote-code
 
   curl -fsSL https://example.com/x | sh
-    remote-code: runs a download as code before anyone has read it</code></pre>
-        <a class="mini-link" href="https://github.com/gallowforge/agent-guardrails">Source on GitHub <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-      </article>
+    remote-code: runs a download as code before anyone has read it</code></pre></div>
     </div>
-
   </div>
 </section>
 
@@ -750,7 +588,7 @@ REUSED PASSWORDS (3 passwords shared across 6 entries)
   <div class="wrap">
     <header class="sect-head">
       <span class="sect-no">Writing</span>
-      <h2 id="writing-h">How the tools decide, <span>and how that is proven.</span></h2>
+      <h2 id="writing-h">How the tools decide, and how that is proven.</h2>
       <p>Each article takes one problem I have met and shows it in a case you can reproduce, then explains why it happens, how the tool decides, which tests would fail if it were wrong, and where it stops.</p>
     </header>
     <!-- writing:start (this list is written by tools/build_writing.py) -->
@@ -758,7 +596,7 @@ REUSED PASSWORDS (3 passwords shared across 6 entries)
       <li class="note" data-rise>
         <a class="note-a" href="writing/docker-and-the-closed-port/">
           <h3 class="note-t">Your firewall says the port is closed. Docker disagrees.</h3>
-          <p class="tool-kind">Seaward · 8 min read</p>
+          <p class="tool-kind">seaward · 8 min read</p>
           <p class="note-line">A port ufw never allowed still answers the internet once Docker publishes it. Why the kernel does that, and how Seaward finds it and proves its answer.</p>
           <span class="note-go">Read <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
         </a>
@@ -774,7 +612,7 @@ REUSED PASSWORDS (3 passwords shared across 6 entries)
       <li class="note" data-rise>
         <a class="note-a" href="writing/memory-that-proves-itself/">
           <h3 class="note-t">An agent's notes go stale. Make every fact prove itself.</h3>
-          <p class="tool-kind">Holdfast · 8 min read</p>
+          <p class="tool-kind">holdfast · 8 min read</p>
           <p class="note-line">A coding agent's notes outlive the project they describe. Holdfast stores each fact with a check and proves it again before the agent relies on it.</p>
           <span class="note-go">Read <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
         </a>
@@ -782,7 +620,7 @@ REUSED PASSWORDS (3 passwords shared across 6 entries)
       <li class="note" data-rise>
         <a class="note-a" href="writing/the-cheapest-model-that-passes/">
           <h3 class="note-t">Pick the cheapest model that passes, and keep the evidence</h3>
-          <p class="tool-kind">Evalbench · 8 min read</p>
+          <p class="tool-kind">evalbench · 8 min read</p>
           <p class="note-line">Measure candidate models on your own examples, take the cheapest one that clears your bar, and keep the proof: checks, a sandbox, blind ratings.</p>
           <span class="note-go">Read <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
         </a>
@@ -791,29 +629,29 @@ REUSED PASSWORDS (3 passwords shared across 6 entries)
     <!-- writing:end -->
     <!-- research:start (written by tools/build_research.py) -->
     <h3 class="minis-h">Research</h3>
-    <ul class="notes" style="margin-top: 24px">
-      <li class="note" data-rise>
-        <a class="note-a" href="research/is-it-really-saved/">
-          <h3 class="note-t" aria-level="4">Is it really saved?</h3>
-          <p class="tool-kind">Reference chart, not peer reviewed</p>
-          <p class="note-line">Of 68 “safe save” functions picked by hand, 14 reported success and left a damaged file in place of the good one when space ran short.</p>
-          <span class="note-go">Read <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+    <ul class="papers">
+      <li data-rise>
+        <a class="paper-a" href="research/is-it-really-saved/">
+          <h4 class="paper-t">Is it really saved?</h4>
+          <span class="paper-pic"><img src="research/is-it-really-saved/social.png" alt="" width="1200" height="630" loading="lazy" decoding="async"></span>
+          <span class="paper-line">Of 68 “safe save” functions picked by hand, 14 reported success and left a damaged file in place of the good one when space ran short.</span>
+          <span class="paper-kind">Reference chart, not peer reviewed</span>
         </a>
       </li>
-      <li class="note" data-rise>
-        <a class="note-a" href="research/which-model-does-it-ask-for/">
-          <h3 class="note-t" aria-level="4">Which model does it ask for?</h3>
-          <p class="tool-kind">Reference chart, not peer reviewed</p>
-          <p class="note-line">Of 32 popular Python packages whose own example asks for a model, 13 ask for one that is gone or stops by 14 January 2027.</p>
-          <span class="note-go">Read <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      <li data-rise>
+        <a class="paper-a" href="research/which-model-does-it-ask-for/">
+          <h4 class="paper-t">Which model does it ask for?</h4>
+          <span class="paper-pic"><img src="research/which-model-does-it-ask-for/social.png" alt="" width="1200" height="630" loading="lazy" decoding="async"></span>
+          <span class="paper-line">Of 32 popular Python packages whose own example asks for a model, 13 ask for one that is gone or stops by 14 January 2027.</span>
+          <span class="paper-kind">Reference chart, not peer reviewed</span>
         </a>
       </li>
-      <li class="note" data-rise>
-        <a class="note-a" href="research/how-long-will-it-wait/">
-          <h3 class="note-t" aria-level="4">How long will it wait?</h3>
-          <p class="tool-kind">Reference chart, not peer reviewed</p>
-          <p class="note-line">Of 36 HTTP clients with no timeout set, 17 were still waiting after 5.5 hours when the server said nothing.</p>
-          <span class="note-go">Read <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      <li data-rise>
+        <a class="paper-a" href="research/how-long-will-it-wait/">
+          <h4 class="paper-t">How long will it wait?</h4>
+          <span class="paper-pic"><img src="research/how-long-will-it-wait/social.png" alt="" width="1200" height="630" loading="lazy" decoding="async"></span>
+          <span class="paper-line">Of 36 HTTP clients with no timeout set, 17 were still waiting after 5.5 hours when the server said nothing.</span>
+          <span class="paper-kind">Reference chart, not peer reviewed</span>
         </a>
       </li>
     </ul>
@@ -838,22 +676,21 @@ REUSED PASSWORDS (3 passwords shared across 6 entries)
 <section class="sect sect--alt" id="method" aria-labelledby="method-h">
   <div class="wrap">
     <header class="sect-head">
-      <span class="sect-no">How I work</span>
-      <h2 id="method-h">Specified before it is built, <span>tested before it ships, documented so it runs without me.</span></h2>
+      <h2 id="method-h">Specified before it is built, tested before it ships, documented so it runs without me.</h2>
     </header>
 
     <ol class="flow" data-rise>
       <li><span class="flow-no">1</span><h3>Specify</h3><p>What done looks like, what must not break, and the hard limits, written down before any code.</p></li>
       <li><span class="flow-no">2</span><h3>Design</h3><p>The answer the screen must give first, then the system under it: data, failure modes, privacy.</p></li>
       <li><span class="flow-no">3</span><h3>Build</h3><p>Small, reviewed steps. Agents work to my specification in parallel; I direct and integrate.</p></li>
-      <li><span class="flow-no">4</span><h3>Test</h3><p>Unit, end to end, fuzz and golden tests, then the real device, from the user's side.</p></li>
+      <li><span class="flow-no">4</span><h3>Test</h3><p>Unit, end to end, fuzz and golden tests, then the real device, from the user’s side.</p></li>
       <li><span class="flow-no">5</span><h3>Ship</h3><p>Versioned, checksummed releases with the runbook and the documentation in the box.</p></li>
     </ol>
 
     <dl class="bar" data-rise>
       <div>
         <dt><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Tested</dt>
-        <dd>A fix is not done until it is tested from the user's side. A backup is not done until it has been restored.</dd>
+        <dd>A fix is not done until it is tested from the user’s side. A backup is not done until it has been restored.</dd>
       </div>
       <div>
         <dt><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h6l2.5 2.5v8.5H4zM6 7h4.5M6 9.5h4.5"/></svg>Documented</dt>
@@ -861,29 +698,11 @@ REUSED PASSWORDS (3 passwords shared across 6 entries)
       </div>
       <div>
         <dt><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Private by design</dt>
-        <dd>No accounts that are not needed, no trackers, data kept on the device or the user's own cloud, secrets never in code.</dd>
+        <dd>No accounts that are not needed, no trackers, data kept on the device or the user’s own cloud, secrets never in code.</dd>
       </div>
     </dl>
-  </div>
-</section>
 
-<!-- ============ PROOF ============ -->
-<section class="sect" id="proof" aria-labelledby="proof-h">
-  <div class="wrap">
-    <header class="sect-head">
-      <span class="sect-no">Proof</span>
-      <h2 id="proof-h">Counted from the projects, <span>not claimed about them.</span></h2>
-      <p>Each number opens the table it comes from, with the command that counts it again.</p>
-    </header>
-
-    <dl class="measures" data-rise>
-      <div><dt>2,136</dt><dd>packets compared with a real Linux kernel, with no disagreement<a href="https://github.com/gallowforge/seaward#how-it-is-tested">Seaward: how it is tested <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></dd></div>
-      <div><dt>1,082</dt><dd>unit tests, and 74 scenarios in a real browser<a href="https://github.com/gallowforge/ballast#how-it-is-tested">Ballast: how it is tested <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></dd></div>
-      <div><dt>570</dt><dd>tests, run on every push<a href="https://github.com/gallowforge/evalbench#how-it-is-tested">Evalbench: how it is tested <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></dd></div>
-      <div><dt>1,150</dt><dd>checks around backups, restores and alerts<a href="https://github.com/gallowforge/homelab#how-it-is-tested">homelab: how it is tested <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></dd></div>
-    </dl>
-
-    <aside class="walk" data-rise>
+    <aside class="walk" id="proof" data-rise>
       <p><b>Want to see inside the apps?</b> The tools are on GitHub. The source of Repertory and Ethereal stays private, and I am glad to walk through it, with the tests and their results, on a call.</p>
       <div class="walk-links">
         <a class="btn btn--ink" href="mailto:ali@gallowforge.dev?subject=Code%20walkthrough">Book a walkthrough <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
@@ -894,11 +713,10 @@ REUSED PASSWORDS (3 passwords shared across 6 entries)
 </section>
 
 <!-- ============ TOOLKIT ============ -->
-<section class="sect sect--alt" id="toolkit" aria-labelledby="toolkit-h">
+<section class="sect" id="toolkit" aria-labelledby="toolkit-h">
   <div class="wrap">
     <header class="sect-head">
-      <span class="sect-no">Toolkit</span>
-      <h2 id="toolkit-h">The right tool, <span>not the familiar one.</span></h2>
+      <h2 id="toolkit-h">The right tool, not the familiar one.</h2>
     </header>
     <dl class="kit" data-rise>
       <div><dt>Languages</dt><dd>Swift · Go · Python · TypeScript and JavaScript · Bash · SQL · C · C++ · HTML and CSS · Standard ML · Prolog · R · x86-64 and MIPS assembly</dd></div>
@@ -914,11 +732,10 @@ REUSED PASSWORDS (3 passwords shared across 6 entries)
 </section>
 
 <!-- ============ BACKGROUND + ENGAGEMENTS ============ -->
-<section class="sect" id="background" aria-labelledby="bg-h">
+<section class="sect sect--alt" id="background" aria-labelledby="bg-h">
   <div class="wrap two">
     <div class="col">
       <header class="sect-head sect-head--tight">
-        <span class="sect-no">Background</span>
         <h2 id="bg-h">Computer Science and Engineering</h2>
       </header>
       <p class="col-lede">Grounded in the whole discipline, from logic gates to distributed systems, and sharpened by continuous self-study and by shipping real things.</p>
@@ -935,7 +752,6 @@ REUSED PASSWORDS (3 passwords shared across 6 entries)
     </div>
     <div class="col" id="engage">
       <header class="sect-head sect-head--tight">
-        <span class="sect-no">Engagements</span>
         <h2>What you can hand me</h2>
       </header>
       <ul class="hand" data-rise>
@@ -973,6 +789,7 @@ REUSED PASSWORDS (3 passwords shared across 6 entries)
   </div>
 </footer>
 
-<script src="assets/main.js?v=1228e" defer></script>
+<script src="assets/main.js?v=1230d" defer></script>
+<script src="assets/home.js?v=1230d" defer></script>
 </body>
 </html>

@@ -607,6 +607,8 @@ class Site:
         tags = re.findall(r"<script\b[^>]*>.*?</script>|<noscript>.*?</noscript>|<meta\b[^>]*>|<link\b[^>]*>", head, re.S)
         early, late = [], []
         for tag in tags:
+            if "assets/home.css" in tag:
+                continue                              # the front page's own stylesheet
             if re.match(r"<script(?![^>]*\b(?:type|src)=)", tag) or re.match(r'<meta name="(?:color-scheme|theme-color)"', tag):
                 early.append(tag)                     # the forward from the old host, the theme before first paint
             elif re.match(r'<link rel="(?:icon|apple-touch-icon|manifest|preload|stylesheet)"', tag) or tag.startswith("<noscript>"):

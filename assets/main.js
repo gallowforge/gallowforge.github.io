@@ -149,9 +149,9 @@
   });
 })();
 
-/* Ethereal's row of pictures: two buttons that move it by what fits on screen. Without this script the row still scrolls. */
-(function () {
-  var row = document.querySelector("[data-posters] ul"), nav = document.querySelector(".posters-nav");
+/* A row of pictures: two buttons that move it by what fits on screen. Without this script the row still scrolls. */
+document.querySelectorAll("[data-posters]").forEach(function (box) {
+  var row = box.querySelector("ul"), nav = box.parentNode.querySelector(".posters-nav");
   if (!row || !nav) return;
   var buttons = nav.querySelectorAll("button"), calm = matchMedia("(prefers-reduced-motion: reduce)");
   function mark() {
@@ -168,4 +168,4 @@
   row.addEventListener("scroll", mark, { passive: true });
   addEventListener("resize", mark);
   mark();
-})();
+});

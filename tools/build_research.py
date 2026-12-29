@@ -468,20 +468,20 @@ SHOWN = 3     # papers on the home page
 
 
 def home_block(papers):
-    """The newest papers, as more rows under the articles, and the way to the others when there are others."""
+    """The newest papers, each with its own chart, and the way to the others when there are others."""
     more = "" if len(papers) == 1 else (f'\n    <p class="post-nav" data-rise>\n      <a class="btn" href="research/">All {"research" if any(map(is_chart, papers)) else f"{len(papers)} papers"} {ARROW_ON}</a>\n    </p>')
-    rows = "\n".join(f"""      <li class="note" data-rise>
-        <a class="note-a" href="research/{p["slug"]}/">
-          <h3 class="note-t" aria-level="4">{esc(p["short"]["title"])}</h3>
-          <p class="tool-kind">{esc(p["state"])}</p>
-          <p class="note-line">{esc(p["answer"])}</p>
-          <span class="note-go">Read {ARROW_ON}</span>
+    rows = "\n".join(f"""      <li data-rise>
+        <a class="paper-a" href="research/{p["slug"]}/">
+          <h4 class="paper-t">{esc(p["short"]["title"])}</h4>
+          <span class="paper-pic"><img src="research/{p["slug"]}/social.png" alt="" width="1200" height="630" loading="lazy" decoding="async"></span>
+          <span class="paper-line">{esc(p["answer"])}</span>
+          <span class="paper-kind">{esc(p["state"])}</span>
         </a>
       </li>""" for p in papers[:SHOWN])
     return f"""
     {START}
     <h3 class="minis-h">{LABEL}</h3>
-    <ul class="notes" style="margin-top: 24px">
+    <ul class="papers">
 {rows}
     </ul>{more}
     {END}"""

@@ -28,13 +28,13 @@
 <meta name="twitter:description" content="A port ufw never allowed still answers the internet once Docker publishes it. Why the kernel does that, and how Seaward finds it and proves its answer.">
 <meta name="twitter:image" content="https://gallowforge.dev/writing/docker-and-the-closed-port/og.jpg">
 <meta name="twitter:image:alt" content="The chart of the sample server in Seaward&#x27;s demo page: ports 5432, 6379 and 8081 cross the shoreline in magenta although the column for ufw says not allowed, followed by the four ports ufw allows.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://gallowforge.dev/writing/docker-and-the-closed-port/#article","headline":"Your firewall says the port is closed. Docker disagrees.","description":"A port ufw never allowed still answers the internet once Docker publishes it. Why the kernel does that, and how Seaward finds it and proves its answer.","url":"https://gallowforge.dev/writing/docker-and-the-closed-port/","mainEntityOfPage":"https://gallowforge.dev/writing/docker-and-the-closed-port/","inLanguage":"en","wordCount":1595,"author":{"@id":"https://gallowforge.dev/#ali"},"about":{"@type":"SoftwareSourceCode","@id":"https://gallowforge.dev/#seaward","name":"Seaward","codeRepository":"https://github.com/gallowforge/seaward"},"keywords":["linux","firewall","docker","netfilter","testing"],"image":"https://gallowforge.dev/writing/docker-and-the-closed-port/og.jpg","isPartOf":{"@id":"https://gallowforge.dev/#site"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://gallowforge.dev/writing/docker-and-the-closed-port/#article","headline":"Your firewall says the port is closed. Docker disagrees.","description":"A port ufw never allowed still answers the internet once Docker publishes it. Why the kernel does that, and how Seaward finds it and proves its answer.","url":"https://gallowforge.dev/writing/docker-and-the-closed-port/","mainEntityOfPage":"https://gallowforge.dev/writing/docker-and-the-closed-port/","inLanguage":"en","wordCount":1595,"author":{"@id":"https://gallowforge.dev/#ali"},"about":{"@type":"SoftwareSourceCode","@id":"https://gallowforge.dev/#seaward","name":"seaward","codeRepository":"https://github.com/gallowforge/seaward"},"keywords":["linux","firewall","docker","netfilter","testing"],"image":"https://gallowforge.dev/writing/docker-and-the-closed-port/og.jpg","isPartOf":{"@id":"https://gallowforge.dev/#site"}}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=1228e">
+<link rel="stylesheet" href="/assets/style.css?v=1230d">
 <noscript><style>.theme-seg { display: none; } @media (prefers-color-scheme: dark) { .lt, [data-lt] { display: none !important; } } @media (prefers-color-scheme: light) { .dk, [data-dk] { display: none !important; } } [data-rise] { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 <body>
@@ -57,7 +57,6 @@
     <nav aria-label="Site">
       <ul>
         <li><a href="/#build">What I build</a></li>
-        <li><a href="/#apps">Apps</a></li>
         <li><a href="/#fixes">Fixes</a></li>
         <li><a href="/#open">Open source</a></li>
         <li><a href="/writing/" class="is-on">Writing</a></li>
@@ -82,11 +81,9 @@
     <div class="post-grid">
       <aside class="post-side" aria-label="About this article">
         <p class="tool-kind">The tool</p>
-        <p class="post-tool"><a href="/#seaward">Seaward</a></p>
-        <p class="post-tool-say">What a Linux server really exposes.</p>
+        <p class="post-tool">seaward</p>
         <div class="tool-links">
           <a class="btn btn--ink" href="https://github.com/gallowforge/seaward">Source <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-          <a class="btn" href="https://gallowforge.dev/seaward/">Live demo <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
         </div>
         <dl class="post-facts">
         <div><dt>Reading time</dt><dd>8 minutes</dd></div>
@@ -251,7 +248,7 @@ github.com/gallowforge/seaward
       <li class="note" data-rise>
         <a class="note-a" href="/writing/memory-that-proves-itself/">
           <h3 class="note-t">An agent's notes go stale. Make every fact prove itself.</h3>
-          <p class="tool-kind">Holdfast · 8 min read</p>
+          <p class="tool-kind">holdfast · 8 min read</p>
           <p class="note-line">A coding agent's notes outlive the project they describe. Holdfast stores each fact with a check and proves it again before the agent relies on it.</p>
           <span class="note-go">Read <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
         </a>
@@ -259,7 +256,7 @@ github.com/gallowforge/seaward
       <li class="note" data-rise>
         <a class="note-a" href="/writing/the-cheapest-model-that-passes/">
           <h3 class="note-t">Pick the cheapest model that passes, and keep the evidence</h3>
-          <p class="tool-kind">Evalbench · 8 min read</p>
+          <p class="tool-kind">evalbench · 8 min read</p>
           <p class="note-line">Measure candidate models on your own examples, take the cheapest one that clears your bar, and keep the proof: checks, a sandbox, blind ratings.</p>
           <span class="note-go">Read <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
         </a>
@@ -280,6 +277,6 @@ github.com/gallowforge/seaward
   </div>
 </footer>
 
-<script src="/assets/main.js?v=1228e" defer></script>
+<script src="/assets/main.js?v=1230d" defer></script>
 </body>
 </html>

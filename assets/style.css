@@ -299,7 +299,8 @@ h2 { color: var(--ink); font-size: clamp(30px, 4vw, 52px); line-height: 1.04; le
 .tool { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 15fr); gap: 32px clamp(32px, 5vw, 88px); align-items: center; padding: clamp(40px, 5vw, 72px) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 76px; }
 .tool:nth-child(even) { grid-template-columns: minmax(0, 15fr) minmax(0, 9fr); }
 .tool:nth-child(even) .tool-text { order: 2; }
-.tool-kind { font: 500 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tool-kind { display: block; font: 450 14.5px/1.5 var(--sans); color: var(--muted); }
+.tool-kind::first-letter { text-transform: uppercase; }
 .tool h3 { margin-top: 14px; color: var(--ink); font-size: clamp(30px, 3vw, 42px); line-height: 1.05; letter-spacing: -.035em; font-weight: 620; }
 .tool-say { margin-top: 10px; color: var(--ink); font-size: clamp(17.5px, 1.5vw, 21px); line-height: 1.35; letter-spacing: -.02em; font-weight: 500; text-wrap: balance; }
 .tool-line { margin-top: 16px; max-width: 33em; font-size: 16px; line-height: 1.62; text-wrap: pretty; }
