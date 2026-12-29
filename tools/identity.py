@@ -164,7 +164,7 @@ def json_ld(ident, live, modified):
          'description': p['summary'], 'inLanguage': 'en', 'publisher': {'@id': ME}},
         {'@type': 'ProfilePage', '@id': SITE + '/#page', 'url': SITE + '/',
          'name': f"{p['name']} · {p['role']}", 'isPartOf': {'@id': SITE + '/#site'},
-         'mainEntity': {'@id': ME}, 'dateModified': modified},
+         'mainEntity': {'@id': ME}, 'dateModified': modified + 'T00:00:00+00:00'},  # Google wants a time and a zone
         {'@type': 'Person', '@id': ME, 'name': p['name'], 'alternateName': p['alternate_name'],
          'url': SITE + '/', 'image': SITE + '/assets/og.png', 'jobTitle': p['role'],
          'description': p['summary'], 'email': 'mailto:' + p['email'],
