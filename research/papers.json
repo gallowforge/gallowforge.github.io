@@ -1,5 +1,24 @@
 [
   {
+    "slug": "which-model-does-it-ask-for",
+    "kind": "chart",
+    "title": "Which model does it ask for?",
+    "answer": "Of 32 popular Python packages whose own example asks for a model, 13 ask for one that is gone or stops by 14 January 2027.",
+    "abstract": "Of 32 popular Python packages whose own example asks for a model, 13 ask for one that is gone or stops by 14 January 2027. Each example was run as published, and the request it sent was recorded.",
+    "state": "Reference chart, not peer reviewed",
+    "author": "Ali Husain",
+    "date": "2026-12-29",
+    "date_long": "29 December 2026",
+    "url": "https://gallowforge.dev/research/which-model-does-it-ask-for/",
+    "data": "https://github.com/gallowforge/which-model-does-it-ask-for",
+    "short": {
+      "title": "Which model does it ask for?",
+      "url": "https://gallowforge.dev/research/which-model-does-it-ask-for/",
+      "pdf": "https://gallowforge.dev/research/which-model-does-it-ask-for/which-model-does-it-ask-for.pdf",
+      "pages": 1
+    }
+  },
+  {
     "slug": "how-long-will-it-wait",
     "kind": "chart",
     "title": "How long will it wait?",
