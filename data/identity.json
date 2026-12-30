@@ -227,6 +227,13 @@
       "line": "The certificate its tests trust was about to expire, which would have failed 118 of the 478 tests. It is renewed with the same key, so the 23 certificates that depend on it stay as they are. Merged pull request."
     },
     {
+      "project": "urllib3",
+      "about": "HTTP library for Python, used by requests",
+      "language": "Python",
+      "url": "https://github.com/urllib3/urllib3/pull/5517",
+      "line": "One of its own tests would have started to fail on 1 January 2027. The date it depends on is moved forward, which holds until the end of June 2028. Merged pull request."
+    },
+    {
       "project": "Backrest",
       "about": "web interface for restic backups",
       "language": "Shell",

@@ -31,8 +31,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=1230d">
-<link rel="stylesheet" href="assets/home.css?v=1230d">
+<link rel="stylesheet" href="assets/style.css?v=1230e">
+<link rel="stylesheet" href="assets/home.css?v=1230e">
 <noscript><style>.theme-seg { display: none; } @media (prefers-color-scheme: dark) { .lt, [data-lt] { display: none !important; } } @media (prefers-color-scheme: light) { .dk, [data-dk] { display: none !important; } } [data-rise] { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 <body>
@@ -85,7 +85,7 @@
         <a class="btn" href="https://github.com/gallowforge" rel="me">GitHub <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
         <a class="btn" href="https://www.linkedin.com/in/gallowforge/" rel="me">LinkedIn <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
       </div>
-      <p class="hero-fixes"><a href="#fixes">Fixes merged into <b>Kubescape</b>, <b>ArchiveBox</b>, <b>Backrest</b>, <b>Easegress</b>, <b>Moon</b> and <b>Porter</b> <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a></p>
+      <p class="hero-fixes"><a href="#fixes">Fixes merged into <b>Kubescape</b>, <b>urllib3</b>, <b>ArchiveBox</b>, <b>Backrest</b>, <b>Easegress</b>, <b>Moon</b> and <b>Porter</b> <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a></p>
     </div>
 
     <!-- The stack: the four layers of a complete system, drawn as plates. No product is pictured. -->
@@ -475,7 +475,7 @@ restore drill: <span class="k">7 passed, 0 failed</span>
   <div class="wrap">
     <header class="sect-head">
       <h2 id="fixes-h">Merged into other people’s projects.</h2>
-      <p>Sixteen fixes, accepted by the maintainers of seven projects. Open any line for the problem, the change and the pull request, with its tests and its review.</p>
+      <p>Seventeen fixes, accepted by the maintainers of eight projects. Open any line for the problem, the change and the pull request, with its tests and its review.</p>
     </header>
     <div class="fx">
       <section class="fx-a" aria-labelledby="fx-a-h">
@@ -504,9 +504,12 @@ tar -xf new.tar<span class="cutm"></span><s>.gz -C /opt</s>
         <details class="fix cutrow" id="easegress"><summary><b>Easegress</b><span>CNCF project</span><i style="--n:10%"></i><em>3,000</em></summary><div><p>Easegress routes traffic between web services. When the download of its installer stopped early, bash ran the part that had arrived: it could unpack the program, never set up its service, and still report success. Now an incomplete script runs nothing. I tried every possible cut, byte by byte: more than 3,000.</p><a class="more" href="https://github.com/easegress-io/easegress/pull/1540">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div></details>
       </section>
       <section class="fx-c" aria-labelledby="fx-c-h">
-        <div><header><h3 id="fx-c-h">nginx-proxy</h3></header>
-        <p class="big"><b>118</b> of 478 tests were about to fail on the same day.</p></div><div>
-        <details class="fix" id="nginx-proxy" open><summary><b>Tests that outlive their certificate</b><span>TLS and shell · nearly 20,000 stars</span></summary><div><p>nginx-proxy puts the web services of a Docker server behind one address. The certificate its tests trust was about to expire, and from that day 118 of the 478 tests would have failed on every change. I renewed it with the same key, so the 23 certificates that depend on it stay as they are, and ran the tests with the clock moved past that day to prove it.</p><a class="more" href="https://github.com/nginx-proxy/nginx-proxy/pull/2817">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div></details>
+        <header><h3 id="fx-c-h">Tests that expire</h3><p>Some tests pass only until a certain day, and then fail for everyone at once. Both of these were renewed in time.</p></header>
+        <div><p class="big"><b>118</b> of 478 tests were about to fail on the same day.</p>
+        <details class="fix" id="nginx-proxy"><summary><b>nginx-proxy</b><span>TLS and shell · nearly 20,000 stars</span></summary><div><p>nginx-proxy puts the web services of a Docker server behind one address. The certificate its tests trust was about to expire, and from that day 118 of the 478 tests would have failed on every change. I renewed it with the same key, so the 23 certificates that depend on it stay as they are, and ran the tests with the clock moved past that day to prove it.</p><a class="more" href="https://github.com/nginx-proxy/nginx-proxy/pull/2817">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div></details>
+        </div>
+        <div><p class="big"><b>1</b> line, changed before a test failed on New Year’s Day.</p>
+        <details class="fix" id="urllib3"><summary><b>urllib3</b><span>Python and TLS · 4,000 stars</span></summary><div><p>urllib3 is the HTTP library under Python’s requests. It refuses to trust a computer whose clock is plainly wrong, and keeps a recent date in its code to tell. One of its own tests fails once that date is two years old, which would have been on 1&nbsp;January 2027. I found it by running the tests with the clock moved forward. The new date holds until the end of June 2028.</p><a class="more" href="https://github.com/urllib3/urllib3/pull/5517">Pull request <svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div></details>
         </div>
       </section>
     </div>
@@ -789,7 +792,7 @@ REUSED PASSWORDS (3 passwords shared across 6 entries)
   </div>
 </footer>
 
-<script src="assets/main.js?v=1230d" defer></script>
-<script src="assets/home.js?v=1230d" defer></script>
+<script src="assets/main.js?v=1230e" defer></script>
+<script src="assets/home.js?v=1230e" defer></script>
 </body>
 </html>
