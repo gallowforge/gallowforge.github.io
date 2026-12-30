@@ -611,7 +611,7 @@ class Site:
                 continue                              # the front page's own stylesheet
             if re.match(r"<script(?![^>]*\b(?:type|src)=)", tag) or re.match(r'<meta name="(?:color-scheme|theme-color)"', tag):
                 early.append(tag)                     # the forward from the old host, the theme before first paint
-            elif re.match(r'<link rel="(?:icon|apple-touch-icon|manifest|preload|stylesheet)"', tag) or tag.startswith("<noscript>"):
+            elif re.match(r'<link rel="(?:icon|apple-touch-icon|manifest|preload|stylesheet)"|<link rel="alternate" type="application/atom\+xml"', tag) or tag.startswith("<noscript>"):
                 late.append(self.rooted(tag))
         if not any("stylesheet" in tag for tag in late):
             raise Stop("index.html: the stylesheet link was not found")

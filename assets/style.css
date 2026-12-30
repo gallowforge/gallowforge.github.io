@@ -394,6 +394,7 @@ h2 { color: var(--ink); font-size: clamp(30px, 4vw, 52px); line-height: 1.04; le
 .contact-links a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-3); }
 .contact-links .where { color: var(--muted); font-size: 14.5px; }
 .foot { border-top: 1px solid var(--line); padding: 26px 0 calc(26px + env(safe-area-inset-bottom)); font-size: 13.5px; color: var(--muted); }
+.foot-follow { color: var(--ink); } .foot-follow a { display: inline-block; padding: 4px 0; margin: -4px 0; text-decoration: underline; text-decoration-color: var(--line-3); text-underline-offset: 4px; } .foot-follow a:hover { text-decoration-color: currentColor; }
 .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 
 /* Entrances */

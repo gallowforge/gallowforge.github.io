@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Ali Husain: research</title>
+  <subtitle>Small studies of what software really does, with data and programs.</subtitle>
+  <id>https://gallowforge.dev/research/</id>
+  <link href="https://gallowforge.dev/research/"/>
+  <link rel="self" type="application/atom+xml" href="https://gallowforge.dev/feed.xml"/>
+  <updated>2026-12-29T09:00:00Z</updated>
+  <author><name>Ali Husain</name><uri>https://gallowforge.dev/</uri></author>
+  <entry>
+    <title>Is it really saved?</title>
+    <id>https://gallowforge.dev/research/is-it-really-saved/</id>
+    <link href="https://gallowforge.dev/research/is-it-really-saved/"/>
+    <published>2026-12-29T09:00:00Z</published>
+    <updated>2026-12-29T09:00:00Z</updated>
+    <summary>Of 68 “safe save” functions picked by hand, 14 reported success and left a damaged file in place of the good one when space ran short.</summary>
+  </entry>
+  <entry>
+    <title>Which model does it ask for?</title>
+    <id>https://gallowforge.dev/research/which-model-does-it-ask-for/</id>
+    <link href="https://gallowforge.dev/research/which-model-does-it-ask-for/"/>
+    <published>2026-12-29T09:00:00Z</published>
+    <updated>2026-12-29T09:00:00Z</updated>
+    <summary>Of 32 popular Python packages whose own example asks for a model, 13 ask for one that is gone or stops by 14 January 2027.</summary>
+  </entry>
+  <entry>
+    <title>How long will it wait?</title>
+    <id>https://gallowforge.dev/research/how-long-will-it-wait/</id>
+    <link href="https://gallowforge.dev/research/how-long-will-it-wait/"/>
+    <published>2026-12-26T09:00:00Z</published>
+    <updated>2026-12-26T09:00:00Z</updated>
+    <summary>Of 36 HTTP clients with no timeout set, 17 were still waiting after 5.5 hours when the server said nothing.</summary>
+  </entry>
+  <entry>
+    <title>Half an Installer</title>
+    <id>https://gallowforge.dev/research/half-an-installer/</id>
+    <link href="https://gallowforge.dev/research/half-an-installer/"/>
+    <published>2026-12-25T09:00:00Z</published>
+    <updated>2026-12-25T09:00:00Z</updated>
+    <summary>If the download stops early, 298 of 494 scripts that popular READMEs hand to a shell can be left unfinished with no error; by a narrow rule, 182.</summary>
+  </entry>
+  <entry>
+    <title>The waiting room</title>
+    <id>https://gallowforge.dev/research/the-waiting-room/</id>
+    <link href="https://gallowforge.dev/research/the-waiting-room/"/>
+    <published>2026-12-25T09:00:00Z</published>
+    <updated>2026-12-25T09:00:00Z</updated>
+    <summary>Of 1,096 pull requests by newcomers whose checks were held for a maintainer, 38% had them started within 30 days, half of those within 23 hours. 32% stayed open and unstarted for all 30 days, and 30% were closed or merged first.</summary>
+  </entry>
+  <entry>
+    <title>The day the tests expire</title>
+    <id>https://gallowforge.dev/research/the-day-the-tests-expire/</id>
+    <link href="https://gallowforge.dev/research/the-day-the-tests-expire/"/>
+    <published>2026-12-25T09:00:00Z</published>
+    <updated>2026-12-25T09:00:00Z</updated>
+    <summary>Of the test certificates still in place 90 days before their last day, hardly any were dealt with in time (11 of 257 cases).</summary>
+  </entry>
+  <entry>
+    <title>Is this file in that folder? The advice, tested</title>
+    <id>https://gallowforge.dev/research/where-a-path-leads/</id>
+    <link href="https://gallowforge.dev/research/where-a-path-leads/"/>
+    <published>2026-12-25T09:00:00Z</published>
+    <updated>2026-12-25T09:00:00Z</updated>
+    <summary>Of the five functions that CWE, the public list of software weaknesses, advises for the check whether a file is inside a folder, three never called an outside file inside on Linux, and two did.</summary>
+  </entry>
+  <entry>
+    <title>Notes that rot: how statements in the notes for coding agents go stale, and which rule catches them</title>
+    <id>https://gallowforge.dev/research/notes-that-rot/</id>
+    <link href="https://gallowforge.dev/research/notes-that-rot/"/>
+    <published>2026-12-25T09:00:00Z</published>
+    <updated>2026-12-25T09:00:00Z</updated>
+    <summary>Of 100 file paths that were true when written into the notes for coding agents, about 1 is stale a year later (made false by a later commit and still there), against 9 of 100 stated versions.</summary>
+  </entry>
+</feed>
